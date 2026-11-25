@@ -112,3 +112,30 @@
 [submodule "third-party/mermaid-js/mermaid"]
 	path = third-party/mermaid-js/mermaid
 	url = https://github.com/mermaid-js/mermaid.git
+[submodule "third-party/posthog/posthog"]
+	path = third-party/posthog/posthog
+	url = https://github.com/posthog/posthog.git
+[submodule "third-party/plausible/analytics"]
+	path = third-party/plausible/analytics
+	url = https://github.com/plausible/analytics.git
+[submodule "third-party/matomo-org/matomo"]
+	path = third-party/matomo-org/matomo
+	url = https://github.com/matomo-org/matomo.git
+[submodule "third-party/apache/superset"]
+	path = third-party/apache/superset
+	url = https://github.com/apache/superset.git
+[submodule "third-party/mautic/mautic"]
+	path = third-party/mautic/mautic
+	url = https://github.com/mautic/mautic.git
+[submodule "third-party/GoogleChrome/web-vitals"]
+	path = third-party/GoogleChrome/web-vitals
+	url = https://github.com/GoogleChrome/web-vitals.git
+[submodule "third-party/knadh/listmonk"]
+	path = third-party/knadh/listmonk
+	url = https://github.com/knadh/listmonk.git
+[submodule "third-party/formbricks/formbricks"]
+	path = third-party/formbricks/formbricks
+	url = https://github.com/formbricks/formbricks.git
+[submodule "third-party/growthbook/growthbook"]
+	path = third-party/growthbook/growthbook
+	url = https://github.com/growthbook/growthbook.git
