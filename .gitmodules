@@ -235,3 +235,30 @@
 [submodule "third-party/DEAP/deap"]
 	path = third-party/DEAP/deap
 	url = https://github.com/DEAP/deap.git
+[submodule "third-party/cloudflare/security-audit-skill"]
+	path = third-party/cloudflare/security-audit-skill
+	url = https://github.com/cloudflare/security-audit-skill.git
+[submodule "third-party/aquasecurity/trivy"]
+	path = third-party/aquasecurity/trivy
+	url = https://github.com/aquasecurity/trivy.git
+[submodule "third-party/Infisical/infisical"]
+	path = third-party/Infisical/infisical
+	url = https://github.com/Infisical/infisical.git
+[submodule "third-party/trufflesecurity/trufflehog"]
+	path = third-party/trufflesecurity/trufflehog
+	url = https://github.com/trufflesecurity/trufflehog.git
+[submodule "third-party/NVIDIA/SkillSpector"]
+	path = third-party/NVIDIA/SkillSpector
+	url = https://github.com/NVIDIA/SkillSpector.git
+[submodule "third-party/semgrep/semgrep"]
+	path = third-party/semgrep/semgrep
+	url = https://github.com/semgrep/semgrep.git
+[submodule "third-party/openai/codex-security"]
+	path = third-party/openai/codex-security
+	url = https://github.com/openai/codex-security.git
+[submodule "third-party/anthropics/claude-code-security-review"]
+	path = third-party/anthropics/claude-code-security-review
+	url = https://github.com/anthropics/claude-code-security-review.git
+[submodule "third-party/trycompai/comp"]
+	path = third-party/trycompai/comp
+	url = https://github.com/trycompai/comp.git
