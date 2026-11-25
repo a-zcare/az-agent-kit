@@ -111,3 +111,17 @@ External tools are opt-in. Their release versions and runtime requirements must 
 | [farama-foundation/gymnasium](https://github.com/farama-foundation/gymnasium) | Среды для RL | [`0c8888f8`](https://github.com/farama-foundation/gymnasium/commit/0c8888f8444e9e366b05e00c335576afa096be4f) |
 | [DLR-RM/stable-baselines3](https://github.com/DLR-RM/stable-baselines3) | Алгоритмы RL | [`0cdcd200`](https://github.com/DLR-RM/stable-baselines3/commit/0cdcd200deef06b9ad0af72f6ddfb07c06c6df39) |
 | [DEAP/deap](https://github.com/DEAP/deap) | Эволюционная оптимизация | [`8a96fd3a`](https://github.com/DEAP/deap/commit/8a96fd3a75026f7b30e835f595a5199c75634ddf) |
+
+## Защитные проверки и управление секретами
+
+| Проект | Что делает | Ревизия |
+|---|---|---|
+| [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | Справочник для ручного защитного ревью | [`c1c8a8c1`](https://github.com/cloudflare/security-audit-skill/commit/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8) |
+| [aquasecurity/trivy](https://github.com/aquasecurity/trivy) | Проверка контейнерных образов, зависимостей и конфигураций | [`c14584a6`](https://github.com/aquasecurity/trivy/commit/c14584a6c49d9cf4cf62d54281437bf2d97864d6) |
+| [Infisical/infisical](https://github.com/Infisical/infisical) | Централизованное хранение и ротация секретов | [`5b89690f`](https://github.com/Infisical/infisical/commit/5b89690fcbd556cba3f72d0a061d13c03b8dcd76) |
+| [trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog) | Проверка репозиториев на случайно сохранённые секреты | [`23255461`](https://github.com/trufflesecurity/trufflehog/commit/23255461ddf3958c4d949d89925b03eaf263d838) |
+| [NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector) | Статическая проверка сторонних навыков перед подключением | [`0205488a`](https://github.com/NVIDIA/SkillSpector/commit/0205488a8257869cac3054397ddd5a5d29180aab) |
+| [semgrep/semgrep](https://github.com/semgrep/semgrep) | Статический анализ собственных исходников | [`c4dbe9ee`](https://github.com/semgrep/semgrep/commit/c4dbe9ee2fc6d0022ba02ef6b97c5954ed9549e3) |
+| [openai/codex-security](https://github.com/openai/codex-security) | Справочник для защитного ревью исходников | [`256cddf5`](https://github.com/openai/codex-security/commit/256cddf5eb503a8e34b991c86265ec85776a9b07) |
+| [anthropics/claude-code-security-review](https://github.com/anthropics/claude-code-security-review) | Правила защитного ревью изменений | [`0c6a49f1`](https://github.com/anthropics/claude-code-security-review/commit/0c6a49f1fa56a1d472575da86a94dbc1edb78eda) |
+| [trycompai/comp](https://github.com/trycompai/comp) | Учёт требований и подтверждений для комплаенса | [`712ee1b3`](https://github.com/trycompai/comp/commit/712ee1b3d722ca1b4f09eb4e5b67cd3bde8713ed) |
