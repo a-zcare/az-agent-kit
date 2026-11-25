@@ -5,3 +5,5 @@ Inspect the target repository, current branch, local instructions, dependencies 
 Use one primary A-Z workflow per task. Follow up with QA or review when applicable. For overlapping sources, prefer the project's established tool and version. Treat upstream examples as references and load only the relevant parts. Use official docs matching the installed version. Ask before changing live systems or making irreversible changes.
 
 Use the user's requested language and follow the target repository's language conventions. Report verified results and outstanding checks. Consult WORKFLOWS.md when choosing a workflow or integration for this repository.
+
+For requests to remember or recall work notes, use az-memory. Save confirmed tasks and decisions only when requested or while session recording is explicitly enabled. Keep project notes scoped to their repository.
