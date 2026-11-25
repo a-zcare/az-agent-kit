@@ -55,3 +55,17 @@ External tools are opt-in. Their release versions and runtime requirements must 
 | [grafana/k6](https://github.com/grafana/k6) | Нагрузочная проверка собственных приложений | [`6d021433`](https://github.com/grafana/k6/commit/6d021433ff6b5de0ff78dfa44dc9f332a0f13087) |
 | [open-feature/spec](https://github.com/open-feature/spec) | Открытый стандарт для флагов функций | [`b489ba91`](https://github.com/open-feature/spec/commit/b489ba9134ee081cecaf18a28b544ddabc1b25f7) |
 | [mermaid-js/mermaid](https://github.com/mermaid-js/mermaid) | Диаграммы архитектуры и потоков данных из текста | [`6374e521`](https://github.com/mermaid-js/mermaid/commit/6374e521f43fde5cfc60d65410c1aa033af29aaf) |
+
+## Маркетинг, исследования и продуктовая аналитика
+
+| Проект | Что делает | Ревизия |
+|---|---|---|
+| [posthog/posthog](https://github.com/posthog/posthog) | Продуктовая аналитика, воронки и эксперименты | [`0504b962`](https://github.com/posthog/posthog/commit/0504b962fd566208c1ab7d6ce9637457fca73075) |
+| [plausible/analytics](https://github.com/plausible/analytics) | Компактная веб-аналитика для сайтов и лендингов | [`0855e286`](https://github.com/plausible/analytics/commit/0855e28671ae1d04d9340dcbbc758e288233738c) |
+| [matomo-org/matomo](https://github.com/matomo-org/matomo) | Веб-аналитика с развёртыванием на своей инфраструктуре | [`b7079ea2`](https://github.com/matomo-org/matomo/commit/b7079ea226f105f4da91b741d76330c5e0650eb2) |
+| [apache/superset](https://github.com/apache/superset) | SQL-отчёты и дашборды | [`2911058e`](https://github.com/apache/superset/commit/2911058ef23cb33984a6d048cdfc92fcf45725e2) |
+| [mautic/mautic](https://github.com/mautic/mautic) | Кампании, сегменты и автоматизация маркетинга | [`100bb66e`](https://github.com/mautic/mautic/commit/100bb66e13781351d829d4fd767d30c1392e7251) |
+| [GoogleChrome/web-vitals](https://github.com/GoogleChrome/web-vitals) | Измерение Core Web Vitals в браузере | [`94b3b4bc`](https://github.com/GoogleChrome/web-vitals/commit/94b3b4bced9d63b4ff6bfb8290bf1f505daa00bb) |
+| [knadh/listmonk](https://github.com/knadh/listmonk) | Рассылки подписчикам и управление списками | [`e02fe0e3`](https://github.com/knadh/listmonk/commit/e02fe0e3ed0f6a4a3b103e815bca9dfd83fdb145) |
+| [formbricks/formbricks](https://github.com/formbricks/formbricks) | Опросы и сбор обратной связи | [`44bc3270`](https://github.com/formbricks/formbricks/commit/44bc3270ebd9301de6c008ee947e27c069f801c1) |
+| [growthbook/growthbook](https://github.com/growthbook/growthbook) | Управление экспериментами и флагами функций | [`7353f828`](https://github.com/growthbook/growthbook/commit/7353f828b2600141f1a45b71938505b76146cd90) |
