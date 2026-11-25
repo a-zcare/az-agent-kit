@@ -88,3 +88,27 @@
 [submodule "third-party/hadolint/hadolint"]
 	path = third-party/hadolint/hadolint
 	url = https://github.com/hadolint/hadolint.git
+[submodule "third-party/microsoft/accessibility-insights-web"]
+	path = third-party/microsoft/accessibility-insights-web
+	url = https://github.com/microsoft/accessibility-insights-web.git
+[submodule "third-party/GoogleChrome/lighthouse"]
+	path = third-party/GoogleChrome/lighthouse
+	url = https://github.com/GoogleChrome/lighthouse.git
+[submodule "third-party/stoplightio/spectral"]
+	path = third-party/stoplightio/spectral
+	url = https://github.com/stoplightio/spectral.git
+[submodule "third-party/testcontainers/testcontainers-python"]
+	path = third-party/testcontainers/testcontainers-python
+	url = https://github.com/testcontainers/testcontainers-python.git
+[submodule "third-party/open-telemetry/opentelemetry-collector"]
+	path = third-party/open-telemetry/opentelemetry-collector
+	url = https://github.com/open-telemetry/opentelemetry-collector.git
+[submodule "third-party/grafana/k6"]
+	path = third-party/grafana/k6
+	url = https://github.com/grafana/k6.git
+[submodule "third-party/open-feature/spec"]
+	path = third-party/open-feature/spec
+	url = https://github.com/open-feature/spec.git
+[submodule "third-party/mermaid-js/mermaid"]
+	path = third-party/mermaid-js/mermaid
+	url = https://github.com/mermaid-js/mermaid.git

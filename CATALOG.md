@@ -42,3 +42,16 @@ External tools are opt-in. Their release versions and runtime requirements must 
 | [pytest-dev/pytest](https://github.com/pytest-dev/pytest) | Тесты Python и проверка регрессий | [`02576a56`](https://github.com/pytest-dev/pytest/commit/02576a56db88956f75a581dfbabce978b62211ca) |
 | [google/osv-scanner](https://github.com/google/osv-scanner) | Поиск известных уязвимостей в зависимостях | [`66586f4a`](https://github.com/google/osv-scanner/commit/66586f4a200a7b08f0e202ac1894bc7670424ede) |
 | [hadolint/hadolint](https://github.com/hadolint/hadolint) | Статическая проверка Dockerfile | [`1d901b9c`](https://github.com/hadolint/hadolint/commit/1d901b9c0b0d0445d19b1a9128d89fa55bb4604e) |
+
+## Разработка и выпуск продукта
+
+| Проект | Что делает | Ревизия |
+|---|---|---|
+| [microsoft/accessibility-insights-web](https://github.com/microsoft/accessibility-insights-web) | Проверка доступности веб-интерфейса | [`97ad835b`](https://github.com/microsoft/accessibility-insights-web/commit/97ad835b33c8c15553c238da28aa3f614f12f287) |
+| [GoogleChrome/lighthouse](https://github.com/GoogleChrome/lighthouse) | Аудит производительности и доступности страниц | [`f482542a`](https://github.com/GoogleChrome/lighthouse/commit/f482542ae0c5f05bcd1831906e7e4b4b1857ca4b) |
+| [stoplightio/spectral](https://github.com/stoplightio/spectral) | Проверка контрактов OpenAPI и AsyncAPI | [`16aae2b6`](https://github.com/stoplightio/spectral/commit/16aae2b6f4448e9bf1a5bbb093601149f0ae0ac2) |
+| [testcontainers/testcontainers-python](https://github.com/testcontainers/testcontainers-python) | Интеграционные тесты с настоящими сервисами в контейнерах | [`6146aa11`](https://github.com/testcontainers/testcontainers-python/commit/6146aa1170f415fcc825ed9bddc4eacbeb937a12) |
+| [open-telemetry/opentelemetry-collector](https://github.com/open-telemetry/opentelemetry-collector) | Сбор и маршрутизация метрик, логов и трассировок | [`6298c6b3`](https://github.com/open-telemetry/opentelemetry-collector/commit/6298c6b3a2a923301e720856b1d123fff15720ff) |
+| [grafana/k6](https://github.com/grafana/k6) | Нагрузочная проверка собственных приложений | [`6d021433`](https://github.com/grafana/k6/commit/6d021433ff6b5de0ff78dfa44dc9f332a0f13087) |
+| [open-feature/spec](https://github.com/open-feature/spec) | Открытый стандарт для флагов функций | [`b489ba91`](https://github.com/open-feature/spec/commit/b489ba9134ee081cecaf18a28b544ddabc1b25f7) |
+| [mermaid-js/mermaid](https://github.com/mermaid-js/mermaid) | Диаграммы архитектуры и потоков данных из текста | [`6374e521`](https://github.com/mermaid-js/mermaid/commit/6374e521f43fde5cfc60d65410c1aa033af29aaf) |
