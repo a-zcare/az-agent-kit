@@ -1,105 +1,21 @@
-# AI Design Skills
+# AI-TEACHER
 
-[![skills.sh](https://skills.sh/b/elayadesign/ai-design-skills)](https://skills.sh/elayadesign/ai-design-skills)
+Рабочие инструкции A-Z Care для Codex и каталог инструментов команды. Исходный [AI Design Skills](https://github.com/elayadesign/ai-design-skills) импортирован с историей. Его [документация](UPSTREAM-README.md) и лицензия сохранены.
 
-A growing collection of design skills for AI coding tools — Claude Code, Cursor, Codex, Windsurf, and anything else that reads a markdown rules file.
+## Начало работы
 
-Each skill is a self-contained folder. Install the ones you need.
-
----
-
-## Skills
-
-| Skill | What it does |
-|---|---|
-| [`landing-page-design`](./skills/landing-page-design/SKILL.md) | Builds a landing page from scratch — intake questions, page structure, conversion copy, plus a full visual system (type, spacing, radius, motion) |
-| [`figma-designer`](./skills/figma-designer/SKILL.md) | Designs inside Figma with real structure: spacing, radius and color variables, named text styles, auto layout, components with every state, and a Foundations frame that updates with the tokens |
-
-More on the way. [Upgrading an existing site instead of building new?](https://github.com/elayadesign/redesign-skill) That one lives in its own repo since it predates this collection.
-
-<a href="https://slopscan.co"><img src="./assets/slopscan-banner.png" alt="SlopScan: audit your existing site. Checks a live page against these same rules and hands your agent a fix prompt." width="100%"></a>
-
----
-
-## Install
-
-Uses the [skills CLI](https://skills.sh). Needs Node.js.
+Для использования внутри AI-TEACHER достаточно обычного клона. Codex читает `AGENTS.md` и находит наши сценарии в `.agents/skills`. Чтобы подключить их к другому проекту, из клона AI-TEACHER выполни:
 
 ```bash
-npx skills add elayadesign/ai-design-skills
+python scripts/install.py /path/to/project
 ```
 
-It lists the skills in this repo and asks which ones to install and for which agents. Add flags to skip the prompts:
+На Windows можно использовать `py -3 scripts/install.py C:\path\to\project`. Переоткрой проект в Codex и вызови, например, `$az-ui`. Установка копирует только наши инструкции, сохраняет настройки проекта и отказывается затирать изменённые сценарии.
 
-```bash
-# one skill
-npx skills add elayadesign/ai-design-skills --skill landing-page-design
+Остальные проекты закреплены на конкретных коммитах. Их можно получить выборочно, например `git submodule update --init -- third-party/microsoft/playwright-mcp`. Инструменты запускаются по потребности с настройками конкретного проекта. Для MCP требуется отдельное подключение, если браузер или документация ещё недоступны через текущую среду.
 
-# pick agents
-npx skills add elayadesign/ai-design-skills -a claude-code -a cursor
+- [Каталог и выбор инструментов](CATALOG.md)
+- [Правила команды](AGENTS.md)
+- [Профили проектов](profiles.md)
 
-# user-level instead of project-level
-npx skills add elayadesign/ai-design-skills -g
-
-# see what's available without installing
-npx skills add elayadesign/ai-design-skills --list
-```
-
-Add `-y` to skip confirmations. Skills land in `.claude/skills/` for Claude Code and `.agents/skills/` for Cursor, Codex and other agents. Run `npx skills update` later to pull changes.
-
-Then just ask, in plain language, for what the skill covers.
-
-<details>
-<summary><b>Manual install</b></summary>
-
-Claude Code:
-
-```bash
-mkdir -p .claude/skills
-git clone https://github.com/elayadesign/ai-design-skills.git /tmp/ai-design-skills
-cp -r /tmp/ai-design-skills/skills/<skill-name> .claude/skills/
-```
-
-Cursor:
-
-```bash
-mkdir -p .cursor/rules
-curl -o .cursor/rules/<skill-name>.md \
-  https://raw.githubusercontent.com/elayadesign/ai-design-skills/main/skills/<skill-name>/SKILL.md
-```
-
-Or paste the file into **Settings → Rules for AI**.
-
-Codex, Windsurf, other: copy the skill's `SKILL.md` into your tool's rules file.
-
-| Tool | Path |
-|---|---|
-| Codex | `AGENTS.md` |
-| Windsurf | `.windsurfrules` |
-| Cline | `.clinerules` |
-| Generic | paste into your system prompt |
-</details>
-
-<details>
-<summary><b>Claude.ai (no terminal)</b></summary>
-
-Download the skill's `SKILL.md` and upload it to a Project, or attach it to a chat and say *"follow this."*
-</details>
-
----
-
-## Make it yours
-
-Every skill's design values (fonts, colors, spacing, motion) live in one section near the bottom of its file. Fork this repo, edit that section, and the rest of the skill follows automatically.
-
----
-
-## Credits
-
-`landing-page-design` adapts content realism and motion ideas from [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) by Leon Lin, MIT licensed. Details are at the end of [its SKILL.md](./skills/landing-page-design/SKILL.md#credits).
-
----
-
-## License
-
-MIT. Use it, fork it, ship it, sell what you build with it. No attribution needed.
+Инструкции `az-*` написаны для A-Z Care. Внешние проекты сохраняют авторство и применимые лицензии.

@@ -1,0 +1,66 @@
+[submodule "third-party/elayadesign/redesign-skill"]
+	path = third-party/elayadesign/redesign-skill
+	url = https://github.com/elayadesign/redesign-skill.git
+[submodule "third-party/pbakaus/impeccable"]
+	path = third-party/pbakaus/impeccable
+	url = https://github.com/pbakaus/impeccable.git
+[submodule "third-party/nextlevelbuilder/ui-ux-pro-max-skill"]
+	path = third-party/nextlevelbuilder/ui-ux-pro-max-skill
+	url = https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git
+[submodule "third-party/vercel-labs/agent-skills"]
+	path = third-party/vercel-labs/agent-skills
+	url = https://github.com/vercel-labs/agent-skills.git
+[submodule "third-party/vercel-labs/web-interface-guidelines"]
+	path = third-party/vercel-labs/web-interface-guidelines
+	url = https://github.com/vercel-labs/web-interface-guidelines.git
+[submodule "third-party/obra/superpowers"]
+	path = third-party/obra/superpowers
+	url = https://github.com/obra/superpowers.git
+[submodule "third-party/github/spec-kit"]
+	path = third-party/github/spec-kit
+	url = https://github.com/github/spec-kit.git
+[submodule "third-party/microsoft/playwright-mcp"]
+	path = third-party/microsoft/playwright-mcp
+	url = https://github.com/microsoft/playwright-mcp.git
+[submodule "third-party/openai/skills"]
+	path = third-party/openai/skills
+	url = https://github.com/openai/skills.git
+[submodule "third-party/openai/plugins"]
+	path = third-party/openai/plugins
+	url = https://github.com/openai/plugins.git
+[submodule "third-party/anthropics/skills"]
+	path = third-party/anthropics/skills
+	url = https://github.com/anthropics/skills.git
+[submodule "third-party/shadcn-ui/ui"]
+	path = third-party/shadcn-ui/ui
+	url = https://github.com/shadcn-ui/ui.git
+[submodule "third-party/upstash/context7"]
+	path = third-party/upstash/context7
+	url = https://github.com/upstash/context7.git
+[submodule "third-party/reviewdog/reviewdog"]
+	path = third-party/reviewdog/reviewdog
+	url = https://github.com/reviewdog/reviewdog.git
+[submodule "third-party/astral-sh/ruff"]
+	path = third-party/astral-sh/ruff
+	url = https://github.com/astral-sh/ruff.git
+[submodule "third-party/gitleaks/gitleaks"]
+	path = third-party/gitleaks/gitleaks
+	url = https://github.com/gitleaks/gitleaks.git
+[submodule "third-party/renovatebot/renovate"]
+	path = third-party/renovatebot/renovate
+	url = https://github.com/renovatebot/renovate.git
+[submodule "third-party/pre-commit/pre-commit"]
+	path = third-party/pre-commit/pre-commit
+	url = https://github.com/pre-commit/pre-commit.git
+[submodule "third-party/koalaman/shellcheck"]
+	path = third-party/koalaman/shellcheck
+	url = https://github.com/koalaman/shellcheck.git
+[submodule "third-party/rhysd/actionlint"]
+	path = third-party/rhysd/actionlint
+	url = https://github.com/rhysd/actionlint.git
+[submodule "third-party/squidfunk/mkdocs-material"]
+	path = third-party/squidfunk/mkdocs-material
+	url = https://github.com/squidfunk/mkdocs-material.git
+[submodule "third-party/openai/openai-agents-python"]
+	path = third-party/openai/openai-agents-python
+	url = https://github.com/openai/openai-agents-python.git
