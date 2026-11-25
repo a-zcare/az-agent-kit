@@ -99,3 +99,15 @@ External tools are opt-in. Their release versions and runtime requirements must 
 | [laravel/laravel](https://github.com/laravel/laravel) | Стартовый проект Laravel на PHP | [`f32d7019`](https://github.com/laravel/laravel/commit/f32d7019cbd0ab0c378b3154c551d0c60c553ebc) |
 | [Kitware/CMake](https://github.com/Kitware/CMake) | Сборка C и C++ | [`4207edd6`](https://github.com/Kitware/CMake/commit/4207edd6abcaa33719037ec1095d7767f4c684b4) |
 | [dotnet/wpf](https://github.com/dotnet/wpf) | Windows desktop на C# и XAML | [`9d00e554`](https://github.com/dotnet/wpf/commit/9d00e554b9e5539f1e5b5867d30e443e93a76886) |
+
+## Машинное обучение
+
+| Проект | Что делает | Ревизия |
+|---|---|---|
+| [scikit-learn/scikit-learn](https://github.com/scikit-learn/scikit-learn) | Классические ML-модели и оценка | [`7c426b6d`](https://github.com/scikit-learn/scikit-learn/commit/7c426b6d7f5eacc57abfd58880cf6187bd09cbdc) |
+| [dmlc/xgboost](https://github.com/dmlc/xgboost) | Бустинг для табличных задач | [`e3387461`](https://github.com/dmlc/xgboost/commit/e338746156a274320c6b5f71039f62ea207d3625) |
+| [pytorch/pytorch](https://github.com/pytorch/pytorch) | Обучение нейросетей | [`be6edbd6`](https://github.com/pytorch/pytorch/commit/be6edbd6b5c55cff0d852aa5e79d4dab4f450e5c) |
+| [huggingface/transformers](https://github.com/huggingface/transformers) | Готовые трансформеры | [`1d8544b2`](https://github.com/huggingface/transformers/commit/1d8544b25c6780d85c6538636a6ca15aeabbcb7e) |
+| [farama-foundation/gymnasium](https://github.com/farama-foundation/gymnasium) | Среды для RL | [`0c8888f8`](https://github.com/farama-foundation/gymnasium/commit/0c8888f8444e9e366b05e00c335576afa096be4f) |
+| [DLR-RM/stable-baselines3](https://github.com/DLR-RM/stable-baselines3) | Алгоритмы RL | [`0cdcd200`](https://github.com/DLR-RM/stable-baselines3/commit/0cdcd200deef06b9ad0af72f6ddfb07c06c6df39) |
+| [DEAP/deap](https://github.com/DEAP/deap) | Эволюционная оптимизация | [`8a96fd3a`](https://github.com/DEAP/deap/commit/8a96fd3a75026f7b30e835f595a5199c75634ddf) |

@@ -214,3 +214,24 @@
 [submodule "third-party/dotnet/wpf"]
 	path = third-party/dotnet/wpf
 	url = https://github.com/dotnet/wpf.git
+[submodule "third-party/scikit-learn/scikit-learn"]
+	path = third-party/scikit-learn/scikit-learn
+	url = https://github.com/scikit-learn/scikit-learn.git
+[submodule "third-party/dmlc/xgboost"]
+	path = third-party/dmlc/xgboost
+	url = https://github.com/dmlc/xgboost.git
+[submodule "third-party/pytorch/pytorch"]
+	path = third-party/pytorch/pytorch
+	url = https://github.com/pytorch/pytorch.git
+[submodule "third-party/huggingface/transformers"]
+	path = third-party/huggingface/transformers
+	url = https://github.com/huggingface/transformers.git
+[submodule "third-party/farama-foundation/gymnasium"]
+	path = third-party/farama-foundation/gymnasium
+	url = https://github.com/farama-foundation/gymnasium.git
+[submodule "third-party/DLR-RM/stable-baselines3"]
+	path = third-party/DLR-RM/stable-baselines3
+	url = https://github.com/DLR-RM/stable-baselines3.git
+[submodule "third-party/DEAP/deap"]
+	path = third-party/DEAP/deap
+	url = https://github.com/DEAP/deap.git
