@@ -139,3 +139,78 @@
 [submodule "third-party/growthbook/growthbook"]
 	path = third-party/growthbook/growthbook
 	url = https://github.com/growthbook/growthbook.git
+[submodule "third-party/microsoft/TypeScript"]
+	path = third-party/microsoft/TypeScript
+	url = https://github.com/microsoft/TypeScript.git
+[submodule "third-party/vitejs/vite"]
+	path = third-party/vitejs/vite
+	url = https://github.com/vitejs/vite.git
+[submodule "third-party/dotnet/aspnetcore"]
+	path = third-party/dotnet/aspnetcore
+	url = https://github.com/dotnet/aspnetcore.git
+[submodule "third-party/PowerShell/PowerShell"]
+	path = third-party/PowerShell/PowerShell
+	url = https://github.com/PowerShell/PowerShell.git
+[submodule "third-party/pnp/sp-dev-fx-webparts"]
+	path = third-party/pnp/sp-dev-fx-webparts
+	url = https://github.com/pnp/sp-dev-fx-webparts.git
+[submodule "third-party/microsoftgraph/msgraph-sdk-dotnet"]
+	path = third-party/microsoftgraph/msgraph-sdk-dotnet
+	url = https://github.com/microsoftgraph/msgraph-sdk-dotnet.git
+[submodule "third-party/android/nowinandroid"]
+	path = third-party/android/nowinandroid
+	url = https://github.com/android/nowinandroid.git
+[submodule "third-party/swiftlang/swift-package-manager"]
+	path = third-party/swiftlang/swift-package-manager
+	url = https://github.com/swiftlang/swift-package-manager.git
+[submodule "third-party/flutter/flutter"]
+	path = third-party/flutter/flutter
+	url = https://github.com/flutter/flutter.git
+[submodule "third-party/fastapi/fastapi"]
+	path = third-party/fastapi/fastapi
+	url = https://github.com/fastapi/fastapi.git
+[submodule "third-party/django/django"]
+	path = third-party/django/django
+	url = https://github.com/django/django.git
+[submodule "third-party/astral-sh/uv"]
+	path = third-party/astral-sh/uv
+	url = https://github.com/astral-sh/uv.git
+[submodule "third-party/golang/go"]
+	path = third-party/golang/go
+	url = https://github.com/golang/go.git
+[submodule "third-party/rust-lang/rust"]
+	path = third-party/rust-lang/rust
+	url = https://github.com/rust-lang/rust.git
+[submodule "third-party/openjdk/jdk"]
+	path = third-party/openjdk/jdk
+	url = https://github.com/openjdk/jdk.git
+[submodule "third-party/postgres/postgres"]
+	path = third-party/postgres/postgres
+	url = https://github.com/postgres/postgres.git
+[submodule "third-party/dotnet/maui"]
+	path = third-party/dotnet/maui
+	url = https://github.com/dotnet/maui.git
+[submodule "third-party/SeleniumHQ/selenium"]
+	path = third-party/SeleniumHQ/selenium
+	url = https://github.com/SeleniumHQ/selenium.git
+[submodule "third-party/swiftlang/swift"]
+	path = third-party/swiftlang/swift
+	url = https://github.com/swiftlang/swift.git
+[submodule "third-party/react-native-community/template"]
+	path = third-party/react-native-community/template
+	url = https://github.com/react-native-community/template.git
+[submodule "third-party/microsoft/PowerPlatformConnectors"]
+	path = third-party/microsoft/PowerPlatformConnectors
+	url = https://github.com/microsoft/PowerPlatformConnectors.git
+[submodule "third-party/microsoft/ALAppExtensions"]
+	path = third-party/microsoft/ALAppExtensions
+	url = https://github.com/microsoft/ALAppExtensions.git
+[submodule "third-party/laravel/laravel"]
+	path = third-party/laravel/laravel
+	url = https://github.com/laravel/laravel.git
+[submodule "third-party/Kitware/CMake"]
+	path = third-party/Kitware/CMake
+	url = https://github.com/Kitware/CMake.git
+[submodule "third-party/dotnet/wpf"]
+	path = third-party/dotnet/wpf
+	url = https://github.com/dotnet/wpf.git

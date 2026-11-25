@@ -69,3 +69,33 @@ External tools are opt-in. Their release versions and runtime requirements must 
 | [knadh/listmonk](https://github.com/knadh/listmonk) | Рассылки подписчикам и управление списками | [`e02fe0e3`](https://github.com/knadh/listmonk/commit/e02fe0e3ed0f6a4a3b103e815bca9dfd83fdb145) |
 | [formbricks/formbricks](https://github.com/formbricks/formbricks) | Опросы и сбор обратной связи | [`44bc3270`](https://github.com/formbricks/formbricks/commit/44bc3270ebd9301de6c008ee947e27c069f801c1) |
 | [growthbook/growthbook](https://github.com/growthbook/growthbook) | Управление экспериментами и флагами функций | [`7353f828`](https://github.com/growthbook/growthbook/commit/7353f828b2600141f1a45b71938505b76146cd90) |
+
+## Языки, SDK и платформы разработки
+
+| Проект | Что делает | Ревизия |
+|---|---|---|
+| [microsoft/TypeScript](https://github.com/microsoft/TypeScript) | TypeScript для веба и Node.js | [`502a9810`](https://github.com/microsoft/TypeScript/commit/502a981024b79219b447ed5f376a529df50118e3) |
+| [vitejs/vite](https://github.com/vitejs/vite) | Веб-сборка для React, Vue и других фреймворков | [`e16ca5a1`](https://github.com/vitejs/vite/commit/e16ca5a13d74dddd005763df9d4db9fa01c74a4d) |
+| [dotnet/aspnetcore](https://github.com/dotnet/aspnetcore) | C#, серверные приложения и API на .NET | [`d848fbf2`](https://github.com/dotnet/aspnetcore/commit/d848fbf2e3ead0c4f7aa53df35e9b808960a5dea) |
+| [PowerShell/PowerShell](https://github.com/PowerShell/PowerShell) | Кроссплатформенная автоматизация Microsoft | [`5fe72b3d`](https://github.com/PowerShell/PowerShell/commit/5fe72b3dfa98de0512497e1f4e4d8aaba99ecd59) |
+| [pnp/sp-dev-fx-webparts](https://github.com/pnp/sp-dev-fx-webparts) | Примеры расширений SharePoint Framework | [`52e10a16`](https://github.com/pnp/sp-dev-fx-webparts/commit/52e10a165aeaaacd73bd25ebdf0028d047843dc7) |
+| [microsoftgraph/msgraph-sdk-dotnet](https://github.com/microsoftgraph/msgraph-sdk-dotnet) | Microsoft Graph SDK для .NET | [`a2e3714d`](https://github.com/microsoftgraph/msgraph-sdk-dotnet/commit/a2e3714d58ec247b96e6069397801b3a3446f359) |
+| [android/nowinandroid](https://github.com/android/nowinandroid) | Пример приложения на Kotlin и Jetpack Compose | [`2982e63c`](https://github.com/android/nowinandroid/commit/2982e63cb691ad49cd009aab43dc206fee6699c2) |
+| [swiftlang/swift-package-manager](https://github.com/swiftlang/swift-package-manager) | Управление пакетами Swift | [`d0682c0d`](https://github.com/swiftlang/swift-package-manager/commit/d0682c0dfb94a23599b728218b6bed7250ea92dd) |
+| [flutter/flutter](https://github.com/flutter/flutter) | Dart и кроссплатформенные интерфейсы | [`cda12e64`](https://github.com/flutter/flutter/commit/cda12e640b67823ca397ea344578e359ccf6aa3c) |
+| [fastapi/fastapi](https://github.com/fastapi/fastapi) | Python API и OpenAPI | [`05e6df7e`](https://github.com/fastapi/fastapi/commit/05e6df7e906c3decba377c37548019973f40bf15) |
+| [django/django](https://github.com/django/django) | Python веб-приложения и администрирование | [`f14af5a8`](https://github.com/django/django/commit/f14af5a88472ca10e2e94b37d6c17ee48cbdeb4d) |
+| [astral-sh/uv](https://github.com/astral-sh/uv) | Управление Python-окружениями и зависимостями | [`e3e7c1ea`](https://github.com/astral-sh/uv/commit/e3e7c1eacb980339352a5ad69affcd3b6c206c92) |
+| [golang/go](https://github.com/golang/go) | Go: серверы, CLI и инфраструктура | [`ebe23719`](https://github.com/golang/go/commit/ebe23719615ca554bbb7d9dbdab9ea63ae98dd8f) |
+| [rust-lang/rust](https://github.com/rust-lang/rust) | Rust: системный код и CLI | [`96be22ca`](https://github.com/rust-lang/rust/commit/96be22caa35b5c36c3a6d00571915255cd32ffa5) |
+| [openjdk/jdk](https://github.com/openjdk/jdk) | Java и JVM | [`b0aae5c0`](https://github.com/openjdk/jdk/commit/b0aae5c00a0154854c8c5d4bd17aff311743215b) |
+| [postgres/postgres](https://github.com/postgres/postgres) | PostgreSQL и SQL | [`b4cc5e92`](https://github.com/postgres/postgres/commit/b4cc5e924b7a85f76637227002eb1a4be443d956) |
+| [dotnet/maui](https://github.com/dotnet/maui) | Мобильные и desktop-приложения на C# | [`80661edd`](https://github.com/dotnet/maui/commit/80661edd5de2657cb21e3c2cbb4ef97627c9e269) |
+| [SeleniumHQ/selenium](https://github.com/SeleniumHQ/selenium) | Браузерная автоматизация нескольких языков | [`0508ba92`](https://github.com/SeleniumHQ/selenium/commit/0508ba920631af61b3940b9b545be0ca5212ee2a) |
+| [swiftlang/swift](https://github.com/swiftlang/swift) | Компилятор и язык Swift | [`4e936821`](https://github.com/swiftlang/swift/commit/4e936821ff7f7f8bb5b06bd22967f66d87daff85) |
+| [react-native-community/template](https://github.com/react-native-community/template) | Шаблон React Native для iOS и Android | [`3c1a5b21`](https://github.com/react-native-community/template/commit/3c1a5b216a2bc570ae1de4ed0aee33c85c407a9a) |
+| [microsoft/PowerPlatformConnectors](https://github.com/microsoft/PowerPlatformConnectors) | Примеры коннекторов Power Platform | [`c5f24b6b`](https://github.com/microsoft/PowerPlatformConnectors/commit/c5f24b6b05ca4fce19aac0466b8ac6c323b61bac) |
+| [microsoft/ALAppExtensions](https://github.com/microsoft/ALAppExtensions) | Расширения Business Central на AL | [`64f19fc5`](https://github.com/microsoft/ALAppExtensions/commit/64f19fc57d7220b6a526452874e8fc6693d5c450) |
+| [laravel/laravel](https://github.com/laravel/laravel) | Стартовый проект Laravel на PHP | [`f32d7019`](https://github.com/laravel/laravel/commit/f32d7019cbd0ab0c378b3154c551d0c60c553ebc) |
+| [Kitware/CMake](https://github.com/Kitware/CMake) | Сборка C и C++ | [`4207edd6`](https://github.com/Kitware/CMake/commit/4207edd6abcaa33719037ec1095d7767f4c684b4) |
+| [dotnet/wpf](https://github.com/dotnet/wpf) | Windows desktop на C# и XAML | [`9d00e554`](https://github.com/dotnet/wpf/commit/9d00e554b9e5539f1e5b5867d30e443e93a76886) |
