@@ -64,3 +64,27 @@
 [submodule "third-party/openai/openai-agents-python"]
 	path = third-party/openai/openai-agents-python
 	url = https://github.com/openai/openai-agents-python.git
+[submodule "third-party/openai/evals"]
+	path = third-party/openai/evals
+	url = https://github.com/openai/evals.git
+[submodule "third-party/pydantic/pydantic"]
+	path = third-party/pydantic/pydantic
+	url = https://github.com/pydantic/pydantic.git
+[submodule "third-party/jqlang/jq"]
+	path = third-party/jqlang/jq
+	url = https://github.com/jqlang/jq.git
+[submodule "third-party/mikefarah/yq"]
+	path = third-party/mikefarah/yq
+	url = https://github.com/mikefarah/yq.git
+[submodule "third-party/duckdb/duckdb"]
+	path = third-party/duckdb/duckdb
+	url = https://github.com/duckdb/duckdb.git
+[submodule "third-party/pytest-dev/pytest"]
+	path = third-party/pytest-dev/pytest
+	url = https://github.com/pytest-dev/pytest.git
+[submodule "third-party/google/osv-scanner"]
+	path = third-party/google/osv-scanner
+	url = https://github.com/google/osv-scanner.git
+[submodule "third-party/hadolint/hadolint"]
+	path = third-party/hadolint/hadolint
+	url = https://github.com/hadolint/hadolint.git

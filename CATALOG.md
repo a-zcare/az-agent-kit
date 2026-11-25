@@ -29,3 +29,16 @@ Use one tool for each job by default. Spec Kit covers requirements. Superpowers 
 | [openai/openai-agents-python](https://github.com/openai/openai-agents-python) | Agent SDK reference for AZRIX | [`4e162c79`](https://github.com/openai/openai-agents-python/commit/4e162c79a4a951c6fc8b698d5c8279c1963c099b) |
 
 External tools are opt-in. Their release versions and runtime requirements must be chosen for the destination project. Each source retains its own license and attribution. Existing A-Z Care tools and configuration take precedence.
+
+## Дополнительные инструменты
+
+| Проект | Что делает | Ревизия |
+|---|---|---|
+| [openai/evals](https://github.com/openai/evals) | Методика оценки качества ответов на фиксированном наборе задач | [`8eac7a7d`](https://github.com/openai/evals/commit/8eac7a7de5215c907fbddc30efdaf316913eccdd) |
+| [pydantic/pydantic](https://github.com/pydantic/pydantic) | Проверка структурированных ответов и входных данных | [`2b555b79`](https://github.com/pydantic/pydantic/commit/2b555b79a603ab7eb27a23a9b1b9598897cdfef8) |
+| [jqlang/jq](https://github.com/jqlang/jq) | Проверка и преобразование JSON | [`5c001b18`](https://github.com/jqlang/jq/commit/5c001b18d7237cce1fdba63608732163f978dd23) |
+| [mikefarah/yq](https://github.com/mikefarah/yq) | Работа с YAML и конфигурациями | [`f2944b82`](https://github.com/mikefarah/yq/commit/f2944b823f84906a127dbd29e4c2a3e60c4e550e) |
+| [duckdb/duckdb](https://github.com/duckdb/duckdb) | Локальный анализ CSV, JSON и Parquet | [`541ea8aa`](https://github.com/duckdb/duckdb/commit/541ea8aae5c4a53989cd02a6ac311dfb6c50e681) |
+| [pytest-dev/pytest](https://github.com/pytest-dev/pytest) | Тесты Python и проверка регрессий | [`02576a56`](https://github.com/pytest-dev/pytest/commit/02576a56db88956f75a581dfbabce978b62211ca) |
+| [google/osv-scanner](https://github.com/google/osv-scanner) | Поиск известных уязвимостей в зависимостях | [`66586f4a`](https://github.com/google/osv-scanner/commit/66586f4a200a7b08f0e202ac1894bc7670424ede) |
+| [hadolint/hadolint](https://github.com/hadolint/hadolint) | Статическая проверка Dockerfile | [`1d901b9c`](https://github.com/hadolint/hadolint/commit/1d901b9c0b0d0445d19b1a9128d89fa55bb4604e) |
