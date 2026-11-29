@@ -8,6 +8,10 @@ Checks the frontmatter rules from https://agentskills.io/specification:
   - description: required, non-empty, at most 1024 chars
   - compatibility: optional, 1-500 chars when present
 
+Also checks shared instructions for hard-coded model names and common
+credential formats. The kit's default tree checks its compatibility copies
+and AGENTS.md as well.
+
 Usage:
     python scripts/validate_skills.py [skills_dir]
 
@@ -25,6 +29,20 @@ NAME_MAX = 64
 DESCRIPTION_MAX = 1024
 COMPATIBILITY_MAX = 500
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+MODEL_PATTERN = re.compile(
+    r"\b(?:gpt[- ]?\d[\w.-]*|o[134]-(?:mini|preview|pro)|"
+    r"claude[- ](?:\d|opus\b|sonnet\b|haiku\b)|"
+    r"(?:gemini|qwen|llama|mistral|deepseek|grok|gemma|phi)[- ]?(?:v?\d|r1\b))",
+    re.IGNORECASE,
+)
+SECRET_PATTERN = re.compile(
+    r"-----BEGIN [A-Z ]*PRIVATE KEY-----|"
+    r"\b(?:gh[pousr]_[a-zA-Z0-9]{30,}|github_pat_[a-zA-Z0-9_]{30,}|"
+    r"sk-[a-zA-Z0-9_-]{20,}|xox[baprs]-[a-zA-Z0-9-]{16,}|"
+    r"(?:AKIA|ASIA)[A-Z0-9]{16}|AIza[a-zA-Z0-9_-]{35})\b|"
+    r"https?://[^\s/@:]+:[^\s/@]+@|"
+    r"""\b(?:[A-Z0-9_]*(?:TOKEN|PASSWORD|SECRET|API_KEY))\s*[:=]\s*["'][^\s"']{12,}["']""",
+)
 
 
 def read_frontmatter(text):
@@ -41,8 +59,8 @@ def read_frontmatter(text):
 
     try:
         data = yaml.safe_load("\n".join(lines[1:end]))
-    except yaml.YAMLError as exc:
-        return None, f"frontmatter is not valid YAML: {exc}"
+    except yaml.YAMLError:
+        return None, "frontmatter is not valid YAML"
 
     if not isinstance(data, dict):
         return None, "frontmatter must be a set of 'key: value' fields"
@@ -64,29 +82,39 @@ def check_text_field(data, field, max_len, required):
     return []
 
 
+def check_instructions(text):
+    problems = []
+    for number, line in enumerate(text.splitlines(), start=1):
+        if MODEL_PATTERN.search(line):
+            problems.append(f"line {number}: concrete model reference")
+        if SECRET_PATTERN.search(line):
+            problems.append(f"line {number}: possible credential")
+    return problems
+
+
 def validate_skill(skill_dir):
     """Return a list of problems found in one skill folder."""
     skill_file = skill_dir / "SKILL.md"
     if not skill_file.is_file():
         return ["SKILL.md is missing"]
 
-    data, error = read_frontmatter(skill_file.read_text(encoding="utf-8"))
+    text = skill_file.read_text(encoding="utf-8")
+    problems = check_instructions(text)
+    data, error = read_frontmatter(text)
     if error:
-        return [error]
+        return [error, *problems]
 
-    problems = check_text_field(data, "name", NAME_MAX, required=True)
+    name_problems = check_text_field(data, "name", NAME_MAX, required=True)
+    problems += name_problems
     name = data.get("name")
-    if not problems:
+    if not name_problems:
         if not NAME_PATTERN.match(name):
             problems.append(
-                f"'name' is '{name}', use only lowercase letters, digits and "
+                "'name' must use only lowercase letters, digits and "
                 "single hyphens, not at the start or end"
             )
         if name != skill_dir.name:
-            problems.append(
-                f"'name' is '{name}' but the folder is '{skill_dir.name}', "
-                "they must match"
-            )
+            problems.append("'name' and the folder must match")
 
     problems += check_text_field(data, "description", DESCRIPTION_MAX, required=True)
     problems += check_text_field(data, "compatibility", COMPATIBILITY_MAX, required=False)
@@ -99,6 +127,26 @@ def report(path, problem):
         print(f"::error file={path}::{problem}")
     else:
         print(f"{path}: {problem}")
+
+
+def validate_shared_files(skills_root, checkout):
+    compatibility = checkout / ".agents" / "skills"
+    canonical = {p.parent.name: p for p in skills_root.glob("az-*/SKILL.md")}
+    mirrors = {p.parent.name: p for p in compatibility.glob("az-*/SKILL.md")}
+    problems = []
+    for name in sorted(canonical.keys() | mirrors.keys()):
+        mirror = compatibility / name / "SKILL.md"
+        if (name not in canonical or name not in mirrors or mirror.is_symlink()
+                or mirror.read_text(encoding="utf-8") != canonical[name].read_text(encoding="utf-8")):
+            problems.append((mirror, "must match the canonical skill as a regular file"))
+    agents = checkout / "AGENTS.md"
+    if agents.is_file():
+        problems.extend((agents, problem) for problem in check_instructions(agents.read_text(encoding="utf-8")))
+    else:
+        problems.append((agents, "shared instructions are missing"))
+    for path, problem in problems:
+        report(path, problem)
+    return bool(problems)
 
 
 def main(argv):
@@ -121,7 +169,9 @@ def main(argv):
             failed += 1
 
     print(f"Checked {len(skill_dirs)} skill(s), {failed} with problems.")
-    return 1 if failed else 0
+    checkout = Path(__file__).resolve().parents[1]
+    shared_failed = skills_root.resolve() == checkout / "skills" and validate_shared_files(skills_root, checkout)
+    return 1 if failed or shared_failed else 0
 
 
 if __name__ == "__main__":

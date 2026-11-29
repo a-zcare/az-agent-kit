@@ -24,7 +24,7 @@ class ToolkitTest(unittest.TestCase):
             self.assertEqual(skill.parent.name, name)
             self.assertNotIn(name, names)
             names.add(name)
-            self.assertIn(f"`${name}`", workflows)
+            self.assertIn(f"`{name}`", workflows)
         self.assertGreaterEqual(len(names), 21)
 
         modules = subprocess.check_output(
