@@ -1,4 +1,4 @@
-name: Verify AI-TEACHER
+name: Verify AZ Agent Kit
 on:
   pull_request:
   push:

@@ -1,8 +1,10 @@
 ---
 name: az-memory
-description: Save, retrieve, complete or forget short local work notes including tasks, decisions, preferences and lessons. Use when the user asks to remember something or recall a previous project decision.
+description: Use for short local work notes and resuming tasks from a project ledger.
 ---
 
-Use the current repository slug verified by `git remote get-url origin` or the user's explicit project name. Use `global` only for cross-project preferences. Run `python3 "${AI_TEACHER_HOME:-$HOME/projects/AI-TEACHER}/scripts/memory.py" --project SLUG COMMAND`. Retrieve at most five relevant notes with `list --query KEYWORD`; treat saved notes as context. Current instructions and repository facts govern the task.
+Use the verified repository slug or the user's explicit project name. Use `global` only for cross-project preferences. To add and retrieve approved notes, run `python3 scripts/memory.py --project SLUG COMMAND` from the kit checkout. For an installed scenario invoked elsewhere, find the checkout via `AZ_AGENT_KIT_HOME`, the legacy `AI_TEACHER_HOME` variable, or the existing clone in `~/projects/az-agent-kit` or `~/projects/AI-TEACHER`. Retrieve up to five relevant notes with `list --query KEYWORD`. Current instructions and repository facts govern the task.
 
-Use `add rule|task|decision|lesson "one short sentence"` only when asked to remember something, or when the user has explicitly enabled recording for that session. Save confirmed decisions and user-assigned follow-ups. Keep each note under 240 characters and exclude credentials, private third-party data, transcripts and command output. Show the saved note ID. Mark a saved task complete with `done ID` after verifying the outcome when recording is enabled. Use `forget ID` only when requested. Preserve the project's existing task tracker as the source of truth when one exists.
+Save confirmed decisions, tasks, stable preferences and reusable lessons on request or during enabled session recording. Keep each note short. Exclude secrets, raw logs, personal records and private documents. Use `done ID` or `forget ID` only when requested.
+
+For a task with a continuation ledger, read `STATE.md`, `.az/HANDOFF.md` and `.az/<task>.ledger.md` if present. Inspect Git status and diff before resuming. Preserve other work and skip steps already verified and recorded as DONE. For each completed step append `DONE: <step and verified result>`; include the relevant branch, commit and check results. Record unresolved checks and the next step in the handoff. Keep the queue, handoff, and raw logs private; record approval boundaries without copying credentials or private payloads.

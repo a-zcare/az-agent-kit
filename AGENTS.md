@@ -7,3 +7,5 @@ Use one primary A-Z workflow per task. Follow up with QA or review when applicab
 Use the user's requested language and follow the target repository's language conventions. Report verified results and outstanding checks. Consult WORKFLOWS.md when choosing a workflow or integration for this repository.
 
 For requests to remember or recall work notes, use az-memory. Save confirmed tasks and decisions only when requested or while session recording is explicitly enabled. Keep project notes scoped to their repository.
+
+Use the scenario az-delivery for implementation and debugging. Read its shared instructions in skills/az-delivery/SKILL.md when working from the kit. Keep private project guidance and personal notes in the target project or outside version control.

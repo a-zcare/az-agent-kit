@@ -1,6 +1,6 @@
 ---
 name: az-flow
-description: Carry a product change from idea or issue through delivery, acceptance and release readiness. Use when asked to take a feature end to end, coordinate existing AI-TEACHER workflows, or resume a task across code, design and testing.
+description: Carry a product change from idea or issue through delivery, acceptance and release readiness. Use when asked to take a feature end to end, coordinate existing AZ Agent Kit workflows, or resume a task across code, design and testing.
 ---
 
 # Carry a product change through delivery
