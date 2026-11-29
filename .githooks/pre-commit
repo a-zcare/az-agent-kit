@@ -1,0 +1,11 @@
+#!/bin/sh
+# Secret scan of staged changes (A-Z security baseline, Stage 3).
+# Install: sh scripts/install-hooks.sh   |   Emergency bypass (avoid): git commit --no-verify
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "pre-commit: gitleaks not found. Install: https://github.com/gitleaks/gitleaks/releases (free) or 'brew install gitleaks'." >&2
+  exit 1
+fi
+gitleaks git --pre-commit --staged --redact --no-banner --exit-code 1 . || {
+  echo "pre-commit: possible secret in staged changes. Remove it, move it to .env (gitignored) or, if it is a reviewed false positive, add its fingerprint to .gitleaksignore." >&2
+  exit 1
+}
