@@ -1,14 +1,14 @@
 # Contributing
 
-Thank you for your interest. This project is prepared for open source and is not public yet; until then contributions are accepted from the owner only.
+Thank you for your interest. Use Issues for reproducible bugs or proposed changes. Follow [SECURITY.md](SECURITY.md) for confidential reports.
 
 ## Workflow
 
-1. Fork the repository (external contributors) or create a branch `az/<task>` (maintainers). Pull requests from forks only.
+1. Fork the repository (external contributors) or create a branch `az/<task>` (maintainers). Submit changes through pull requests.
 2. One topic per PR. Describe what and why, how it was tested and how to roll back.
 3. Run `sh scripts/install-hooks.sh` once, then `scripts/local-ci.sh` before opening a PR.
 4. Never commit secrets, tokens, real IDs (Telegram/Discord/chat IDs), personal data or private paths. Use `.env.example` with placeholders.
-5. `main` is protected: no force push, merge only through a PR with green checks.
+5. Merge to `main` through a pull request with green checks. Force pushes are prohibited.
 
 ## CI for forks
 
