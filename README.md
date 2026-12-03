@@ -1,8 +1,8 @@
 # AZ Agent Kit
 
 AZ Agent Kit provides reusable workflows for project planning, implementation,
-testing and release review. Use the catalog directly, install selected
-instructions for Codex or Claude Code, or connect it to AZ AI Center.
+testing and release review. Use the catalog directly, install the
+workflow catalog for Codex or Claude Code, or connect it to AZ AI Center.
 
 [Русский](README.ru.md) · [Workflows](WORKFLOWS.md) · [Playbook](PLAYBOOK.md) · [Tool catalog](CATALOG.md)
 
