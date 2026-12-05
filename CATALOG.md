@@ -1,4 +1,4 @@
-# AI-TEACHER tool catalog
+# AZ Agent Kit tool catalog
 
 Use one tool for each job by default. Spec Kit covers requirements. Superpowers covers implementation discipline. Prefer existing automated tests for repeatable QA and Playwright MCP for interactive inspection. Use Impeccable as the starting point for design critique and one redesign reference when needed. Use one dependency update bot per repository.
 
