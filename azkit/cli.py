@@ -30,6 +30,15 @@ def out(data, as_json: bool) -> None:
         print(dump_yaml(data), end="")
 
 
+def external_line(ext: dict) -> str:
+    """One line about an external requirement; apps are looked up on PATH."""
+    label = f"{ext.get('kind')} {ext.get('name')} for {ext['for']}"
+    if ext.get("kind") == "app" and ext.get("name"):
+        found = shutil.which(str(ext["name"]))
+        return f"found: {label} ({found})" if found else f"not installed: {label}"
+    return f"check manually: {label}"
+
+
 def personal_skill_state() -> dict:
     path = config_dir() / "skills.yaml"
     data = load_yaml(path) if path.is_file() else {}
@@ -109,7 +118,7 @@ def cmd_skills(args, reg: Registry) -> int:
             else:
                 print(f"{len(result.get('changed', []))} file(s) written to {result['skills_dir']}; lock {result['lock']}")
             for ext in result["external"]:
-                print(f"needs (not installed): {ext.get('kind')} {ext.get('name')} for {ext['for']}")
+                print(external_line(ext))
             for c in result["conflicts"]:
                 print(f"conflict: {c['kind']} {', '.join(c['skills'])}: {c['detail']} -> {c['resolution']}")
         return 0
