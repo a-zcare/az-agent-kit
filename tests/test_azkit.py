@@ -396,7 +396,7 @@ class MemoryTest(Isolated):
     def legacy_db(self) -> Path:
         path = self.root / "legacy" / "ai-teacher" / "memory.sqlite3"
         path.parent.mkdir(parents=True)
-        with sqlite3.connect(path) as db:
+        with contextlib.closing(sqlite3.connect(path)) as db, db:
             db.execute("CREATE TABLE notes (id INTEGER PRIMARY KEY AUTOINCREMENT, project TEXT NOT NULL, "
                        "kind TEXT NOT NULL, text TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0)")
             db.execute("INSERT INTO notes(project, kind, text) VALUES ('alpha', 'task', 'old task')")
@@ -470,7 +470,7 @@ class MemoryTest(Isolated):
     def test_prune_removes_expired(self):
         mem = Memory(self.root / "m.sqlite3")
         nid = mem.add("alpha", "task", "short lived", expires_days=1)
-        with sqlite3.connect(mem.path) as db:
+        with contextlib.closing(sqlite3.connect(mem.path)) as db, db:
             db.execute("UPDATE notes SET expires_at='2000-01-01T00:00:00+00:00' WHERE id=?", (nid,))
         self.assertEqual(mem.prune(), 1)
 
