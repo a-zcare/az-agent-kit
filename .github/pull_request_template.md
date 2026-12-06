@@ -2,13 +2,17 @@
 
 <!-- short description, link to issue -->
 
-## Checks (MASTER section 10)
+## Checks
 
 - [ ] Branch `az/<task>` → PR to `main`; no direct commits to `main`, no force push
-- [ ] `scripts/local-ci.sh` passed (secrets diff + history, audit, tests, build) — result pasted below
-- [ ] No secrets, tokens, personal data or real customer data in the diff
-- [ ] README / docs updated
-- [ ] Rollback described (how to revert this change)
+- [ ] `python3 -m unittest discover tests` and `python3 scripts/azkit.py skills validate` pass
+- [ ] New or changed skills: `skills/` and `.agents/skills/` identical, `manifest.yaml` updated, listed in WORKFLOWS.md, scanned (`azkit skills scan`)
+- [ ] New upstream source: pinned SHA, license and decision in `catalog/upstream/upstream.yaml`; no AGPL/GPL code copied
+- [ ] `scripts/local-ci.sh` passed (secrets diff + history, audit, tests) — result pasted below
+- [ ] No secrets, tokens, personal data, private project details or real customer data in the diff
+- [ ] Evaluation claims are backed by saved results (`evaluations/results`), not single runs or mock runs
+- [ ] README / docs / CHANGELOG updated
+- [ ] Rollback described
 
 ## local-ci result
 
