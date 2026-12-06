@@ -119,7 +119,8 @@ def apply(registry: Registry, the_plan: dict, *, force: bool = False, dry_run: b
         tmp.replace(target)
         changed.append(action["id"])
     history = lock.get("history", [])
-    if lock.get("skills") is not None:
+    # Record a step also on the first install over existing files, so their backup can be restored.
+    if lock.get("skills") is not None or backup_root.is_dir():
         history.append({"date": lock.get("date"), "skills": lock.get("skills"), "backup": str(backup_root) if changed else None,
                         "added": [a["id"] for a in the_plan["actions"] if a["action"] == "add"]})
     skills = dict(lock.get("skills", {}))
