@@ -1,0 +1,18 @@
+id: data-analyst
+name: Data Analyst
+description: Data validation, analysis, metrics and reporting.
+includes:
+- minimal
+skills:
+- az-data
+- az-metrics
+- az-experiment
+- az-research
+- az-writing
+roles:
+- data-analyst
+suggested_tools:
+- duckdb
+- jq
+- yq
+suggested_mcp: []

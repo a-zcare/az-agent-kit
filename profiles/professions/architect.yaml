@@ -1,0 +1,19 @@
+id: architect
+name: Architect
+description: System design, research and technical decisions.
+includes:
+- minimal
+skills:
+- az-architecture
+- az-research
+- az-api
+- az-stack
+- az-review
+- az-plan
+roles:
+- software-architect
+- technical-reviewer
+suggested_tools:
+- mermaid
+suggested_mcp:
+- context7

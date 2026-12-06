@@ -1,0 +1,17 @@
+# How agents should work with you. Copied to ~/.config/az-agent-kit/preferences.yaml.
+language:
+  conversation: ""      # e.g. Russian
+  code: English
+  documentation: ""     # empty = follow the project
+style:
+  answers: concise and practical
+  detail: medium        # low | medium | high
+autonomy: ask before irreversible or external actions; otherwise continue until the result is verified
+rules: []
+git: []
+testing: []
+documentation: []
+completion: []
+budget: ""              # e.g. "no paid AI calls without asking"
+enabled_profiles: [developer]
+preferred_models: []    # capability needs or provider ids, not fixed model versions

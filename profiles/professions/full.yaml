@@ -1,0 +1,9 @@
+id: full
+name: Full
+description: Every reviewed skill in the catalog. External tools, MCP servers and services are still not installed
+  or started.
+includes: []
+skills: all
+roles: []
+suggested_tools: []
+suggested_mcp: []

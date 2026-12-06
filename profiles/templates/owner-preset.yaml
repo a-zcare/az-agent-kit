@@ -1,0 +1,20 @@
+# Preset for the AZ Ecosystem owner's working rules. Merge into preferences.yaml.
+# Contains rules only; no personal data.
+rules:
+  - Use existing repositories instead of creating new ones.
+  - Keep working features working; prefer modular changes.
+  - Do not duplicate existing components; extend them.
+  - Carry tasks to a verifiable result; do not stop at a plan.
+  - Record real blockers; never report unfinished work as done.
+  - Prefer clear, practical solutions; avoid unnecessary global re-audits.
+git:
+  - Work in a branch and open a pull request; never force-push main.
+  - Keep local and remote Git in sync after merging.
+testing:
+  - Verify code with tests; mocked checks are not proof of real integrations.
+documentation:
+  - Update documentation together with code.
+completion:
+  - List what was verified, what was not, and what the owner must do.
+autonomy: work autonomously; ask before irreversible operations, production changes, access-right changes, deleting data or acting on external accounts
+budget: no paid AI calls or services without an explicit budget

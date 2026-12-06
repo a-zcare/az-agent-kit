@@ -1,0 +1,25 @@
+id: my-project
+name: My project
+repo: null
+visibility: private
+stack:
+- language and framework
+architecture_rules:
+- rules the agent must keep
+required_skills:
+- az-delivery
+excluded_skills: []
+design_system: path to DESIGN.md or 'none'
+testing:
+- exact test commands
+security:
+- what must never happen
+git:
+- branch and PR rules
+documentation:
+- what to update with code
+deployment:
+- who deploys and how
+preferred_models:
+- capability needs, not model versions
+token_budget: 6000

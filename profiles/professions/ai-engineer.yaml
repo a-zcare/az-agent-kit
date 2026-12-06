@@ -1,0 +1,19 @@
+id: ai-engineer
+name: AI Engineer
+description: AI features, evaluation, data and machine learning.
+includes:
+- developer
+skills:
+- az-ai
+- az-eval
+- az-ml
+- az-data
+- az-python
+roles:
+- ai-engineer
+- ml-engineer
+- data-engineer
+suggested_tools:
+- promptfoo (optional)
+suggested_mcp:
+- context7

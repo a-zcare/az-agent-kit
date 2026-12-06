@@ -1,0 +1,6 @@
+# What agents may do. Skills and roles can never grant more than this.
+granted: [read-repo, write-repo, shell]   # add network, browser, external-accounts, active-testing deliberately
+memory:
+  share_private_with: [local]             # provider kinds that may see private notes: local, api
+tools:
+  allowed: []                             # optional allowlist of external tools

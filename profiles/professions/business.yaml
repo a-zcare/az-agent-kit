@@ -1,0 +1,23 @@
+id: business
+name: Business
+description: Market, product, pricing, growth and metrics.
+includes: []
+skills:
+- az-market
+- az-discovery
+- az-product
+- az-pricing
+- az-growth
+- az-metrics
+- az-experiment
+- az-marketing
+- az-writing
+- az-research
+- az-plan
+roles:
+- business-strategist
+- market-researcher
+- financial-analyst
+- product-manager
+suggested_tools: []
+suggested_mcp: []

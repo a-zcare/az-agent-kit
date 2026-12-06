@@ -1,0 +1,20 @@
+id: backend
+name: Backend Developer
+description: Services, APIs, databases and operations.
+includes:
+- developer
+skills:
+- az-api
+- az-python
+- az-systems
+- az-data
+- az-observability
+- az-performance
+roles:
+- backend-developer
+- database-engineer
+- python-developer
+suggested_tools:
+- testcontainers
+suggested_mcp:
+- context7

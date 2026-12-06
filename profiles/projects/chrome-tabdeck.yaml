@@ -1,0 +1,33 @@
+id: chrome-tabdeck
+name: Chrome TabDeck
+repo: https://github.com/a-zcare/chrome-tabdeck
+visibility: public
+stack:
+- TypeScript
+- Chrome extension Manifest V3
+- Vite
+- Playwright
+architecture_rules:
+- minimal extension permissions
+- no remote code
+required_skills:
+- az-web
+- az-browser-qa
+excluded_skills:
+- az-android
+- az-apple
+design_system: project CSS tokens; light and dark
+testing:
+- npm test
+- npm run test:browser
+security:
+- review requested permissions on every change
+git:
+- branch az/<task>, PR to main
+documentation:
+- README and docs/
+deployment:
+- Chrome Web Store publishing only by the owner
+preferred_models:
+- any
+token_budget: 6000
