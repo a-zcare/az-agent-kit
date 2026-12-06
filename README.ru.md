@@ -1,49 +1,140 @@
 # AZ Agent Kit
 
-Набор универсальных сценариев и каталог инструментов. Общие инструкции находятся в [AGENTS.md](AGENTS.md), сценарии в [skills/](skills/). Например, «используй сценарий az-delivery, чтобы найти причину сбоя тестов».
+Модульная библиотека навыков, профилей агентов, сценариев, памяти, управления контекстом и проверки качества для Codex, Claude, GPT, Grok, Gemini и локальных моделей. Не привязана к одному провайдеру.
 
-## Установка
+[English](README.md) · [Сценарии](WORKFLOWS.md) · [От идеи до релиза](PLAYBOOK.md) · [Каталог инструментов](CATALOG.md) · [Архитектура](docs/ARCHITECTURE.md) · [Установка](docs/INSTALL.md) · [Провайдеры](docs/PROVIDERS.md) · [Профили](docs/PROFILES.md) · [Изменения](CHANGELOG.md)
 
-Для установки нужен локальный Git-клон и Python 3.9 или новее. Обычный клон содержит инструкции и ссылки на сторонние проекты.
+Один каталог навыков в открытом формате [Agent Skills](https://agentskills.io) (`SKILL.md`) и небольшой движок `azkit`. Движок выбирает навыки под задачу, укладывает их в контекстное окно модели и передаёт в нужный инструмент. Один и тот же навык работает в Codex, Claude Code, Gemini CLI, ChatGPT, Grok, Claude.ai, Ollama, LM Studio, llama.cpp, vLLM и любом OpenAI-совместимом API.
+
+## Состав
+
+| Часть | Что делает | Где |
+|---|---|---|
+| Навыки | 44 сценария в 10 категориях: `SKILL.md` и `manifest.yaml` | [`skills/`](skills), копия в [`.agents/skills/`](.agents/skills) |
+| Маршрутизатор | Выбирает один основной навык и добавляет второй только при необходимости, объясняет выбор | `azkit route` |
+| Менеджер контекста | Собирает правила, задачу, навыки, предпочтения и память в пределах бюджета токенов (4 уровня) | `azkit context` |
+| Адаптеры | Создают нужные файлы для каждого инструмента | `azkit export` |
+| Установщик | Установка по профилю или по имени: lock-файл, пробный запуск, обновление, откат, удаление | `azkit skills install`, `scripts/install.sh`, `scripts/install.ps1` |
+| Профили | 21 профиль профессий (можно выбрать несколько), профили проектов, личные настройки | [`profiles/`](profiles), `~/.config/az-agent-kit` |
+| Роли | 37 специализированных ролей; роль не даёт дополнительных разрешений | [`agents/`](agents) |
+| Память | Локальные заметки SQLite: области, уроки, экспорт и импорт, краткая сводка для новой сессии | `azkit memory` |
+| Передача задачи | Единый формат передачи задачи между агентами и провайдерами | `azkit handoff` |
+| Провайдеры и модели | 17 провайдеров; заявленные возможности и проверенные факты | `azkit providers`, `azkit models` |
+| Проверка качества | Сравнение модели с навыком и без него в пределах бюджета вызовов | `azkit skills evaluate` |
+| Безопасность | Сканер, статусы навыков, закреплённые upstream-источники, MCP без автозапуска | `azkit skills scan`, `azkit upstream` |
+
+```mermaid
+flowchart LR
+  R[Запрос] --> RT[Маршрутизатор]
+  P[Профили] --> RT
+  M[Возможности модели] --> RT
+  RT --> D[Зависимости и конфликты]
+  D --> C[Менеджер контекста]
+  MEM[Сводка памяти] --> C
+  PREF[Личные и проектные настройки] --> C
+  C --> A[Адаптер]
+  A --> H1[Папка навыков Codex / Claude Code]
+  A --> H2[Файл контекста Gemini CLI / Aider]
+  A --> H3[Файл для вставки в ChatGPT / Grok / Claude.ai]
+  A --> H4[Modelfile Ollama / JSON для OpenAI-совместимых API]
+```
+
+## Категории
+
+`development` · `platforms` · `memory` · `design` · `business` · `agents` · `security` · `writing` · `ai-data` · `operations`. Полный список: `python3 scripts/azkit.py skills list` или [WORKFLOWS.md](WORKFLOWS.md).
+
+## Быстрый старт
+
+Нужны Git, Python 3.9 или новее и PyYAML. После клонирования сеть не нужна.
 
 ```bash
 git clone https://github.com/a-zcare/az-agent-kit.git
 cd az-agent-kit
-python3 scripts/install.py --user --target all
+python3 -m pip install --user pyyaml==6.0.3
+python3 scripts/azkit.py doctor
 ```
 
-В PowerShell используй `py -3` вместо `python3`. Установщик копирует 38 сценариев `az-*`. Два исходных дизайн-сценария доступны напрямую в `skills/`. Вместо `--user` можно указать путь к существующему проекту.
-
-| Цель | Для пользователя | Для проекта |
-|---|---|---|
-| `codex` (по умолчанию) | `~/.agents/skills/` | `.agents/skills/` |
-| `claude` | `~/.claude/skills/` | `.claude/skills/` |
-| `all` | Обе папки | Обе папки |
-
-`CLAUDE.md` подключает общие инструкции. Для проверки используй `python3 scripts/install.py --user --target all --check`. Проверка только читает файлы и сообщает об отсутствующих, изменённых и повторяющихся сценариях. Совпадение имени между двумя разными целями ожидаемо. Повторный обычный запуск добавляет отсутствующие сценарии. Если файл изменён локально, установка останавливается до записи.
-
-После `git pull --ff-only` используй `python3 scripts/install.py --user --target all --update`. Обновление распознаёт прежние версии из истории Git и учитывает старый путь `.agents/skills/`. Используй полный клон для распознавания ранних версий. Чтобы вернуться к предыдущему набору, выбери проверенную ревизию в отдельном checkout с полной историей и восстанови нужные версии после сравнения с локальными правками.
-
-Если у тебя уже есть клон AI-TEACHER, обнови его origin через `git remote set-url origin https://github.com/a-zcare/az-agent-kit.git`. Имя локальной папки можно сохранить.
-
-## Другие клиенты
-
-- **AZ AI Center** читает обычные файлы из `.agents/skills/*/SKILL.md` в закреплённом коммите. Путь сохранён. Редактируй `skills/az-*/SKILL.md` и копируй изменения в соответствующий файл `.agents/skills/`. Валидатор проверяет совпадение.
-- В AZ AI Center добавь каталог через `az-agents skills add-source --name az-agent-kit --git https://github.com/a-zcare/az-agent-kit --ref main`. Раздел AI Skills / Agent Kit показывает закреплённый коммит. Для обновления используй `az-agents skills update-source --name az-agent-kit`, для возврата к предыдущему коммиту — `az-agents skills rollback --name az-agent-kit`. При переходе со старого локального AI-TEACHER используй `az-agents skills migrate`.
-- **Ollama и Qwen** получают выбранные инструкции как текст контекста через AZ AI Center или вручную. Для **Aider** доступен Markdown, для **Continue** AZ AI Center умеет формировать правило проекта. Текст `AGENTS.md` и нужного `SKILL.md` также можно передать вручную.
-
-Персональные заметки, приватные инструкции проекта и очередь храни в целевом проекте или локально вне Git. Для SQLite-заметок смотри [MEMORY.md](MEMORY.md), для очереди — [runner](runner/README.md).
-
-## Сценарии и инструменты
-
-[Сценарии](WORKFLOWS.md) · [Маршруты от идеи до релиза](PLAYBOOK.md) · [Каталог инструментов](CATALOG.md) · [Оценка на задачах](docs/evaluation.md)
-
-Сторонние проекты закреплены обычными Git-ссылками. [Таблица лицензий и ревизий](THIRD_PARTY.md) описывает условия проверки перед загрузкой или распространением. После проверки лицензии можно получить отдельный инструмент, например:
+Установка навыков для одной или нескольких профессий в проект. Сначала пробный запуск:
 
 ```bash
-git submodule update --init -- third-party/microsoft/playwright-mcp
+scripts/install.sh --profile developer,designer --host codex --project /path/to/project --dry-run
+scripts/install.sh --profile developer,designer --host codex --project /path/to/project
+scripts/install.sh status --host codex --project /path/to/project
+scripts/install.sh rollback --host codex --project /path/to/project
 ```
 
-Сценарии работают без сервера, API-ключей или подписки. У подключаемых инструментов могут быть собственные требования.
+В Windows используй `.\scripts\install.ps1` с теми же аргументами. Подробно: [docs/INSTALL.md](docs/INSTALL.md).
 
-Исходный [AI Design Skills](https://github.com/elayadesign/ai-design-skills) сохранён с его историей, [документацией](UPSTREAM-README.md) и [лицензией MIT и авторством Elaya](LICENSE).
+## Работа с любой моделью
+
+```bash
+python3 scripts/azkit.py route "проверь этот pull request на регрессии" --explain
+python3 scripts/azkit.py context --skills az-review --level compact --task "Проверь diff" --report
+python3 scripts/azkit.py export --host chatgpt --profile developer --dest ./out
+python3 scripts/azkit.py export --host ollama --model qwen3:8b --skills az-delivery --dest ./out
+```
+
+| Инструмент | Как передаются инструкции |
+|---|---|
+| Codex, Claude Code | Папка навыков (`.agents/skills`, `.claude/skills`) и `AZ-CONTEXT.md` |
+| Gemini CLI, Aider, другие агенты | Файл контекста (`GEMINI.md`, `CONVENTIONS.md`, `AZ-INSTRUCTIONS.md`) |
+| Continue | Папка правил |
+| ChatGPT, Claude.ai, Grok, Gemini (веб) | Файл для вставки в инструкции проекта |
+| Ollama | `Modelfile` с блоком `SYSTEM` |
+| LM Studio, llama.cpp, vLLM, OpenAI-совместимые API | Системный промпт или JSON запроса |
+| AZ AI Center | Git-источник каталога |
+
+Полная матрица: [docs/PROVIDERS.md](docs/PROVIDERS.md).
+
+## Профили и личные настройки
+
+Можно выбрать одну или несколько профессий: `minimal`, `developer`, `fullstack`, `frontend`, `backend`, `mobile`, `devops`, `cloud`, `architect`, `designer`, `business`, `marketing`, `product-manager`, `security`, `research`, `ai-engineer`, `data-analyst`, `technical-writer`, `personal-assistant`, `custom`, `full`. Профиль `full` включает все проверенные навыки каталога и не устанавливает внешние инструменты и сервисы.
+
+Личные предпочтения (язык, стиль, автономность, правила git, бюджет, разрешения, провайдеры) хранятся в `~/.config/az-agent-kit` и не попадают в репозиторий:
+
+```bash
+python3 scripts/azkit.py profiles init
+```
+
+Подробно: [docs/PROFILES.md](docs/PROFILES.md).
+
+## Память и передача задачи
+
+```bash
+python3 scripts/azkit.py memory add --project my-app decision "Кэш храним в SQLite"
+python3 scripts/azkit.py memory add --project my-app lesson "Сетевые тесты нестабильны" --do-instead "Подменять HTTP-клиент"
+python3 scripts/azkit.py memory brief --project my-app --budget 400
+python3 scripts/azkit.py handoff create --project my-app --task "Вход" --goal "Пользователь входит" --state "Форма готова" --next-action "Тест API"
+```
+
+База та же, что у `scripts/memory.py` (`~/.local/share/ai-teacher/memory.sqlite3`); она обновляется на месте с резервной копией. Приватные заметки не передаются облачным моделям без разрешения в политике. Подробно: [MEMORY.md](MEMORY.md).
+
+## AZ AI Center
+
+```bash
+az-agents skills add-source --name az-agent-kit --git https://github.com/a-zcare/az-agent-kit --ref main
+az-agents skills enable
+```
+
+`az-agents skills update-source` и `az-agents skills rollback` (или страница Agent Kit в веб-интерфейсе AZ AI Center) переносят и возвращают закреплённую ревизию. Чтобы использовать движок из AZ AI Center, один раз укажи проверенный локальный checkout: `az-agents kit configure ~/work/az-agent-kit`, затем `az-agents kit route "…"`. Код из загруженных Git-источников не выполняется. Веб-интерфейс пока не показывает функции движка.
+
+## Ограничения
+
+- CI проверяет файлы и папки, которые читают инструменты, но не саму загрузку навыка в Codex или Claude Code.
+- Возможности моделей в каталоге заявлены производителями, пока не выполнен `azkit models probe`.
+- Наборы проверок небольшие: результат относится к одной модели и нескольким задачам.
+- Сканер работает по шаблонам; чистый результат не заменяет ревью.
+- Собственного графического интерфейса у kit нет; функции движка доступны только из командной строки.
+
+## Проверка и участие
+
+```bash
+python3 -m unittest discover tests
+python3 scripts/azkit.py skills validate
+```
+
+См. [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [THIRD_PARTY.md](THIRD_PARTY.md), [решения по upstream](docs/UPSTREAM.md) и [план развития](docs/ROADMAP.md).
+
+## Лицензия
+
+[MIT](LICENSE). Сторонние источники сохраняют свои лицензии.

@@ -94,3 +94,37 @@
 | openai/codex-security | [`256cddf5eb50`](https://github.com/openai/codex-security/tree/256cddf5eb503a8e34b991c86265ec85776a9b07) | Apache-2.0 | [LICENSE](https://github.com/openai/codex-security/blob/256cddf5eb503a8e34b991c86265ec85776a9b07/LICENSE) |
 | anthropics/claude-code-security-review | [`0c6a49f1fa56`](https://github.com/anthropics/claude-code-security-review/tree/0c6a49f1fa56a1d472575da86a94dbc1edb78eda) | MIT | [LICENSE](https://github.com/anthropics/claude-code-security-review/blob/0c6a49f1fa56a1d472575da86a94dbc1edb78eda/LICENSE) |
 | trycompai/comp | [`712ee1b3d722`](https://github.com/trycompai/comp/tree/712ee1b3d722ca1b4f09eb4e5b67cd3bde8713ed) | AGPL-3.0 | [LICENSE](https://github.com/trycompai/comp/blob/712ee1b3d722ca1b4f09eb4e5b67cd3bde8713ed/LICENSE) |
+
+## Источники, рассмотренные для версии 2.0
+
+Эти репозитории не подключены как подмодули. Идеи из записей Adapt переписаны своими словами; код не копировался. Решения и причины: [docs/UPSTREAM.md](docs/UPSTREAM.md), закреплённые ревизии: [`catalog/upstream/upstream.yaml`](catalog/upstream/upstream.yaml).
+
+| Источник | Решение | Лицензия | Закреплённая ревизия |
+|---|---|---|---|
+| [affaan-m/ECC](https://github.com/affaan-m/ECC) | adapt | MIT | [`4adeee6732a1`](https://github.com/affaan-m/ECC/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53) |
+| [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | adapt | MIT | [`ebd8654c2c62`](https://github.com/DietrichGebert/ponytail/tree/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10) |
+| [obra/superpowers](https://github.com/obra/superpowers) | adapt | MIT | [`22f0b463e7a5`](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7) |
+| [github/spec-kit](https://github.com/github/spec-kit) | covered | MIT | [`be0c8d65066b`](https://github.com/github/spec-kit/tree/be0c8d65066b576ddf734ea7a58db0b45c0e0b0f) |
+| [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | external | Apache-2.0 | [`b1887292f0eb`](https://github.com/thedotmack/claude-mem/tree/b1887292f0eb8026d74f7c23f32c1ca879291e70) |
+| [blader/napkin](https://github.com/blader/napkin) | adapt | MIT | [`27fa60a895de`](https://github.com/blader/napkin/tree/27fa60a895de4383b26a539136bc983155cb979c) |
+| [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | reference | MIT | [`dd50aa800805`](https://github.com/VoltAgent/awesome-design-md/tree/dd50aa80080529ed23ef8e5a908e3fbd298ce625) |
+| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | external | MIT | [`952435f63ace`](https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0) |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | covered | Apache-2.0 | [`2c8eadfe116f`](https://github.com/pbakaus/impeccable/tree/2c8eadfe116fd49e53ac8bc7e0b90495758335e5) |
+| [emilkowalski/skills](https://github.com/emilkowalski/skills) | external | MIT | [`f2a50de0df80`](https://github.com/emilkowalski/skills/tree/f2a50de0df80919bea4a498af1c7d2b38bce5ebf) |
+| [Jakeschincariol/founder-skill](https://github.com/Jakeschincariol/founder-skill) | adapt | MIT | [`fd9385b0cfe1`](https://github.com/Jakeschincariol/founder-skill/tree/fd9385b0cfe1b96bebce3898fbd506d73eff5a9d) |
+| [msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents) | adapt | MIT | [`dca2ec4dfad6`](https://github.com/msitarzewski/agency-agents/tree/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1) |
+| [KeygraphHQ/shannon](https://github.com/KeygraphHQ/shannon) | external | AGPL-3.0 | [`ccd96a286f63`](https://github.com/KeygraphHQ/shannon/tree/ccd96a286f635c6d1d7ccab1e353f7146ed81fc0) |
+| [Dodaios/ste80-humanizer](https://github.com/Dodaios/ste80-humanizer) | adapt | MIT | [`dc9475752279`](https://github.com/Dodaios/ste80-humanizer/tree/dc94757522792c4af70371a81a01465a6079ec28) |
+| [danyuchn/asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill) | adapt | MIT | [`c5026c9e262e`](https://github.com/danyuchn/asd-ste100-skill/tree/c5026c9e262e62bf8c500a46a195a92b2469765f) |
+| [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo) | external | MIT | [`058dd5b73204`](https://github.com/promptfoo/promptfoo/tree/058dd5b732045ba754d1183875db2e147c92a826) |
+| [stanfordnlp/dspy](https://github.com/stanfordnlp/dspy) | reference | MIT | [`a2adec574ed8`](https://github.com/stanfordnlp/dspy/tree/a2adec574ed812c7b4308ce21383c4f1557f1897) |
+| [mem0ai/mem0](https://github.com/mem0ai/mem0) | covered | Apache-2.0 | [`cae3d8cda894`](https://github.com/mem0ai/mem0/tree/cae3d8cda89437863e047a311688d7f44cceef60) |
+| [letta-ai/letta](https://github.com/letta-ai/letta) | reference | Apache-2.0 | [`8816d3a85168`](https://github.com/letta-ai/letta/tree/8816d3a8516893bfdc0fa14bfb1235226012e295) |
+| [BerriAI/litellm](https://github.com/BerriAI/litellm) | covered | MIT (core) + separately licensed enterprise directory | [`061cdc75fa9d`](https://github.com/BerriAI/litellm/tree/061cdc75fa9dfcb52b0aa0cc304297193543886e) |
+| [agentskills/agentskills](https://github.com/agentskills/agentskills) | adopt | Apache-2.0 | [`83021e2be457`](https://github.com/agentskills/agentskills/tree/83021e2be457a9b6679148719c1f6074f0ad975e) |
+| [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | reference | MIT | [`c3c96aea5626`](https://github.com/langchain-ai/langgraph/tree/c3c96aea56269a2f1c4cc546b5b25547dd27bfaa) |
+| [microsoft/autogen](https://github.com/microsoft/autogen) | reject | CC-BY-4.0 | [`8390985108cb`](https://github.com/microsoft/autogen/tree/8390985108cb1e3881f5f7297765758d8ad2540c) |
+| [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI) | reference | MIT | [`4a8b2e56c9d8`](https://github.com/crewAIInc/crewAI/tree/4a8b2e56c9d81348f1cfc2eea899eb3e6c079946) |
+| [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | external | MIT | [`fff263e1c68f`](https://github.com/OpenHands/OpenHands/tree/fff263e1c68fb6dee971b2348620783f584dadbc) |
+| [Aider-AI/aider](https://github.com/Aider-AI/aider) | external | Apache-2.0 | [`5dc9490bb35f`](https://github.com/Aider-AI/aider/tree/5dc9490bb35f9729ef2c95d00a19ccd30c26339c) |
+| [guardrails-ai/guardrails](https://github.com/guardrails-ai/guardrails) | reference | Apache-2.0 | [`06d0ff2c5f9b`](https://github.com/guardrails-ai/guardrails/tree/06d0ff2c5f9bcb493d976b76f885e37e41ce845d) |
