@@ -130,6 +130,14 @@ class CatalogTest(Isolated):
         self.assertEqual(shannon["decision"], "external")
         self.assertTrue(shannon["license"].upper().startswith("AGPL"))
 
+    def test_external_tool_line_checks_path(self):
+        from azkit.cli import external_line
+        here = external_line({"kind": "app", "name": Path(sys.executable).name, "for": "x"})
+        self.assertTrue(here.startswith("found: "), here)
+        missing = external_line({"kind": "app", "name": "azkit-no-such-tool", "for": "x"})
+        self.assertTrue(missing.startswith("not installed: "), missing)
+        self.assertTrue(external_line({"kind": "service", "name": "s", "for": "x"}).startswith("check manually: "))
+
     def test_upstream_doc_matches_catalog(self):
         rows = {}
         for line in (ROOT / "docs" / "UPSTREAM.md").read_text(encoding="utf-8").splitlines():
