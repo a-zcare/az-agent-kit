@@ -390,6 +390,18 @@ class InstallerTest(Isolated):
         self.assertEqual(result["kept_changed"], ["az-review"])
         self.assertTrue(target.is_file())
 
+    def test_first_install_over_existing_files_can_roll_back(self):
+        project = self.root / "legacy"
+        old = project / ".agents/skills/az-review/SKILL.md"
+        old.parent.mkdir(parents=True)
+        old.write_text("legacy copy\n")
+        plan = installer.plan(self.reg, ["az-review", "az-testing"], "codex", project=project)
+        installer.apply(self.reg, plan, force=True)
+        self.assertNotEqual(old.read_text(), "legacy copy\n")
+        installer.rollback("codex", project=project)
+        self.assertEqual(old.read_text(), "legacy copy\n")
+        self.assertFalse((project / ".agents/skills/az-testing/SKILL.md").exists())
+
     def test_unreviewed_and_unsupported_hosts(self):
         root = self.root / "skills"
         write_skill(root, "az-draft", status="unreviewed")
