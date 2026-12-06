@@ -1,0 +1,19 @@
+id: marketing
+name: Marketing
+description: Go-to-market, SEO, content, campaigns and measurement.
+includes: []
+skills:
+- az-marketing
+- az-metrics
+- az-experiment
+- az-growth
+- az-writing
+- landing-page-design
+roles:
+- marketing-specialist
+- seo-specialist
+- sales-assistant
+suggested_tools:
+- plausible
+- posthog
+suggested_mcp: []

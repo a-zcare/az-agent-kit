@@ -1,0 +1,25 @@
+id: developer
+name: Developer
+description: 'Everyday software work: plan, build, test, review, document.'
+includes:
+- minimal
+skills:
+- az-flow
+- az-delivery
+- az-plan
+- az-testing
+- az-review
+- az-architecture
+- az-docs
+- az-memory
+- az-stack
+- az-audit
+- az-router
+roles:
+- backend-developer
+- qa-engineer
+- technical-reviewer
+suggested_tools:
+- gitleaks
+suggested_mcp:
+- context7

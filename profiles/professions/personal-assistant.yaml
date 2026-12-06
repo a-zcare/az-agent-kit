@@ -1,0 +1,15 @@
+id: personal-assistant
+name: Personal Assistant
+description: Planning, writing, memory and handoff for one person.
+includes: []
+skills:
+- az-writing
+- az-memory
+- az-plan
+- az-research
+roles:
+- personal-assistant
+- research-assistant
+suggested_tools: []
+suggested_mcp:
+- azella

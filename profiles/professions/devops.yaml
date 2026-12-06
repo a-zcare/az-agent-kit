@@ -1,0 +1,19 @@
+id: devops
+name: DevOps
+description: CI, containers, dependencies, releases and monitoring.
+includes:
+- developer
+skills:
+- az-ops
+- az-release
+- az-observability
+- az-security
+roles:
+- devops-engineer
+- operations-specialist
+suggested_tools:
+- actionlint
+- hadolint
+- trivy
+suggested_mcp:
+- github

@@ -1,0 +1,6 @@
+# Personal profile. Copied to ~/.config/az-agent-kit/user.yaml by `azkit profiles init`.
+# Keep it on your machine; never commit the filled-in copy.
+name: ""            # optional; used only in your local exports
+roles: []           # for example [developer, product-manager] (profile ids)
+stack: []           # preferred technologies, for new projects only
+projects: []        # project profile ids you work on most

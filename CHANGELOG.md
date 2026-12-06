@@ -1,0 +1,21 @@
+# Changelog
+
+## 2.0.0 — 2026-12-06
+
+### Added
+- `azkit` engine (`python3 scripts/azkit.py`, `python3 -m azkit`): registry, router, dependency and conflict managers, context manager with four levels and token budgets, host adapters, installer with lock files and rollback.
+- `manifest.yaml` for every skill (category, tags, triggers, dependencies, conflicts, permissions, risk, status, source, token budget). `SKILL.md` front matter is unchanged.
+- New skills: `az-writing`, `az-security`, `az-ai`, `az-skill-builder`. Existing skills extended (delivery, flow, plan, review, architecture, testing, UI, eval, pricing, product, market, marketing, docs, memory).
+- 21 profession profiles (combinable), project profiles, personal settings in `~/.config/az-agent-kit`.
+- 37 specialised roles in `agents/`.
+- Provider catalog (17 providers), model family catalog (claimed) and probes (verified).
+- Memory schema v2 (scopes, tags, expiry, privacy, lessons with "Do instead", FTS, export/import, brief, runbook) on the existing database.
+- Portable handoff format `az-handoff/1`.
+- Security scanner, status gating, pinned upstream manager, MCP registry without autostart.
+- Evaluation runner with budgets and repeat requirements; skill builder (new, import, review, bump, publish).
+- Design template (`DESIGN.md`, tokens) and business templates.
+- Installers for Linux/macOS/WSL (`scripts/install.sh`) and Windows (`scripts/install.ps1`).
+- Tests for the engine and a CI matrix on Linux, Windows and macOS with Python 3.9 and 3.12.
+
+### Unchanged
+- `scripts/install.py`, `scripts/memory.py`, `scripts/validate_skills.py` and the AZ AI Center Git source keep working.

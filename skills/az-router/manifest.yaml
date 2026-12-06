@@ -1,0 +1,51 @@
+id: az-router
+name: AZ Router
+version: 1.0.0
+category: development
+tags:
+- routing
+- mixed-task
+instructions: SKILL.md
+dependencies:
+  required: []
+  optional: []
+conflicts: []
+provides:
+- skill-routing
+followups: []
+required_capabilities:
+- text
+providers:
+- any
+hosts:
+- codex
+- claude-code
+- gemini-cli
+- aider
+- continue
+- az-ai-center
+- openai-compatible
+- ollama
+- generic
+permissions:
+- read-repo
+risk: low
+status: verified
+priority: 20
+context:
+  needs:
+  - repository
+token_budget: 600
+triggers:
+  keywords:
+  - mixed
+  - unclear
+  - where to start
+  - multiple areas
+  stacks: []
+source:
+  url: https://github.com/a-zcare/az-agent-kit
+  revision: local
+  license: MIT
+  attribution: A-Z Care
+tests: []

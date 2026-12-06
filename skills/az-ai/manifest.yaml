@@ -1,0 +1,74 @@
+id: az-ai
+name: AZ Ai
+version: 1.0.0
+category: ai-data
+tags:
+- llm
+- prompting
+- rag
+- model-selection
+- structured-output
+instructions: SKILL.md
+dependencies:
+  required: []
+  optional:
+  - az-eval
+conflicts: []
+provides:
+- ai-engineering
+followups:
+- az-eval
+required_capabilities:
+- file-access
+- shell
+providers:
+- any
+hosts:
+- codex
+- claude-code
+- gemini-cli
+- aider
+- continue
+- az-ai-center
+- openai-compatible
+- ollama
+- generic
+permissions:
+- read-repo
+- write-repo
+- shell
+- network
+risk: medium
+status: verified
+priority: 55
+context:
+  needs:
+  - repository
+token_budget: 500
+triggers:
+  keywords:
+  - prompt
+  - llm
+  - rag
+  - embedding
+  - model selection
+  - which model
+  - fine-tune
+  - fine-tuning
+  - quantization
+  - local model
+  - ollama
+  - structured output
+  - json schema
+  - token cost
+  - inference
+  - ии
+  - модел
+  - промпт
+  stacks: []
+source:
+  url: https://github.com/a-zcare/az-agent-kit
+  revision: local
+  license: MIT
+  attribution: A-Z Care
+tests: []

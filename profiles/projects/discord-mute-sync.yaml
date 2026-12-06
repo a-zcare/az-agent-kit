@@ -1,0 +1,32 @@
+id: discord-mute-sync
+name: Discord Mute Sync
+repo: https://github.com/a-zcare/discord-mute-sync
+visibility: public
+stack:
+- Go
+- Docker Compose
+- Caddy
+architecture_rules:
+- respect Discord terms; no self-bot automation
+required_skills:
+- az-systems
+- az-security
+excluded_skills:
+- az-android
+- az-apple
+design_system: Go dashboard templates
+testing:
+- go test -race ./...
+- go build ./...
+security:
+- credentials only from the environment
+- privacy notes in PRIVACY.md
+git:
+- branch az/<task>, PR to main
+documentation:
+- README.md and README.ru.md
+deployment:
+- self-hosted by the user
+preferred_models:
+- any
+token_budget: 6000

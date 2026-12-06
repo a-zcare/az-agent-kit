@@ -1,0 +1,34 @@
+id: az-agent-kit
+name: AZ Agent Kit
+repo: https://github.com/a-zcare/az-agent-kit
+visibility: public
+stack:
+- Markdown skills (Agent Skills format)
+- Python 3.9+ engine (azkit) with PyYAML
+architecture_rules:
+- one source of instructions, adapters per host
+- skills stay at skills/<id>/ for AZ AI Center compatibility
+- .agents/skills mirrors skills/ byte for byte
+required_skills:
+- az-skill-builder
+- az-docs
+- az-testing
+excluded_skills: []
+design_system: none (documentation only)
+testing:
+- python -m unittest discover tests
+- python scripts/validate_skills.py skills
+- python scripts/azkit.py skills validate
+security:
+- no model names or secrets in skills
+- third-party content enters as unreviewed
+git:
+- branch az/<task>, PR to main
+documentation:
+- README.md and README.ru.md together
+- WORKFLOWS.md lists every skill
+deployment:
+- consumed through AZ AI Center sources or the installer
+preferred_models:
+- any
+token_budget: 6000

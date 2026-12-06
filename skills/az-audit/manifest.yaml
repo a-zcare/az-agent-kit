@@ -1,0 +1,58 @@
+id: az-audit
+name: AZ Audit
+version: 1.0.0
+category: development
+tags:
+- audit
+- assessment
+- onboarding
+instructions: SKILL.md
+dependencies:
+  required: []
+  optional:
+  - az-plan
+conflicts: []
+provides:
+- repository-audit
+followups:
+- az-plan
+required_capabilities:
+- file-access
+- shell
+providers:
+- any
+hosts:
+- codex
+- claude-code
+- gemini-cli
+- aider
+- continue
+- az-ai-center
+- openai-compatible
+- ollama
+- generic
+permissions:
+- read-repo
+- shell
+risk: low
+status: verified
+priority: 55
+context:
+  needs:
+  - repository
+token_budget: 600
+triggers:
+  keywords:
+  - audit
+  - unfamiliar
+  - assess
+  - health check
+  - launch
+  - аудит
+  stacks: []
+source:
+  url: https://github.com/a-zcare/az-agent-kit
+  revision: local
+  license: MIT
+  attribution: A-Z Care
+tests: []

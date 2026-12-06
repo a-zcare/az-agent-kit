@@ -1,0 +1,20 @@
+id: frontend
+name: Frontend Developer
+description: Web interfaces, design systems, accessibility and browser checks.
+includes:
+- developer
+skills:
+- az-web
+- az-ui
+- az-accessibility
+- az-browser-qa
+- az-performance
+roles:
+- frontend-developer
+- ui-designer
+- accessibility-specialist
+suggested_tools:
+- playwright
+- lighthouse
+suggested_mcp:
+- playwright

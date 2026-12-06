@@ -125,3 +125,9 @@ External tools are opt-in. Their release versions and runtime requirements must 
 | [openai/codex-security](https://github.com/openai/codex-security) | Справочник для защитного ревью исходников | [`256cddf5`](https://github.com/openai/codex-security/commit/256cddf5eb503a8e34b991c86265ec85776a9b07) |
 | [anthropics/claude-code-security-review](https://github.com/anthropics/claude-code-security-review) | Правила защитного ревью изменений | [`0c6a49f1`](https://github.com/anthropics/claude-code-security-review/commit/0c6a49f1fa56a1d472575da86a94dbc1edb78eda) |
 | [trycompai/comp](https://github.com/trycompai/comp) | Учёт требований и подтверждений для комплаенса | [`712ee1b3`](https://github.com/trycompai/comp/commit/712ee1b3d722ca1b4f09eb4e5b67cd3bde8713ed) |
+
+## Источники версии 2.0
+
+Дополнительные источники (правила агентов, память, дизайн, письмо, оценка, провайдеры) не подключены как подмодули. Их ревизии закреплены в [`catalog/upstream/upstream.yaml`](catalog/upstream/upstream.yaml), а решения Adopt/Adapt/External/Reference/Covered/Reject описаны в [docs/UPSTREAM.md](docs/UPSTREAM.md). Проверка обновлений: `python3 scripts/azkit.py upstream check`. Ничего не устанавливается автоматически.
+
+MCP-серверы перечислены в [`catalog/mcp/servers.yaml`](catalog/mcp/servers.yaml) и экспортируются командой `azkit mcp export` без значений секретов. Ни один сервер не запускается автоматически.

@@ -1,0 +1,19 @@
+id: research
+name: Research
+description: Evidence gathering, comparison, data analysis and writing.
+includes:
+- minimal
+skills:
+- az-research
+- az-data
+- az-writing
+- az-docs
+- az-market
+roles:
+- research-assistant
+- data-analyst
+- technical-writer
+suggested_tools:
+- duckdb
+suggested_mcp:
+- context7

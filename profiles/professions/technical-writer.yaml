@@ -1,0 +1,16 @@
+id: technical-writer
+name: Technical Writer
+description: Documentation, release notes, guides and controlled English.
+includes:
+- minimal
+skills:
+- az-docs
+- az-writing
+- az-research
+- az-review
+roles:
+- technical-writer
+- documentation-specialist
+suggested_tools: []
+suggested_mcp:
+- context7

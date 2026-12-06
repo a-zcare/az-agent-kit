@@ -1,0 +1,17 @@
+id: cloud
+name: Cloud Engineer
+description: Cloud architecture, infrastructure as code, cost and reliability.
+includes:
+- developer
+skills:
+- az-ops
+- az-architecture
+- az-release
+- az-observability
+- az-security
+roles:
+- cloud-engineer
+- devops-engineer
+suggested_tools:
+- trivy
+suggested_mcp: []

@@ -18,3 +18,5 @@ Start at the earliest missing result. Reuse the existing issue, brief, design, t
 Use az-browser-qa and az-accessibility for changed user flows, az-performance when speed or resource usage matters, and az-eval for model behavior. Prefer the existing automation. Use browser interaction for cases that need a visual or manual check. Read sibling skill instructions only when applicable and available. Apply the required checks directly if the sibling instructions are unavailable.
 
 Keep progress in the existing issue or PR when authorized, otherwise in the working summary. Record acceptance checks as criterion, evidence and status. Report skipped and blocked checks accurately. If a check fails, fix or record the blocker, rerun the relevant checks and update the result. For work requested through implementation, proceed past planning. Complete only the publishing or deployment steps the user authorized.
+
+Before closing, compare the result with each acceptance criterion and list the evidence. Work that exists only in a plan or in documentation is not done. For a long task, record progress with az-memory so another agent or provider can continue from the handoff.

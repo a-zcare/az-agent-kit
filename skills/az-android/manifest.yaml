@@ -1,0 +1,56 @@
+id: az-android
+name: AZ Android
+version: 1.0.0
+category: platforms
+tags:
+- android
+- kotlin
+instructions: SKILL.md
+dependencies:
+  required: []
+  optional: []
+conflicts: []
+provides:
+- android-development
+followups:
+- az-testing
+required_capabilities:
+- file-access
+- shell
+providers:
+- any
+hosts:
+- codex
+- claude-code
+- gemini-cli
+- aider
+- continue
+- az-ai-center
+- openai-compatible
+- ollama
+- generic
+permissions:
+- read-repo
+- write-repo
+- shell
+risk: medium
+status: verified
+priority: 50
+context:
+  needs:
+  - repository
+token_budget: 600
+triggers:
+  keywords:
+  - android
+  - kotlin
+  - jetpack compose
+  - gradle
+  stacks:
+  - android
+source:
+  url: https://github.com/a-zcare/az-agent-kit
+  revision: local
+  license: MIT
+  attribution: A-Z Care
+tests: []

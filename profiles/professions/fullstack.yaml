@@ -1,0 +1,21 @@
+id: fullstack
+name: Full Stack Developer
+description: Web front end, APIs and data.
+includes:
+- developer
+skills:
+- az-web
+- az-api
+- az-data
+- az-ui
+- az-browser-qa
+- az-python
+roles:
+- fullstack-developer
+- frontend-developer
+- backend-developer
+suggested_tools:
+- playwright
+suggested_mcp:
+- playwright
+- context7

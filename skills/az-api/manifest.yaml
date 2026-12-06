@@ -1,0 +1,61 @@
+id: az-api
+name: AZ Api
+version: 1.0.0
+category: development
+tags:
+- api
+- contracts
+- openapi
+instructions: SKILL.md
+dependencies:
+  required: []
+  optional:
+  - az-testing
+conflicts: []
+provides:
+- api-design
+followups:
+- az-testing
+required_capabilities:
+- file-access
+- shell
+providers:
+- any
+hosts:
+- codex
+- claude-code
+- gemini-cli
+- aider
+- continue
+- az-ai-center
+- openai-compatible
+- ollama
+- generic
+permissions:
+- read-repo
+- write-repo
+- shell
+risk: medium
+status: verified
+priority: 55
+context:
+  needs:
+  - repository
+token_budget: 600
+triggers:
+  keywords:
+  - api
+  - endpoint
+  - openapi
+  - webhook
+  - schema
+  - contract
+  - graphql
+  - grpc
+  stacks: []
+source:
+  url: https://github.com/a-zcare/az-agent-kit
+  revision: local
+  license: MIT
+  attribution: A-Z Care
+tests: []

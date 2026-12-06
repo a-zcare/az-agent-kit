@@ -1,0 +1,16 @@
+id: mobile
+name: Mobile Developer
+description: Android, Apple and cross-platform apps.
+includes:
+- developer
+skills:
+- az-android
+- az-apple
+- az-crossplatform
+- az-ui
+- az-accessibility
+roles:
+- android-developer
+- ios-developer
+suggested_tools: []
+suggested_mcp: []

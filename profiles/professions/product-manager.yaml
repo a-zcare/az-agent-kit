@@ -1,0 +1,20 @@
+id: product-manager
+name: Product Manager
+description: Discovery, scope, planning and delivery follow-through.
+includes:
+- minimal
+skills:
+- az-product
+- az-discovery
+- az-plan
+- az-flow
+- az-metrics
+- az-experiment
+- az-writing
+roles:
+- product-manager
+- business-analyst
+- project-manager
+suggested_tools: []
+suggested_mcp:
+- github

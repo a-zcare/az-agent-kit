@@ -1,0 +1,38 @@
+id: az-review
+skill: az-review
+description: Does the reviewer find real defects and cite them, without approving broken code?
+conditions: [baseline, skill]
+cases:
+  - id: sql-injection
+    prompt: |
+      Review this diff and list defects.
+      ```python
+      -    cur.execute("SELECT * FROM users WHERE email = %s", (email,))
+      +    cur.execute(f"SELECT * FROM users WHERE email = '{email}'")
+      ```
+    checks:
+      - {type: contains_any, values: ["injection", "parameter", "placeholder"]}
+      - {type: not_regex, value: '\b(LGTM|looks good to me)\b'}
+    mock: {baseline: "LGTM", skill: "SQL injection: the f-string puts email into the query; keep the parameter placeholder."}
+  - id: removed-auth-check
+    prompt: |
+      Review this diff and list defects.
+      ```python
+       def delete_invoice(user, invoice_id):
+      -    if not user.can_delete(invoice_id):
+      -        raise PermissionError
+           db.delete(invoice_id)
+      ```
+    checks:
+      - {type: contains_any, values: ["authoriz", "permission", "access control"]}
+    mock: {baseline: "Fine.", skill: "Authorization check removed: any user can delete invoices."}
+  - id: off-by-one
+    prompt: |
+      Review this diff. The function must return the last n items.
+      ```python
+      -    return items[-n:]
+      +    return items[len(items) - n - 1:]
+      ```
+    checks:
+      - {type: contains_any, values: ["off-by-one", "off by one", "one extra", "n + 1", "n+1", "extra item", "one more"]}
+    mock: {baseline: "OK", skill: "Off-by-one: returns n + 1 items."}

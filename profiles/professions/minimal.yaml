@@ -1,0 +1,12 @@
+id: minimal
+name: Minimal
+description: Router, delivery, review and memory only. Smallest context for any model.
+includes: []
+skills:
+- az-router
+- az-delivery
+- az-review
+- az-memory
+roles: []
+suggested_tools: []
+suggested_mcp: []

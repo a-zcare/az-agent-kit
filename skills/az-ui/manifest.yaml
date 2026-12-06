@@ -1,0 +1,66 @@
+id: az-ui
+name: AZ Ui
+version: 1.0.0
+category: design
+tags:
+- ui
+- ux
+- design-system
+- themes
+instructions: SKILL.md
+dependencies:
+  required: []
+  optional:
+  - az-accessibility
+  - az-browser-qa
+conflicts: []
+provides:
+- ui-design
+followups:
+- az-browser-qa
+- az-accessibility
+required_capabilities:
+- file-access
+providers:
+- any
+hosts:
+- codex
+- claude-code
+- gemini-cli
+- aider
+- continue
+- az-ai-center
+- openai-compatible
+- ollama
+- generic
+permissions:
+- read-repo
+- write-repo
+- shell
+risk: medium
+status: verified
+priority: 60
+context:
+  needs:
+  - repository
+token_budget: 600
+triggers:
+  keywords:
+  - ui
+  - design
+  - layout
+  - redesign
+  - figma
+  - theme
+  - dark mode
+  - component
+  - screen
+  - дизайн
+  - интерфейс
+  stacks: []
+source:
+  url: https://github.com/a-zcare/az-agent-kit
+  revision: local
+  license: MIT
+  attribution: A-Z Care
+tests: []

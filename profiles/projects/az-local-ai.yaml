@@ -1,0 +1,33 @@
+id: az-local-ai
+name: AZ Local AI / AZ AI Center
+repo: https://github.com/a-zcare/az-local-ai
+visibility: public
+stack:
+- Python agents and launcher
+- Bash (az-agents) and Windows launchers
+- Ollama and optional local services
+architecture_rules:
+- skill sources are read as text; never execute code from a source
+- 'one control surface: az-agents CLI and the web launcher'
+required_skills:
+- az-python
+- az-ops
+- az-testing
+excluded_skills:
+- az-marketing
+design_system: launcher web UI styles in launcher/web
+testing:
+- python3 -m unittest discover tests
+- installer tests on Linux and Windows
+security:
+- local services bind to 127.0.0.1
+- tokens for the web launcher
+git:
+- branch az/<task>, PR to main
+documentation:
+- README, INSTALL, TROUBLESHOOTING updated with changes
+deployment:
+- installs on the owner's machines; no cloud deployment
+preferred_models:
+- local models for routine tasks; coding agents for implementation
+token_budget: 8000

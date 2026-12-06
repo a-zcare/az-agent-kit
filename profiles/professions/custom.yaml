@@ -1,0 +1,9 @@
+id: custom
+name: Custom (template)
+description: 'Start here: copy with `azkit profiles create ID --skills ... --includes minimal` to build your own.'
+includes: []
+skills:
+- az-router
+roles: []
+suggested_tools: []
+suggested_mcp: []

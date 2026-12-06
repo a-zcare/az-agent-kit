@@ -1,0 +1,55 @@
+id: az-release
+name: AZ Release
+version: 1.0.0
+category: operations
+tags:
+- release
+- rollout
+- rollback
+instructions: SKILL.md
+dependencies:
+  required: []
+  optional: []
+conflicts: []
+provides:
+- release-planning
+followups: []
+required_capabilities:
+- text
+providers:
+- any
+hosts:
+- codex
+- claude-code
+- gemini-cli
+- aider
+- continue
+- az-ai-center
+- openai-compatible
+- ollama
+- generic
+permissions:
+- read-repo
+risk: medium
+status: verified
+priority: 55
+context:
+  needs:
+  - repository
+token_budget: 600
+triggers:
+  keywords:
+  - release
+  - rollout
+  - rollback
+  - deploy
+  - migration plan
+  - feature flag
+  - релиз
+  stacks: []
+source:
+  url: https://github.com/a-zcare/az-agent-kit
+  revision: local
+  license: MIT
+  attribution: A-Z Care
+tests: []

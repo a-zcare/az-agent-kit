@@ -1,0 +1,59 @@
+id: az-eval
+name: AZ Eval
+version: 1.0.0
+category: ai-data
+tags:
+- evaluation
+- prompts
+- llm
+instructions: SKILL.md
+dependencies:
+  required: []
+  optional:
+  - az-ai
+conflicts: []
+provides:
+- ai-evaluation
+followups: []
+required_capabilities:
+- file-access
+- shell
+providers:
+- any
+hosts:
+- codex
+- claude-code
+- gemini-cli
+- aider
+- continue
+- az-ai-center
+- openai-compatible
+- ollama
+- generic
+permissions:
+- read-repo
+- write-repo
+- shell
+risk: low
+status: verified
+priority: 55
+context:
+  needs:
+  - repository
+token_budget: 600
+triggers:
+  keywords:
+  - eval
+  - prompt
+  - llm output
+  - retrieval
+  - rag quality
+  - structured output
+  - regression of model
+  stacks: []
+source:
+  url: https://github.com/a-zcare/az-agent-kit
+  revision: local
+  license: MIT
+  attribution: A-Z Care
+tests: []

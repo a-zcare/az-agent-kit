@@ -1,0 +1,88 @@
+id: az-security
+name: AZ Security
+version: 1.0.0
+category: security
+tags:
+- security
+- scanning
+- sast
+- supply-chain
+- prompt-injection
+instructions: SKILL.md
+dependencies:
+  required: []
+  optional:
+  - az-review
+  - kind: app
+    name: gitleaks
+    note: secret scanning
+  - kind: app
+    name: semgrep
+    note: static analysis
+  - kind: app
+    name: osv-scanner
+    note: dependency vulnerabilities
+  - kind: app
+    name: trivy
+    note: containers and configuration
+  - kind: app
+    name: shannon
+    note: AGPL-3.0; authorized dynamic testing of own apps only; never installed by profiles
+conflicts: []
+provides:
+- security-assessment
+followups: []
+required_capabilities:
+- file-access
+- shell
+providers:
+- any
+hosts:
+- codex
+- claude-code
+- gemini-cli
+- aider
+- continue
+- az-ai-center
+- openai-compatible
+- ollama
+- generic
+permissions:
+- read-repo
+- shell
+- network
+- active-testing
+risk: high
+status: verified
+priority: 55
+context:
+  needs:
+  - repository
+token_budget: 550
+triggers:
+  keywords:
+  - security
+  - vulnerability
+  - cve
+  - secret scan
+  - semgrep
+  - trivy
+  - gitleaks
+  - osv
+  - pentest
+  - penetration
+  - prompt injection
+  - threat model
+  - license scan
+  - sbom
+  - безопасн
+  - уязвим
+  stacks: []
+source:
+  url: https://github.com/a-zcare/az-agent-kit
+  revision: local
+  license: MIT
+  attribution: A-Z Care; scope rules informed by KeygraphHQ/shannon documentation (AGPL-3.0, used only
+    as an external tool)
+tests:
+- evaluations/suites/az-security.yaml

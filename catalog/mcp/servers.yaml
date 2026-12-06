@@ -1,0 +1,76 @@
+# MCP servers known to work with the kit's workflows. Listing a server does not install or
+# start it. Versions are the minimum the workflows were written against; pin your own.
+as_of: 2026-12-06
+servers:
+  - id: playwright
+    name: Playwright MCP
+    purpose: Explore and check web interfaces in a real browser (az-browser-qa, az-ui).
+    source: https://github.com/microsoft/playwright-mcp
+    version: pinned submodule third-party/microsoft/playwright-mcp
+    license: Apache-2.0
+    permissions: [browser, network]
+    credentials: []
+    compatibility: [claude-code, codex, gemini-cli, generic]
+    command: {run: npx, args: ["@playwright/mcp@latest"]}
+    risk: medium
+    network: opens the pages you ask for; keep it on local or test sites
+  - id: context7
+    name: Context7
+    purpose: Version-specific library documentation for az-docs and platform skills.
+    source: https://github.com/upstash/context7
+    version: pinned submodule third-party/upstash/context7
+    license: MIT
+    permissions: [network]
+    credentials: []
+    compatibility: [claude-code, codex, gemini-cli, generic]
+    command: {run: npx, args: ["-y", "@upstash/context7-mcp"]}
+    risk: low
+    network: sends library names and queries to the Context7 service
+  - id: github
+    name: GitHub MCP server
+    purpose: Issues, pull requests and repository data for az-flow and az-review.
+    source: https://github.com/github/github-mcp-server
+    version: use a released container tag
+    license: MIT
+    permissions: [network, external-accounts]
+    credentials: [GITHUB_PERSONAL_ACCESS_TOKEN]
+    compatibility: [claude-code, codex, gemini-cli, generic]
+    command: {run: docker, args: ["run", "-i", "--rm", "-e", "GITHUB_PERSONAL_ACCESS_TOKEN", "ghcr.io/github/github-mcp-server"]}
+    risk: high
+    network: GitHub API with your token; use a fine-grained token limited to the repositories you need
+  - id: filesystem
+    name: Filesystem MCP server (reference)
+    purpose: Read or edit files in explicitly listed folders for hosts without file access.
+    source: https://github.com/modelcontextprotocol/servers
+    version: use a released npm version
+    license: MIT
+    permissions: [read-repo, write-repo]
+    credentials: []
+    compatibility: [claude-code, gemini-cli, generic]
+    command: {run: npx, args: ["-y", "@modelcontextprotocol/server-filesystem", "/path/to/allowed/folder"]}
+    risk: medium
+    network: none
+  - id: az-ai-center
+    name: AZ AI Center
+    purpose: Queue tasks, schedules, model management and decisions of the local AZ AI Center.
+    source: https://github.com/a-zcare/az-local-ai
+    version: AZ AI Center main
+    license: MIT
+    permissions: [shell]
+    credentials: []
+    compatibility: [claude-code, codex, generic]
+    command: {run: az-agents, args: ["mcp"]}
+    risk: medium
+    network: local only
+  - id: azella
+    name: Azella Automation
+    purpose: Assistant tasks, memory, knowledge search and reminders of a self-hosted Azella. Runs on the Azella machine with owner rights.
+    source: https://github.com/a-zcare/azella
+    version: azella 2.0.0a1 or newer
+    license: MIT
+    permissions: [network, external-accounts]
+    credentials: []
+    compatibility: [claude-code, codex, generic]
+    command: {run: azella-automation, args: ["mcp"]}
+    risk: high
+    network: uses the Azella instance's connectors; actions that change data still need approval inside Azella

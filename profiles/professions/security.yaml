@@ -1,0 +1,20 @@
+id: security
+name: Security
+description: Security review, scanning, supply chain and authorized testing.
+includes:
+- minimal
+skills:
+- az-security
+- az-review
+- az-ops
+- az-testing
+roles:
+- security-engineer
+- technical-reviewer
+suggested_tools:
+- gitleaks
+- semgrep
+- osv-scanner
+- trivy
+- skillspector
+suggested_mcp: []

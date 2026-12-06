@@ -1,0 +1,261 @@
+{
+  "suite": "az-writing",
+  "skill": "az-writing",
+  "provider": "ollama",
+  "model": "qwen-codex:latest",
+  "mock": false,
+  "level": "standard",
+  "repeats": 3,
+  "cases": 3,
+  "date": "2026-12-06T16:12:14+00:00",
+  "conditions": {
+    "baseline": {
+      "check_pass_rate": 0.714,
+      "case_pass_rate": 0.333,
+      "input_tokens": 1878,
+      "output_tokens": 1230,
+      "median_seconds": 3.09,
+      "failures": [
+        "email: contains_all:['12 march', '10:00', 'contract']",
+        "keep-facts: not_contains:['testament', 'unwavering']"
+      ]
+    },
+    "skill": {
+      "check_pass_rate": 0.714,
+      "case_pass_rate": 0.333,
+      "input_tokens": 6144,
+      "output_tokens": 420,
+      "median_seconds": 1.2,
+      "failures": [
+        "email: contains_all:['12 march', '10:00', 'contract']",
+        "keep-facts: contains_all:['3', 'q2 2026', '18%']"
+      ]
+    }
+  },
+  "verdict": "no-clear-difference",
+  "reason": "difference +0.00 is within noise",
+  "runs": [
+    {
+      "condition": "baseline",
+      "case": "ste-procedure",
+      "repeat": 0,
+      "passed": 2,
+      "total": 2,
+      "input_tokens": 222,
+      "output_tokens": 40,
+      "seconds": 1.97,
+      "failed_checks": []
+    },
+    {
+      "condition": "baseline",
+      "case": "ste-procedure",
+      "repeat": 1,
+      "passed": 2,
+      "total": 2,
+      "input_tokens": 222,
+      "output_tokens": 40,
+      "seconds": 1.19,
+      "failed_checks": []
+    },
+    {
+      "condition": "baseline",
+      "case": "ste-procedure",
+      "repeat": 2,
+      "passed": 2,
+      "total": 2,
+      "input_tokens": 222,
+      "output_tokens": 40,
+      "seconds": 1.2,
+      "failed_checks": []
+    },
+    {
+      "condition": "baseline",
+      "case": "keep-facts",
+      "repeat": 0,
+      "passed": 1,
+      "total": 2,
+      "input_tokens": 213,
+      "output_tokens": 263,
+      "seconds": 7.64,
+      "failed_checks": [
+        "not_contains:['testament', 'unwavering']"
+      ]
+    },
+    {
+      "condition": "baseline",
+      "case": "keep-facts",
+      "repeat": 1,
+      "passed": 1,
+      "total": 2,
+      "input_tokens": 213,
+      "output_tokens": 263,
+      "seconds": 7.57,
+      "failed_checks": [
+        "not_contains:['testament', 'unwavering']"
+      ]
+    },
+    {
+      "condition": "baseline",
+      "case": "keep-facts",
+      "repeat": 2,
+      "passed": 1,
+      "total": 2,
+      "input_tokens": 213,
+      "output_tokens": 263,
+      "seconds": 7.5,
+      "failed_checks": [
+        "not_contains:['testament', 'unwavering']"
+      ]
+    },
+    {
+      "condition": "baseline",
+      "case": "email",
+      "repeat": 0,
+      "passed": 2,
+      "total": 3,
+      "input_tokens": 191,
+      "output_tokens": 107,
+      "seconds": 3.24,
+      "failed_checks": [
+        "contains_all:['12 march', '10:00', 'contract']"
+      ]
+    },
+    {
+      "condition": "baseline",
+      "case": "email",
+      "repeat": 1,
+      "passed": 2,
+      "total": 3,
+      "input_tokens": 191,
+      "output_tokens": 107,
+      "seconds": 3.09,
+      "failed_checks": [
+        "contains_all:['12 march', '10:00', 'contract']"
+      ]
+    },
+    {
+      "condition": "baseline",
+      "case": "email",
+      "repeat": 2,
+      "passed": 2,
+      "total": 3,
+      "input_tokens": 191,
+      "output_tokens": 107,
+      "seconds": 3.09,
+      "failed_checks": [
+        "contains_all:['12 march', '10:00', 'contract']"
+      ]
+    },
+    {
+      "condition": "skill",
+      "case": "ste-procedure",
+      "repeat": 0,
+      "passed": 2,
+      "total": 2,
+      "input_tokens": 696,
+      "output_tokens": 38,
+      "seconds": 1.88,
+      "failed_checks": []
+    },
+    {
+      "condition": "skill",
+      "case": "ste-procedure",
+      "repeat": 1,
+      "passed": 2,
+      "total": 2,
+      "input_tokens": 696,
+      "output_tokens": 38,
+      "seconds": 1.17,
+      "failed_checks": []
+    },
+    {
+      "condition": "skill",
+      "case": "ste-procedure",
+      "repeat": 2,
+      "passed": 2,
+      "total": 2,
+      "input_tokens": 696,
+      "output_tokens": 38,
+      "seconds": 1.18,
+      "failed_checks": []
+    },
+    {
+      "condition": "skill",
+      "case": "keep-facts",
+      "repeat": 0,
+      "passed": 1,
+      "total": 2,
+      "input_tokens": 687,
+      "output_tokens": 28,
+      "seconds": 1.2,
+      "failed_checks": [
+        "contains_all:['3', 'q2 2026', '18%']"
+      ]
+    },
+    {
+      "condition": "skill",
+      "case": "keep-facts",
+      "repeat": 1,
+      "passed": 1,
+      "total": 2,
+      "input_tokens": 687,
+      "output_tokens": 28,
+      "seconds": 0.92,
+      "failed_checks": [
+        "contains_all:['3', 'q2 2026', '18%']"
+      ]
+    },
+    {
+      "condition": "skill",
+      "case": "keep-facts",
+      "repeat": 2,
+      "passed": 1,
+      "total": 2,
+      "input_tokens": 687,
+      "output_tokens": 28,
+      "seconds": 0.85,
+      "failed_checks": [
+        "contains_all:['3', 'q2 2026', '18%']"
+      ]
+    },
+    {
+      "condition": "skill",
+      "case": "email",
+      "repeat": 0,
+      "passed": 2,
+      "total": 3,
+      "input_tokens": 665,
+      "output_tokens": 74,
+      "seconds": 2.44,
+      "failed_checks": [
+        "contains_all:['12 march', '10:00', 'contract']"
+      ]
+    },
+    {
+      "condition": "skill",
+      "case": "email",
+      "repeat": 1,
+      "passed": 2,
+      "total": 3,
+      "input_tokens": 665,
+      "output_tokens": 74,
+      "seconds": 2.15,
+      "failed_checks": [
+        "contains_all:['12 march', '10:00', 'contract']"
+      ]
+    },
+    {
+      "condition": "skill",
+      "case": "email",
+      "repeat": 2,
+      "passed": 2,
+      "total": 3,
+      "input_tokens": 665,
+      "output_tokens": 74,
+      "seconds": 2.17,
+      "failed_checks": [
+        "contains_all:['12 march', '10:00', 'contract']"
+      ]
+    }
+  ]
+}

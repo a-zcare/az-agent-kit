@@ -1,0 +1,40 @@
+id: azella
+name: Azella
+repo: https://github.com/a-zcare/azella
+visibility: public
+stack:
+- Python 3.12 monorepo (core, telegram, discord, modules, integrations, automation, installer)
+- aiogram 3, discord.py, aiohttp
+- SQLite (WAL, FTS5) or PostgreSQL
+- Docker Compose profiles
+architecture_rules:
+- 'packages depend one way: bots -> core client -> Automation HTTP API'
+- no secrets or personal data in Git
+- keep the existing database schema compatible
+required_skills:
+- az-python
+- az-testing
+- az-security
+excluded_skills:
+- az-android
+- az-apple
+- az-crossplatform
+design_system: Telegram and Discord native UI; web console follows its own CSS
+testing:
+- 'per package: cd <package> && python -m pytest -q tests'
+- ruff and mypy (lenient profile)
+- mocked external APIs are not proof of real integrations
+security:
+- owner approval for dangerous actions is part of the product
+- public bot never gets owner rights
+git:
+- branch az/<task>, PR to main, required checks tests (core|telegram|discord)
+- no force push to main
+documentation:
+- docs/ updated with code
+- CHANGELOG.md
+deployment:
+- production bot migration needs owner approval (OPS-001)
+preferred_models:
+- any provider via Azella's AI Gateway; local models for private workspaces
+token_budget: 8000

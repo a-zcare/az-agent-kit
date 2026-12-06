@@ -1,0 +1,24 @@
+id: designer
+name: Designer
+description: UI and UX design, design systems, accessibility, landing pages.
+includes:
+- minimal
+skills:
+- az-ui
+- az-accessibility
+- az-browser-qa
+- figma-designer
+- landing-page-design
+- az-discovery
+- az-writing
+roles:
+- ui-designer
+- ux-designer
+- design-system-specialist
+- accessibility-specialist
+- ux-researcher
+suggested_tools:
+- impeccable (reference)
+- accessibility-insights
+suggested_mcp:
+- playwright
