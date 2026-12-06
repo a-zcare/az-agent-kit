@@ -130,6 +130,17 @@ class CatalogTest(Isolated):
         self.assertEqual(shannon["decision"], "external")
         self.assertTrue(shannon["license"].upper().startswith("AGPL"))
 
+    def test_upstream_doc_matches_catalog(self):
+        rows = {}
+        for line in (ROOT / "docs" / "UPSTREAM.md").read_text(encoding="utf-8").splitlines():
+            match = re.match(r"\| \[[^\]]+\]\(([^)]+)\) \|", line)
+            if match:
+                rows[match.group(1).rstrip("/").lower()] = line.rstrip(" |").rsplit(" | ", 1)[-1]
+        entries = updates.entries().values()
+        self.assertEqual(len(rows), len(entries))
+        for entry in entries:
+            self.assertEqual(rows[entry["url"].rstrip("/").lower()], entry["used_in"], entry["id"])
+
     def test_token_estimate(self):
         self.assertEqual(estimate_tokens("abcd" * 10), 10)
         self.assertGreater(estimate_tokens("привет мир"), estimate_tokens("hello you"))
