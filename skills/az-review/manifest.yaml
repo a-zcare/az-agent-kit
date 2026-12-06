@@ -1,0 +1,57 @@
+id: az-review
+name: AZ Review
+version: 1.0.0
+category: development
+tags:
+- code-review
+- regression
+- security-review
+instructions: SKILL.md
+dependencies:
+  required: []
+  optional:
+  - az-testing
+  - az-security
+conflicts: []
+provides:
+- code-review
+followups:
+- az-testing
+required_capabilities:
+- file-access
+providers:
+- any
+hosts:
+- codex
+- claude-code
+- gemini-cli
+- aider
+- continue
+- az-ai-center
+- openai-compatible
+- ollama
+- generic
+permissions:
+- read-repo
+risk: low
+status: verified
+priority: 60
+context:
+  needs:
+  - repository
+token_budget: 600
+triggers:
+  keywords:
+  - review
+  - pull request
+  - diff
+  - regression
+  - ревью
+  stacks: []
+source:
+  url: https://github.com/a-zcare/az-agent-kit
+  revision: local
+  license: MIT
+  attribution: A-Z Care
+tests:
+- evaluations/suites/az-review.yaml

@@ -1,0 +1,58 @@
+id: az-skill-builder
+name: AZ Skill Builder
+version: 1.0.0
+category: agents
+tags:
+- skills
+- authoring
+- agent-roles
+instructions: SKILL.md
+dependencies:
+  required: []
+  optional: []
+conflicts: []
+provides:
+- skill-authoring
+followups: []
+required_capabilities:
+- file-access
+- shell
+providers:
+- any
+hosts:
+- codex
+- claude-code
+- gemini-cli
+- aider
+- continue
+- az-ai-center
+- openai-compatible
+- ollama
+- generic
+permissions:
+- read-repo
+- write-repo
+- shell
+risk: medium
+status: verified
+priority: 45
+context:
+  needs:
+  - repository
+token_budget: 350
+triggers:
+  keywords:
+  - create skill
+  - new skill
+  - skill
+  - import skill
+  - agent role
+  - custom instructions
+  - навык
+  stacks: []
+source:
+  url: https://github.com/a-zcare/az-agent-kit
+  revision: local
+  license: MIT
+  attribution: A-Z Care; follows the Agent Skills specification (agentskills/agentskills, Apache-2.0)
+tests: []

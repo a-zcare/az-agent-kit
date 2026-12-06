@@ -1,0 +1,70 @@
+id: az-delivery
+name: AZ Delivery
+version: 1.0.0
+category: development
+tags:
+- implementation
+- debugging
+- refactoring
+- specification
+instructions: SKILL.md
+dependencies:
+  required: []
+  optional:
+  - az-testing
+  - az-memory
+conflicts: []
+provides:
+- implementation
+- debugging
+followups:
+- az-review
+- az-testing
+required_capabilities:
+- file-access
+- shell
+providers:
+- any
+hosts:
+- codex
+- claude-code
+- gemini-cli
+- aider
+- continue
+- az-ai-center
+- openai-compatible
+- ollama
+- generic
+permissions:
+- read-repo
+- write-repo
+- shell
+risk: medium
+status: verified
+priority: 65
+context:
+  needs:
+  - repository
+token_budget: 600
+triggers:
+  keywords:
+  - implement
+  - fix
+  - bug
+  - debug
+  - refactor
+  - error
+  - failing
+  - crash
+  - spec
+  - исправ
+  - ошибк
+  - реализ
+  stacks: []
+source:
+  url: https://github.com/a-zcare/az-agent-kit
+  revision: local
+  license: MIT
+  attribution: A-Z Care
+tests:
+- evaluations/suites/az-delivery.yaml

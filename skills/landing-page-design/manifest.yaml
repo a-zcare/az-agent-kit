@@ -1,0 +1,55 @@
+id: landing-page-design
+name: Landing Page Design
+version: 1.0.0
+category: design
+tags:
+- landing-page
+- conversion
+- copy
+instructions: SKILL.md
+dependencies:
+  required: []
+  optional: []
+conflicts: []
+provides:
+- landing-page
+followups:
+- az-browser-qa
+required_capabilities:
+- file-access
+providers:
+- any
+hosts:
+- codex
+- claude-code
+- gemini-cli
+- aider
+- continue
+- az-ai-center
+- openai-compatible
+- ollama
+- generic
+permissions:
+- read-repo
+- write-repo
+- shell
+risk: low
+status: verified
+priority: 40
+context:
+  needs:
+  - repository
+token_budget: 6700
+triggers:
+  keywords:
+  - landing page
+  - hero
+  - conversion
+  - lead page
+  stacks: []
+source:
+  url: https://github.com/elayadesign/ai-design-skills
+  revision: local
+  license: MIT
+  attribution: AI Design Skills by elayadesign (MIT); see UPSTREAM-README.md
+tests: []

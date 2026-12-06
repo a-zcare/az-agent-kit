@@ -1,0 +1,57 @@
+id: az-research
+name: AZ Research
+version: 1.0.0
+category: development
+tags:
+- research
+- comparison
+- evaluation
+instructions: SKILL.md
+dependencies:
+  required: []
+  optional: []
+conflicts: []
+provides:
+- technical-research
+followups: []
+required_capabilities:
+- text
+providers:
+- any
+hosts:
+- codex
+- claude-code
+- gemini-cli
+- aider
+- continue
+- az-ai-center
+- openai-compatible
+- ollama
+- generic
+permissions:
+- read-repo
+- network
+risk: low
+status: verified
+priority: 50
+context:
+  needs:
+  - repository
+token_budget: 600
+triggers:
+  keywords:
+  - compare
+  - which library
+  - evaluate options
+  - research
+  - cost
+  - alternatives
+  - сравн
+  - исследов
+  stacks: []
+source:
+  url: https://github.com/a-zcare/az-agent-kit
+  revision: local
+  license: MIT
+  attribution: A-Z Care
+tests: []

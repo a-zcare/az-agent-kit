@@ -1,0 +1,74 @@
+id: az-writing
+name: AZ Writing
+version: 1.0.0
+category: writing
+tags:
+- writing
+- editing
+- translation
+- ste
+- documentation
+instructions: SKILL.md
+dependencies:
+  required: []
+  optional:
+  - az-docs
+conflicts: []
+provides:
+- writing
+followups: []
+required_capabilities:
+- text
+providers:
+- any
+hosts:
+- codex
+- claude-code
+- gemini-cli
+- aider
+- continue
+- az-ai-center
+- openai-compatible
+- ollama
+- generic
+permissions:
+- read-repo
+- write-repo
+risk: low
+status: verified
+priority: 55
+context:
+  needs:
+  - repository
+token_budget: 700
+triggers:
+  keywords:
+  - write
+  - rewrite
+  - edit text
+  - proofread
+  - translate
+  - translation
+  - email
+  - letter
+  - readme
+  - release notes
+  - user guide
+  - api docs
+  - humanize
+  - plain english
+  - ste
+  - simplified technical english
+  - localize
+  - текст
+  - перевод
+  - письмо
+  stacks: []
+source:
+  url: https://github.com/a-zcare/az-agent-kit
+  revision: local
+  license: MIT
+  attribution: A-Z Care; natural-writing and STE modes adapted from the methods of Dodaios/ste80-humanizer
+    (MIT) and danyuchn/asd-ste100-skill (MIT), rewritten
+tests:
+- evaluations/suites/az-writing.yaml

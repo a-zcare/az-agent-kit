@@ -1,0 +1,60 @@
+id: az-memory
+name: AZ Memory
+version: 1.0.0
+category: memory
+tags:
+- memory
+- handoff
+- lessons
+instructions: SKILL.md
+dependencies:
+  required: []
+  optional: []
+conflicts: []
+provides:
+- working-memory
+- task-handoff
+followups: []
+required_capabilities:
+- shell
+providers:
+- any
+hosts:
+- codex
+- claude-code
+- gemini-cli
+- aider
+- continue
+- az-ai-center
+- openai-compatible
+- ollama
+- generic
+permissions:
+- read-repo
+- shell
+risk: low
+status: verified
+priority: 60
+context:
+  needs:
+  - repository
+token_budget: 600
+triggers:
+  keywords:
+  - remember
+  - recall
+  - note
+  - handoff
+  - resume
+  - lesson
+  - запомни
+  - память
+  - продолж
+  stacks: []
+source:
+  url: https://github.com/a-zcare/az-agent-kit
+  revision: local
+  license: MIT
+  attribution: A-Z Care
+tests:
+- evaluations/suites/az-memory.yaml

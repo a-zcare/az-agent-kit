@@ -1,0 +1,59 @@
+id: az-python
+name: AZ Python
+version: 1.0.0
+category: platforms
+tags:
+- python
+instructions: SKILL.md
+dependencies:
+  required: []
+  optional: []
+conflicts: []
+provides:
+- python-development
+followups:
+- az-testing
+required_capabilities:
+- file-access
+- shell
+providers:
+- any
+hosts:
+- codex
+- claude-code
+- gemini-cli
+- aider
+- continue
+- az-ai-center
+- openai-compatible
+- ollama
+- generic
+permissions:
+- read-repo
+- write-repo
+- shell
+risk: medium
+status: verified
+priority: 50
+context:
+  needs:
+  - repository
+token_budget: 600
+triggers:
+  keywords:
+  - python
+  - fastapi
+  - django
+  - flask
+  - pytest
+  - uv
+  - pip
+  - asyncio
+  stacks:
+  - python
+source:
+  url: https://github.com/a-zcare/az-agent-kit
+  revision: local
+  license: MIT
+  attribution: A-Z Care
+tests: []

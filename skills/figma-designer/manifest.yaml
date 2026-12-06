@@ -1,0 +1,53 @@
+id: figma-designer
+name: Figma Designer
+version: 1.0.0
+category: design
+tags:
+- figma
+- design-system
+- components
+instructions: SKILL.md
+dependencies:
+  required: []
+  optional: []
+conflicts: []
+provides:
+- figma-design
+followups: []
+required_capabilities:
+- text
+providers:
+- any
+hosts:
+- codex
+- claude-code
+- gemini-cli
+- aider
+- continue
+- az-ai-center
+- openai-compatible
+- ollama
+- generic
+permissions:
+- read-repo
+risk: low
+status: verified
+priority: 40
+context:
+  needs:
+  - repository
+token_budget: 6700
+triggers:
+  keywords:
+  - figma
+  - auto layout
+  - variables
+  - design tokens
+  - components
+  stacks: []
+source:
+  url: https://github.com/elayadesign/ai-design-skills
+  revision: local
+  license: MIT
+  attribution: AI Design Skills by elayadesign (MIT); see UPSTREAM-README.md
+tests: []

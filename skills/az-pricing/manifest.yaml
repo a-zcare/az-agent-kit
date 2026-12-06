@@ -1,0 +1,57 @@
+id: az-pricing
+name: AZ Pricing
+version: 1.0.0
+category: business
+tags:
+- pricing
+- monetization
+- unit-economics
+instructions: SKILL.md
+dependencies:
+  required: []
+  optional: []
+conflicts: []
+provides:
+- pricing
+followups: []
+required_capabilities:
+- text
+providers:
+- any
+hosts:
+- codex
+- claude-code
+- gemini-cli
+- aider
+- continue
+- az-ai-center
+- openai-compatible
+- ollama
+- generic
+permissions:
+- read-repo
+risk: low
+status: verified
+priority: 50
+context:
+  needs:
+  - repository
+token_budget: 600
+triggers:
+  keywords:
+  - pricing
+  - price
+  - monetization
+  - subscription
+  - unit economics
+  - ltv
+  - cac
+  - цен
+  - монетиз
+  stacks: []
+source:
+  url: https://github.com/a-zcare/az-agent-kit
+  revision: local
+  license: MIT
+  attribution: A-Z Care
+tests: []

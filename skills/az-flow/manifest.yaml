@@ -1,0 +1,66 @@
+id: az-flow
+name: AZ Flow
+version: 1.0.0
+category: development
+tags:
+- end-to-end
+- delivery
+- acceptance
+instructions: SKILL.md
+dependencies:
+  required: []
+  optional:
+  - az-delivery
+  - az-plan
+  - az-review
+  - az-testing
+  - az-release
+conflicts: []
+provides:
+- end-to-end-delivery
+followups:
+- az-review
+- az-testing
+required_capabilities:
+- file-access
+- shell
+providers:
+- any
+hosts:
+- codex
+- claude-code
+- gemini-cli
+- aider
+- continue
+- az-ai-center
+- openai-compatible
+- ollama
+- generic
+permissions:
+- read-repo
+- write-repo
+- shell
+risk: medium
+status: verified
+priority: 70
+context:
+  needs:
+  - repository
+token_budget: 600
+triggers:
+  keywords:
+  - feature end to end
+  - issue
+  - take task
+  - ship
+  - pr
+  - acceptance criteria
+  - задача
+  - фича
+  stacks: []
+source:
+  url: https://github.com/a-zcare/az-agent-kit
+  revision: local
+  license: MIT
+  attribution: A-Z Care
+tests: []

@@ -1,0 +1,58 @@
+id: az-observability
+name: AZ Observability
+version: 1.0.0
+category: operations
+tags:
+- observability
+- monitoring
+- incidents
+instructions: SKILL.md
+dependencies:
+  required: []
+  optional: []
+conflicts: []
+provides:
+- observability
+followups: []
+required_capabilities:
+- file-access
+- shell
+providers:
+- any
+hosts:
+- codex
+- claude-code
+- gemini-cli
+- aider
+- continue
+- az-ai-center
+- openai-compatible
+- ollama
+- generic
+permissions:
+- read-repo
+- write-repo
+- shell
+risk: medium
+status: verified
+priority: 45
+context:
+  needs:
+  - repository
+token_budget: 600
+triggers:
+  keywords:
+  - monitoring
+  - logs
+  - tracing
+  - metrics alert
+  - incident
+  - slo
+  - opentelemetry
+  stacks: []
+source:
+  url: https://github.com/a-zcare/az-agent-kit
+  revision: local
+  license: MIT
+  attribution: A-Z Care
+tests: []

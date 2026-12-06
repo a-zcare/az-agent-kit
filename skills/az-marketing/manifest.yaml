@@ -1,0 +1,60 @@
+id: az-marketing
+name: AZ Marketing
+version: 1.0.0
+category: business
+tags:
+- marketing
+- seo
+- content
+- go-to-market
+instructions: SKILL.md
+dependencies:
+  required: []
+  optional: []
+conflicts: []
+provides:
+- marketing
+followups:
+- az-metrics
+required_capabilities:
+- text
+providers:
+- any
+hosts:
+- codex
+- claude-code
+- gemini-cli
+- aider
+- continue
+- az-ai-center
+- openai-compatible
+- ollama
+- generic
+permissions:
+- read-repo
+- write-repo
+risk: medium
+status: verified
+priority: 50
+context:
+  needs:
+  - repository
+token_budget: 600
+triggers:
+  keywords:
+  - marketing
+  - seo
+  - content
+  - landing page
+  - campaign
+  - email
+  - go-to-market
+  - gtm
+  - маркетинг
+  stacks: []
+source:
+  url: https://github.com/a-zcare/az-agent-kit
+  revision: local
+  license: MIT
+  attribution: A-Z Care
+tests: []
