@@ -1,0 +1,77 @@
+# Model families and what their vendors document (status: claimed).
+# Entries describe families, not fixed versions: each family matches model ids by pattern,
+# so new releases need no code change. Context windows and prices change often and differ
+# per model; they are taken from a live probe (azkit models probe) or set locally, never
+# assumed from this file. "verified" capabilities come only from probes on your machine.
+as_of: 2026-12-06
+families:
+  - id: gpt
+    vendor: OpenAI
+    match: '^(gpt|o\d|chatgpt|codex)'
+    providers: [openai, azure-openai, openrouter]
+    claimed: {tool_calling: true, structured_output: true, vision: true, streaming: true, parallel_tool_calls: true, reasoning: some-models, embeddings: separate-models, audio: some-models}
+    local: false
+    docs: https://platform.openai.com/docs/models
+  - id: claude
+    vendor: Anthropic
+    match: '^claude'
+    providers: [anthropic, openrouter]
+    claimed: {tool_calling: true, structured_output: via-tools-or-json-mode, vision: true, streaming: true, parallel_tool_calls: true, reasoning: some-models, embeddings: false, audio: false}
+    local: false
+    docs: https://docs.anthropic.com/en/docs/about-claude/models
+  - id: grok
+    vendor: xAI
+    match: '^grok'
+    providers: [xai, openrouter]
+    claimed: {tool_calling: true, structured_output: true, vision: some-models, streaming: true, reasoning: some-models}
+    local: false
+    docs: https://docs.x.ai/docs/models
+  - id: gemini
+    vendor: Google
+    match: '^(models/)?gemini'
+    providers: [gemini, openrouter]
+    claimed: {tool_calling: true, structured_output: true, vision: true, audio: true, streaming: true, reasoning: some-models}
+    local: false
+    docs: https://ai.google.dev/gemini-api/docs/models
+  - id: gemma
+    vendor: Google (open weights)
+    match: 'gemma'
+    providers: [ollama, lmstudio, llamacpp, vllm, openrouter]
+    claimed: {tool_calling: depends-on-runtime-template, vision: some-sizes, streaming: true}
+    local: true
+  - id: qwen
+    vendor: Alibaba (open weights and API)
+    match: 'qwen'
+    providers: [ollama, lmstudio, llamacpp, vllm, openrouter]
+    claimed: {tool_calling: most-recent-models, structured_output: runtime-dependent, vision: vl-models, streaming: true, reasoning: some-models}
+    local: true
+  - id: llama
+    vendor: Meta (open weights)
+    match: 'llama'
+    providers: [ollama, lmstudio, llamacpp, vllm, groq, together, openrouter]
+    claimed: {tool_calling: recent-models, vision: some-models, streaming: true}
+    local: true
+  - id: mistral
+    vendor: Mistral AI
+    match: '(mistral|mixtral|codestral|devstral|ministral|magistral)'
+    providers: [mistral, ollama, lmstudio, llamacpp, vllm, openrouter]
+    claimed: {tool_calling: most-models, structured_output: api, streaming: true}
+    local: open-weight-models
+  - id: deepseek
+    vendor: DeepSeek
+    match: 'deepseek'
+    providers: [deepseek, ollama, lmstudio, vllm, together, openrouter]
+    claimed: {tool_calling: chat-models, reasoning: reasoner-models, streaming: true}
+    local: open-weight-models
+  - id: phi
+    vendor: Microsoft (open weights)
+    match: '(^|[-/])phi'
+    providers: [ollama, lmstudio, llamacpp, vllm]
+    claimed: {tool_calling: some-models, streaming: true}
+    local: true
+  - id: embeddings
+    vendor: various
+    match: '(embed|bge|e5-|nomic|gte-)'
+    providers: [openai, gemini, ollama, lmstudio, vllm]
+    claimed: {embeddings: true, tool_calling: false}
+    local: some

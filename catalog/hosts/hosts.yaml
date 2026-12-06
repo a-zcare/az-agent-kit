@@ -1,0 +1,92 @@
+# Agent hosts: where instructions go and how they are delivered.
+# Limits change between app versions; check the app before relying on them.
+# "verified" lists what this repository's tests or the maintainers checked.
+as_of: 2026-12-06
+hosts:
+  codex:
+    name: Codex CLI and IDE
+    vendor: OpenAI
+    delivery: skills-dir
+    project_dir: .agents/skills
+    user_dir: ~/.agents/skills
+    context_file: AGENTS.md
+    verified: installer writes the folder layout (tests); Codex loading itself is not tested in CI
+  claude-code:
+    name: Claude Code
+    vendor: Anthropic
+    delivery: skills-dir
+    project_dir: .claude/skills
+    user_dir: ~/.claude/skills
+    context_file: CLAUDE.md
+    verified: installer writes the folder layout (tests); Claude Code loading itself is not tested in CI
+  gemini-cli:
+    name: Gemini CLI
+    vendor: Google
+    delivery: context-file
+    context_file: GEMINI.md
+    verified: export format only
+  aider:
+    name: Aider
+    delivery: context-file
+    context_file: CONVENTIONS.md
+    usage: aider --read CONVENTIONS.md
+    verified: export format only
+  continue:
+    name: Continue
+    delivery: rules-dir
+    project_dir: .continue/rules
+    verified: same rule format as AZ AI Center apply-continue
+  chatgpt:
+    name: ChatGPT (web and desktop apps)
+    vendor: OpenAI
+    delivery: manual-paste
+    targets: [Project instructions, Custom GPT instructions, Custom instructions]
+    default_level: compact
+    note: Apps have no skill installer. Paste the exported file; long text goes into project files.
+  claude-web:
+    name: Claude apps (projects)
+    vendor: Anthropic
+    delivery: manual-paste
+    targets: [Project instructions, Skills upload where the plan supports it]
+    default_level: standard
+  grok-web:
+    name: Grok apps
+    vendor: xAI
+    delivery: manual-paste
+    targets: [Custom instructions, Project instructions where available]
+    default_level: compact
+  gemini-web:
+    name: Gemini apps
+    vendor: Google
+    delivery: manual-paste
+    targets: [Gem instructions]
+    default_level: compact
+  ollama:
+    name: Ollama
+    delivery: modelfile
+    default_level: compact
+    verified: Modelfile export tested against a local Ollama when available (see benchmarks/)
+  lmstudio:
+    name: LM Studio
+    delivery: system-prompt
+    default_level: compact
+  llamacpp:
+    name: llama.cpp server
+    delivery: system-prompt
+    default_level: compact
+  openai-compatible:
+    name: Any OpenAI-compatible endpoint (vLLM, LocalAI, OpenRouter, Groq, Together, DeepSeek, Mistral, Azure OpenAI)
+    delivery: request-json
+    default_level: standard
+  az-ai-center:
+    name: AZ AI Center
+    delivery: catalog-source
+    note: Register this repository with az-agents skills add-source; AI Center reads the SKILL.md files from a pinned commit.
+  azella:
+    name: Azella
+    delivery: mcp
+    note: Azella exposes its tools through azella-automation mcp; see catalog/mcp. Azella's own assistant prompt is configured in Azella.
+  generic:
+    name: Any other client that reads Markdown instructions
+    delivery: context-file
+    context_file: AZ-INSTRUCTIONS.md

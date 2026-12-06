@@ -1,0 +1,153 @@
+# Model providers. A provider serves models; it is not an agent host (see catalog/hosts)
+# and not a skill. API keys are read from the named environment variable at run time
+# and are never written to configuration or exports.
+as_of: 2026-12-06
+providers:
+  - id: openai
+    name: OpenAI API
+    kind: api
+    api: openai
+    base_url: https://api.openai.com/v1
+    key_env: OPENAI_API_KEY
+    probe: openai-models
+    hosts: [codex, chatgpt, openai-compatible]
+    docs: https://platform.openai.com/docs
+  - id: anthropic
+    name: Anthropic API (Claude)
+    kind: api
+    api: anthropic
+    base_url: https://api.anthropic.com/v1
+    key_env: ANTHROPIC_API_KEY
+    probe: anthropic-models
+    hosts: [claude-code, claude-web]
+    docs: https://docs.anthropic.com
+  - id: xai
+    name: xAI API (Grok)
+    kind: api
+    api: openai
+    base_url: https://api.x.ai/v1
+    key_env: XAI_API_KEY
+    probe: openai-models
+    hosts: [grok-web, openai-compatible]
+    docs: https://docs.x.ai
+  - id: gemini
+    name: Google Gemini API
+    kind: api
+    api: gemini
+    base_url: https://generativelanguage.googleapis.com/v1beta
+    key_env: GEMINI_API_KEY
+    probe: gemini-models
+    hosts: [gemini-cli, gemini-web]
+    docs: https://ai.google.dev/gemini-api/docs
+  - id: openrouter
+    name: OpenRouter
+    kind: api
+    api: openai
+    base_url: https://openrouter.ai/api/v1
+    key_env: OPENROUTER_API_KEY
+    probe: openrouter-models
+    hosts: [openai-compatible]
+    docs: https://openrouter.ai/docs
+  - id: deepseek
+    name: DeepSeek API
+    kind: api
+    api: openai
+    base_url: https://api.deepseek.com
+    key_env: DEEPSEEK_API_KEY
+    probe: openai-models
+    hosts: [openai-compatible]
+    docs: https://api-docs.deepseek.com
+  - id: mistral
+    name: Mistral API
+    kind: api
+    api: openai
+    base_url: https://api.mistral.ai/v1
+    key_env: MISTRAL_API_KEY
+    probe: openai-models
+    hosts: [openai-compatible]
+    docs: https://docs.mistral.ai
+  - id: groq
+    name: Groq
+    kind: api
+    api: openai
+    base_url: https://api.groq.com/openai/v1
+    key_env: GROQ_API_KEY
+    probe: openai-models
+    hosts: [openai-compatible]
+    docs: https://console.groq.com/docs
+  - id: together
+    name: Together AI
+    kind: api
+    api: openai
+    base_url: https://api.together.xyz/v1
+    key_env: TOGETHER_API_KEY
+    probe: openai-models
+    hosts: [openai-compatible]
+    docs: https://docs.together.ai
+  - id: azure-openai
+    name: Azure OpenAI
+    kind: api
+    api: openai
+    base_url: null   # https://<resource>.openai.azure.com/openai/v1 — set with providers configure
+    key_env: AZURE_OPENAI_API_KEY
+    key_header: api-key
+    probe: openai-models
+    hosts: [openai-compatible]
+    docs: https://learn.microsoft.com/azure/ai-services/openai/
+  - id: ollama
+    name: Ollama (local)
+    kind: local
+    api: ollama
+    base_url: http://127.0.0.1:11434
+    probe: ollama
+    hosts: [ollama, openai-compatible]
+    docs: https://github.com/ollama/ollama/blob/main/docs/api.md
+  - id: az-local-ai
+    name: AZ Local AI (Ollama managed by AZ AI Center)
+    kind: local
+    api: ollama
+    base_url: http://127.0.0.1:11434
+    probe: ollama
+    hosts: [ollama, az-ai-center]
+    docs: https://github.com/a-zcare/az-local-ai
+  - id: lmstudio
+    name: LM Studio (local server)
+    kind: local
+    api: openai
+    base_url: http://127.0.0.1:1234/v1
+    probe: lmstudio
+    hosts: [lmstudio, openai-compatible]
+    docs: https://lmstudio.ai/docs
+  - id: llamacpp
+    name: llama.cpp server
+    kind: local
+    api: openai
+    base_url: http://127.0.0.1:8080/v1
+    probe: llamacpp
+    hosts: [llamacpp, openai-compatible]
+    docs: https://github.com/ggml-org/llama.cpp/tree/master/tools/server
+  - id: vllm
+    name: vLLM
+    kind: local
+    api: openai
+    base_url: http://127.0.0.1:8000/v1
+    probe: vllm
+    hosts: [openai-compatible]
+    docs: https://docs.vllm.ai
+  - id: localai
+    name: LocalAI
+    kind: local
+    api: openai
+    base_url: http://127.0.0.1:8080/v1
+    probe: openai-models
+    hosts: [openai-compatible]
+    docs: https://localai.io
+  - id: generic
+    name: Any OpenAI-compatible endpoint
+    kind: api
+    api: openai
+    base_url: null
+    key_env: OPENAI_COMPATIBLE_API_KEY
+    probe: openai-models
+    hosts: [openai-compatible]
+    docs: https://platform.openai.com/docs/api-reference
