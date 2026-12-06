@@ -27,17 +27,7 @@ class ToolkitTest(unittest.TestCase):
             self.assertIn(f"`{name}`", workflows)
         self.assertGreaterEqual(len(names), 21)
 
-        modules = subprocess.check_output(
-            ["git", "ls-files", "--stage", "--", "third-party"], cwd=ROOT, text=True
-        )
-        entries = dict((path, sha) for sha, path in re.findall(r"^160000 ([a-f0-9]{40}) 0\t(.+)$", modules, re.M))
-        config = (ROOT / ".gitmodules").read_text(encoding="utf-8")
-        paths = set(re.findall(r"^\s*path = (.+)$", config, re.M))
-        self.assertTrue(paths)
-        self.assertEqual(paths, set(entries))
-        catalog = (ROOT / "CATALOG.md").read_text(encoding="utf-8")
-        for path, sha in entries.items():
-            self.assertIn(f"https://github.com/{path.removeprefix('third-party/')}/commit/{sha}", catalog)
+        self.assertFalse((ROOT / ".gitmodules").exists())
 
     def test_install_diagnostics_and_update(self):
         with tempfile.TemporaryDirectory() as folder:

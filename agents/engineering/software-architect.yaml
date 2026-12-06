@@ -27,4 +27,4 @@ models:
 - any
 risk: low
 version: 1.0.0
-source: A-Z Care; role list informed by msitarzewski/agency-agents (MIT), rewritten
+source: A-Z Care

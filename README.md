@@ -2,7 +2,7 @@
 
 Modular, provider-agnostic AI skills, agent profiles, workflows, memory, context management and evaluation for Codex, Claude, GPT, Grok, Gemini and local AI models.
 
-[Русский](README.ru.md) · [Workflows](WORKFLOWS.md) · [Playbook](PLAYBOOK.md) · [Tool catalog](CATALOG.md) · [Architecture](docs/ARCHITECTURE.md) · [Install](docs/INSTALL.md) · [Providers](docs/PROVIDERS.md) · [Profiles](docs/PROFILES.md) · [Changelog](CHANGELOG.md)
+[Русский](README.ru.md) · [Workflows](WORKFLOWS.md) · [Playbook](PLAYBOOK.md) · [Catalog](CATALOG.md) · [Architecture](docs/ARCHITECTURE.md) · [Install](docs/INSTALL.md) · [Providers](docs/PROVIDERS.md) · [Profiles](docs/PROFILES.md) · [Changelog](CHANGELOG.md)
 
 One catalog of skills in the open [Agent Skills](https://agentskills.io) format (`SKILL.md`) plus a small engine, `azkit`, that picks the right skills for a task, fits them into the model's context window and delivers them to whichever AI you use. Nothing is tied to one vendor: the same skill works in Codex, Claude Code, Gemini CLI, ChatGPT, Grok, Claude.ai, Ollama, LM Studio, llama.cpp, vLLM and any OpenAI-compatible endpoint.
 
@@ -21,7 +21,7 @@ One catalog of skills in the open [Agent Skills](https://agentskills.io) format 
 | Handoff | One portable format to pass a task between agents and providers | `azkit handoff` |
 | Providers and models | 17 providers; claimed capabilities plus probes that record verified facts | `azkit providers`, `azkit models` |
 | Evaluation | Compare a model with and without a skill under a call budget; mock runs never give a verdict | `azkit skills evaluate` |
-| Security | Static scanner, status gating, pinned upstream sources, MCP registry without autostart | `azkit skills scan`, `azkit upstream` |
+| Security | Static scanner, status gating, pinned external sources in a private list, MCP registry without autostart | `azkit skills scan`, `azkit upstream` |
 
 ```mermaid
 flowchart LR
@@ -153,8 +153,8 @@ python3 scripts/azkit.py skills validate
 python3 scripts/validate_skills.py skills
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [THIRD_PARTY.md](THIRD_PARTY.md). Upstream decisions: [docs/UPSTREAM.md](docs/UPSTREAM.md). Roadmap: [docs/ROADMAP.md](docs/ROADMAP.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Roadmap: [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## License
 
-[MIT](LICENSE). Third-party sources keep their own licenses; see [THIRD_PARTY.md](THIRD_PARTY.md) and the [upstream AI Design Skills README](UPSTREAM-README.md).
+[MIT](LICENSE).

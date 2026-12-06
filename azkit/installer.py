@@ -12,7 +12,6 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from azkit import __version__
 from azkit.adapters import host_info
 from azkit.conflicts import check as check_conflicts
 from azkit.dependencies import resolve
@@ -126,7 +125,7 @@ def apply(registry: Registry, the_plan: dict, *, force: bool = False, dry_run: b
     skills = dict(lock.get("skills", {}))
     for action in the_plan["actions"]:
         skills[action["id"]] = {"version": action["version"], "sha256": action["sha256"], "path": action["target"]}
-    new_lock = {"format": "az-agent-kit-lock/1", "kit_version": __version__, "kit_revision": kit_revision(),
+    new_lock = {"format": "az-agent-kit-lock/1", "kit_revision": kit_revision(),
                 "host": the_plan["host"], "date": stamp, "skills": skills, "history": history[-10:]}
     write_json(lock_path, new_lock)
     return {**the_plan, "changed": changed, "backup": str(backup_root) if changed else None}

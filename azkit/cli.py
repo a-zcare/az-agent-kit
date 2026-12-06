@@ -14,7 +14,7 @@ import sqlite3
 import sys
 from pathlib import Path
 
-from azkit import __version__, adapters, builder, conflicts, context, dependencies, evaluate, handoff, installer
+from azkit import adapters, builder, conflicts, context, dependencies, evaluate, handoff, installer
 from azkit import mcp, profiles, providers, roles, router, scanner, schema, updates
 from azkit.memory import KINDS, SCOPES, Memory, dump
 from azkit.registry import Registry
@@ -28,6 +28,17 @@ def out(data, as_json: bool) -> None:
         print(data, end="" if data.endswith("\n") else "\n")
     else:
         print(dump_yaml(data), end="")
+
+
+class RevisionAction(argparse.Action):
+    """`--version`: the kit has no version number; print its Git revision."""
+
+    def __init__(self, option_strings, dest, **kwargs):
+        super().__init__(option_strings, dest, nargs=0, default=argparse.SUPPRESS, **kwargs)
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        print(f"azkit {installer.kit_revision()[:12]}")
+        parser.exit()
 
 
 def external_line(ext: dict) -> str:
@@ -524,6 +535,8 @@ def cmd_mcp(args, reg: Registry) -> int:
 
 def cmd_upstream(args, reg: Registry) -> int:
     action = args.upstream_action
+    if not updates.upstream_file().is_file() and action not in ("list", "validate"):
+        raise KitError(f"no source list: create {updates.upstream_file()} (it stays private, outside the repository)")
     if action == "list":
         rows = [{"id": k, "decision": v["decision"], "license": v["license"], "revision": v["revision"][:12],
                  "category": v.get("category")} for k, v in updates.entries().items()]
@@ -606,7 +619,7 @@ def cmd_status(args, reg: Registry) -> int:
     by_status: dict[str, int] = {}
     for s in reg.all():
         by_status[s.status] = by_status.get(s.status, 0) + 1
-    data = {"version": __version__, "revision": installer.kit_revision(), "root": str(ROOT),
+    data = {"revision": installer.kit_revision(), "root": str(ROOT),
             "skills": len(reg.all()), "by_status": by_status, "categories": sorted(reg.by_category()),
             "roles": len(roles.load()), "profiles": len(profiles.professions()), "project_profiles": len(profiles.projects()),
             "providers": len(providers.catalog()), "mcp_servers": len(mcp.servers()), "upstream": len(updates.entries()),
@@ -643,7 +656,7 @@ def _context_args(p):
 
 def parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="azkit", description="AZ Agent Kit: one catalog, any AI.")
-    ap.add_argument("--version", action="version", version=f"azkit {__version__}")
+    ap.add_argument("--version", action=RevisionAction, help="print the Git revision of the kit and exit")
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     sub = ap.add_subparsers(dest="command", required=True)
 
@@ -891,7 +904,7 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("ids", nargs="+")
     p.add_argument("--target", choices=mcp.TARGETS, required=True)
 
-    up = sub.add_parser("upstream", help="pinned upstream sources")
+    up = sub.add_parser("upstream", help="pinned external sources from the private list")
     us = up.add_subparsers(dest="upstream_action", required=True)
     us.add_parser("list")
     us.add_parser("validate")

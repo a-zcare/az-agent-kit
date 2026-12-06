@@ -16,7 +16,7 @@ AZ Agent Kit is a catalog plus a small Python engine (`azkit`, standard library 
 | Installer | [`installer.py`](../azkit/installer.py) | Plan → apply with a lock file (`.az-agent-kit/<host>.lock.json`), backups and history for rollback; uninstall keeps locally changed files. |
 | Profiles and roles | [`profiles.py`](../azkit/profiles.py), [`roles.py`](../azkit/roles.py) | Profession and project profiles; personal settings in `~/.config/az-agent-kit`; roles reference skills and may not use tools their skills do not declare. |
 | Providers and models | [`providers.py`](../azkit/providers.py) | Provider catalog, user overrides (key variable names only), read-only probes, and a minimal chat client for evaluation. |
-| Memory | [`memory.py`](../azkit/memory.py) | SQLite schema v2 on top of the legacy `notes` table: scopes, tags, expiry, privacy, lessons with "Do instead", FTS5 search, export/import, briefs. |
+| Memory | [`memory.py`](../azkit/memory.py) | Extended SQLite schema on top of the legacy `notes` table: scopes, tags, expiry, privacy, lessons with "Do instead", FTS5 search, export/import, briefs. |
 | Handoff | [`handoff.py`](../azkit/handoff.py) | `az-handoff/1` JSON plus Markdown in `.az/`, refusing secrets. |
 | Security | [`scanner.py`](../azkit/scanner.py), [`updates.py`](../azkit/updates.py), [`mcp.py`](../azkit/mcp.py) | Static scan → suggested status; pinned upstream sources with checksum and rollback; MCP registry without autostart or secrets. |
 | Evaluation and builder | [`evaluate.py`](../azkit/evaluate.py), [`builder.py`](../azkit/builder.py) | Suites with deterministic checks and budgets; create, import, review, version and publish local skills. |
@@ -44,5 +44,5 @@ AZ Agent Kit is a catalog plus a small Python engine (`azkit`, standard library 
 ## AZ ecosystem
 
 - **AZ AI Center** (`az-agents`, in `az-local-ai`) reads this catalog as a pinned Git source and can delegate `az-agents kit …` to a local checkout of the engine that the user configured (`az-agents kit configure PATH` or `AZ_AGENT_KIT_HOME`); fetched sources are never executed. There is one CLI per product; the kit does not ship a second `az-agents`.
-- **Azella** owns the AI Gateway, automation and agent runtime (Hermes Agent, FreeLLMAPI belong there). The kit lists Azella's MCP server but does not start it.
-- **AZ Local AI** owns local models and services (Colibri, TwIL-8B candidates belong there).
+- **Azella** owns the AI Gateway, automation and agent runtime. The kit lists Azella's MCP server but does not start it.
+- **AZ Local AI** owns local models and services.

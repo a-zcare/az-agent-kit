@@ -121,14 +121,12 @@ class CatalogTest(Isolated):
         with self.assertRaises(KitError):
             read_skill(folder)
 
-    def test_upstream_and_mcp_catalogs_are_valid(self):
-        self.assertEqual(updates.validate(), [])
+    def test_mcp_catalog_valid_and_source_list_private(self):
         self.assertEqual(mcp.validate(), [])
-        for entry in updates.entries().values():
-            self.assertFalse(entry.get("auto_install"))
-        shannon = updates.entries()["shannon"]
-        self.assertEqual(shannon["decision"], "external")
-        self.assertTrue(shannon["license"].upper().startswith("AGPL"))
+        self.assertEqual(updates.upstream_file().parent, Path(os.environ["AZ_AGENT_KIT_CONFIG"]))
+        self.assertEqual(updates.entries(), {})
+        self.assertEqual(updates.validate(), [])
+        self.assertFalse((ROOT / "catalog" / "upstream").exists())
 
     def test_external_tool_line_checks_path(self):
         from azkit.cli import external_line
@@ -137,17 +135,6 @@ class CatalogTest(Isolated):
         missing = external_line({"kind": "app", "name": "azkit-no-such-tool", "for": "x"})
         self.assertTrue(missing.startswith("not installed: "), missing)
         self.assertTrue(external_line({"kind": "service", "name": "s", "for": "x"}).startswith("check manually: "))
-
-    def test_upstream_doc_matches_catalog(self):
-        rows = {}
-        for line in (ROOT / "docs" / "UPSTREAM.md").read_text(encoding="utf-8").splitlines():
-            match = re.match(r"\| \[[^\]]+\]\(([^)]+)\) \|", line)
-            if match:
-                rows[match.group(1).rstrip("/").lower()] = line.rstrip(" |").rsplit(" | ", 1)[-1]
-        entries = updates.entries().values()
-        self.assertEqual(len(rows), len(entries))
-        for entry in entries:
-            self.assertEqual(rows[entry["url"].rstrip("/").lower()], entry["used_in"], entry["id"])
 
     def test_token_estimate(self):
         self.assertEqual(estimate_tokens("abcd" * 10), 10)
@@ -685,7 +672,7 @@ class CliTest(Isolated):
         run = subprocess.run([sys.executable, str(ROOT / "scripts" / "azkit.py"), "--version"],
                              capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stderr)
-        self.assertIn("2.", run.stdout)
+        self.assertRegex(run.stdout, r"^azkit ([0-9a-f]{12}|unknown)$")
 
 
 class DocsTest(unittest.TestCase):

@@ -36,7 +36,7 @@ priority: 40
 context:
   needs:
   - repository
-token_budget: 6700
+token_budget: 1500
 triggers:
   keywords:
   - figma
@@ -46,8 +46,8 @@ triggers:
   - components
   stacks: []
 source:
-  url: https://github.com/elayadesign/ai-design-skills
+  url: https://github.com/a-zcare/az-agent-kit
   revision: local
   license: MIT
-  attribution: AI Design Skills by elayadesign (MIT); see UPSTREAM-README.md
+  attribution: A-Z Care
 tests: []

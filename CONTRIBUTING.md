@@ -16,7 +16,7 @@ Thank you for your interest. Use Issues for reproducible bugs or proposed change
 2. Keep `SKILL.md` front matter to `name` and `description`; put everything else in `manifest.yaml`. Copy the folder to `.agents/skills/` unchanged.
 3. Add the skill to [WORKFLOWS.md](WORKFLOWS.md) and, if it has measurable behaviour, a suite in `evaluations/suites/`.
 4. Run `python3 scripts/azkit.py skills validate`, `python3 scripts/azkit.py skills scan az-<name>` and `python3 -m unittest discover tests`.
-5. A maintainer sets `status: verified` after review. Do not copy text from sources whose license does not allow it; record adapted sources in `catalog/upstream/upstream.yaml`.
+5. A maintainer sets `status: verified` after review. Write skills in your own words; do not copy text or code from other projects.
 
 ## CI for forks
 

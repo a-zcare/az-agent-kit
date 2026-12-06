@@ -1,6 +1,6 @@
 ---
 name: Skill proposal
-about: Propose a new skill, role or profile, or an upstream source to review
+about: Propose a new skill, role or profile
 labels: skill
 ---
 
@@ -12,6 +12,6 @@ labels: skill
 
 **Permissions it needs** (read-repo, write-repo, shell, network, browser, external-accounts, active-testing) and why
 
-**Source and license** (if adapted from another project: URL, commit, license)
+**Tools it needs** (installed separately, with license)
 
 **How we would check it works** (evaluation cases or tests)

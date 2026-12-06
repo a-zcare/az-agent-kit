@@ -18,7 +18,6 @@ roles:
 - accessibility-specialist
 - ux-researcher
 suggested_tools:
-- impeccable (reference)
 - accessibility-insights
 suggested_mcp:
 - playwright

@@ -25,9 +25,6 @@ dependencies:
   - kind: app
     name: trivy
     note: containers and configuration
-  - kind: app
-    name: shannon
-    note: AGPL-3.0; authorized dynamic testing of own apps only; never installed by profiles
 conflicts: []
 provides:
 - security-assessment
@@ -82,7 +79,6 @@ source:
   url: https://github.com/a-zcare/az-agent-kit
   revision: local
   license: MIT
-  attribution: A-Z Care; scope rules informed by KeygraphHQ/shannon documentation (AGPL-3.0, used only
-    as an external tool)
+  attribution: A-Z Care
 tests:
 - evaluations/suites/az-security.yaml
