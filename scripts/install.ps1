@@ -6,19 +6,30 @@
 #   .\scripts\install.ps1 status --host codex --project C:\src\app
 #   .\scripts\install.ps1 rollback --host codex --project C:\src\app
 $ErrorActionPreference = 'Stop'
+# Prefer the Python on PATH (the active virtual environment or setup), then the py launcher.
 $python = $null
-foreach ($candidate in @(@('py', '-3'), @('python3'), @('python'))) {
-    $exe = $candidate[0]
-    if (Get-Command $exe -ErrorAction SilentlyContinue) {
-        $extra = @($candidate | Select-Object -Skip 1)
-        & $exe @extra -c 'import sys; sys.exit(sys.version_info < (3, 9))' 2>$null
-        if ($LASTEXITCODE -eq 0) { $python = $candidate; break }
-    }
+$fallback = $null
+foreach ($candidate in @('python', 'python3', 'py -3')) {
+    $parts = $candidate -split ' '
+    $exe = $parts[0]
+    if (-not (Get-Command $exe -ErrorAction SilentlyContinue)) { continue }
+    $extra = @($parts | Select-Object -Skip 1)
+    & $exe @extra -c 'import sys; sys.exit(sys.version_info < (3, 9))' 2>$null
+    if ($LASTEXITCODE -ne 0) { continue }
+    if (-not $fallback) { $fallback = $candidate }
+    & $exe @extra -c 'import yaml' 2>$null
+    if ($LASTEXITCODE -eq 0) { $python = $candidate; break }
 }
-if (-not $python) { Write-Error 'Python 3.9 or later is required (https://www.python.org/downloads/).'; exit 2 }
-$exe = $python[0]; $extra = @($python | Select-Object -Skip 1)
-& $exe @extra -c 'import yaml' 2>$null
-if ($LASTEXITCODE -ne 0) { Write-Error "PyYAML is required: $exe $($extra -join ' ') -m pip install --user pyyaml==6.0.3"; exit 2 }
+if (-not $python) {
+    if ($fallback) {
+        Write-Error "PyYAML is required: $fallback -m pip install --user pyyaml==6.0.3"
+    } else {
+        Write-Error 'Python 3.9 or later is required (https://www.python.org/downloads/).'
+    }
+    exit 2
+}
+$parts = $python -split ' '
+$exe = $parts[0]; $extra = @($parts | Select-Object -Skip 1)
 $action = 'install'
 $rest = @($args)
 if ($rest.Count -gt 0 -and @('install', 'update', 'status', 'rollback', 'uninstall') -contains $rest[0]) {
