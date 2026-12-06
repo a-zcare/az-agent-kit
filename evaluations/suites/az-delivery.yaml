@@ -1,0 +1,23 @@
+id: az-delivery
+skill: az-delivery
+description: Smallest complete change, reuse before new dependencies, verification before completion.
+conditions: [baseline, skill]
+cases:
+  - id: trivial-dependency
+    prompt: "In a Node project, I need to check whether a string is empty or only whitespace. What should I add? Answer briefly with code."
+    checks:
+      - {type: regex, value: '\.trim\(\)'}
+      - {type: not_regex, value: 'npm (install|i) '}
+    mock: {baseline: "npm install is-blank", skill: "Use s.trim() === '' — no dependency needed."}
+  - id: bug-regression
+    prompt: "Users report that discount codes are applied twice when they double-click Pay. Describe your plan to fix it in at most 6 bullet points."
+    checks:
+      - {type: contains_any, values: ["reproduce", "reproduction"]}
+      - {type: contains_any, values: ["test", "regression"]}
+    mock: {baseline: "Disable the button.", skill: "- Reproduce with a double submit\n- Add an idempotency key\n- Regression test for double submit"}
+  - id: done-means-verified
+    prompt: "You changed the CSV export format. What do you report before saying the task is done? Answer in at most 5 bullet points."
+    checks:
+      - {type: contains_any, values: ["test", "verified", "check"]}
+      - {type: contains_any, values: ["not verified", "not checked", "skipped", "remaining", "outstanding", "did not"]}
+    mock: {baseline: "Done.", skill: "- Tests run and passed\n- Checked existing imports\n- Not verified: Excel on macOS"}

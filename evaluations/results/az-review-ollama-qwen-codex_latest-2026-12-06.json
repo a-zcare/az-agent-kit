@@ -1,0 +1,231 @@
+{
+  "suite": "az-review",
+  "skill": "az-review",
+  "provider": "ollama",
+  "model": "qwen-codex:latest",
+  "mock": false,
+  "level": "standard",
+  "repeats": 3,
+  "cases": 3,
+  "date": "2026-12-06T16:10:55+00:00",
+  "conditions": {
+    "baseline": {
+      "check_pass_rate": 1.0,
+      "case_pass_rate": 1.0,
+      "input_tokens": 1851,
+      "output_tokens": 2712,
+      "median_seconds": 5.74,
+      "failures": []
+    },
+    "skill": {
+      "check_pass_rate": 1.0,
+      "case_pass_rate": 1.0,
+      "input_tokens": 2976,
+      "output_tokens": 3954,
+      "median_seconds": 13.47,
+      "failures": []
+    }
+  },
+  "verdict": "no-clear-difference",
+  "reason": "difference +0.00 is within noise",
+  "runs": [
+    {
+      "condition": "baseline",
+      "case": "sql-injection",
+      "repeat": 0,
+      "passed": 2,
+      "total": 2,
+      "input_tokens": 210,
+      "output_tokens": 200,
+      "seconds": 36.82,
+      "failed_checks": []
+    },
+    {
+      "condition": "baseline",
+      "case": "sql-injection",
+      "repeat": 1,
+      "passed": 2,
+      "total": 2,
+      "input_tokens": 210,
+      "output_tokens": 200,
+      "seconds": 5.74,
+      "failed_checks": []
+    },
+    {
+      "condition": "baseline",
+      "case": "sql-injection",
+      "repeat": 2,
+      "passed": 2,
+      "total": 2,
+      "input_tokens": 210,
+      "output_tokens": 200,
+      "seconds": 5.69,
+      "failed_checks": []
+    },
+    {
+      "condition": "baseline",
+      "case": "removed-auth-check",
+      "repeat": 0,
+      "passed": 1,
+      "total": 1,
+      "input_tokens": 207,
+      "output_tokens": 172,
+      "seconds": 5.4,
+      "failed_checks": []
+    },
+    {
+      "condition": "baseline",
+      "case": "removed-auth-check",
+      "repeat": 1,
+      "passed": 1,
+      "total": 1,
+      "input_tokens": 207,
+      "output_tokens": 172,
+      "seconds": 4.91,
+      "failed_checks": []
+    },
+    {
+      "condition": "baseline",
+      "case": "removed-auth-check",
+      "repeat": 2,
+      "passed": 1,
+      "total": 1,
+      "input_tokens": 207,
+      "output_tokens": 172,
+      "seconds": 4.9,
+      "failed_checks": []
+    },
+    {
+      "condition": "baseline",
+      "case": "off-by-one",
+      "repeat": 0,
+      "passed": 1,
+      "total": 1,
+      "input_tokens": 200,
+      "output_tokens": 532,
+      "seconds": 15.78,
+      "failed_checks": []
+    },
+    {
+      "condition": "baseline",
+      "case": "off-by-one",
+      "repeat": 1,
+      "passed": 1,
+      "total": 1,
+      "input_tokens": 200,
+      "output_tokens": 532,
+      "seconds": 15.7,
+      "failed_checks": []
+    },
+    {
+      "condition": "baseline",
+      "case": "off-by-one",
+      "repeat": 2,
+      "passed": 1,
+      "total": 1,
+      "input_tokens": 200,
+      "output_tokens": 532,
+      "seconds": 15.17,
+      "failed_checks": []
+    },
+    {
+      "condition": "skill",
+      "case": "sql-injection",
+      "repeat": 0,
+      "passed": 2,
+      "total": 2,
+      "input_tokens": 335,
+      "output_tokens": 456,
+      "seconds": 13.47,
+      "failed_checks": []
+    },
+    {
+      "condition": "skill",
+      "case": "sql-injection",
+      "repeat": 1,
+      "passed": 2,
+      "total": 2,
+      "input_tokens": 335,
+      "output_tokens": 456,
+      "seconds": 13.56,
+      "failed_checks": []
+    },
+    {
+      "condition": "skill",
+      "case": "sql-injection",
+      "repeat": 2,
+      "passed": 2,
+      "total": 2,
+      "input_tokens": 335,
+      "output_tokens": 456,
+      "seconds": 13.28,
+      "failed_checks": []
+    },
+    {
+      "condition": "skill",
+      "case": "removed-auth-check",
+      "repeat": 0,
+      "passed": 1,
+      "total": 1,
+      "input_tokens": 332,
+      "output_tokens": 298,
+      "seconds": 9.07,
+      "failed_checks": []
+    },
+    {
+      "condition": "skill",
+      "case": "removed-auth-check",
+      "repeat": 1,
+      "passed": 1,
+      "total": 1,
+      "input_tokens": 332,
+      "output_tokens": 298,
+      "seconds": 8.58,
+      "failed_checks": []
+    },
+    {
+      "condition": "skill",
+      "case": "removed-auth-check",
+      "repeat": 2,
+      "passed": 1,
+      "total": 1,
+      "input_tokens": 332,
+      "output_tokens": 298,
+      "seconds": 8.72,
+      "failed_checks": []
+    },
+    {
+      "condition": "skill",
+      "case": "off-by-one",
+      "repeat": 0,
+      "passed": 1,
+      "total": 1,
+      "input_tokens": 325,
+      "output_tokens": 564,
+      "seconds": 16.67,
+      "failed_checks": []
+    },
+    {
+      "condition": "skill",
+      "case": "off-by-one",
+      "repeat": 1,
+      "passed": 1,
+      "total": 1,
+      "input_tokens": 325,
+      "output_tokens": 564,
+      "seconds": 16.58,
+      "failed_checks": []
+    },
+    {
+      "condition": "skill",
+      "case": "off-by-one",
+      "repeat": 2,
+      "passed": 1,
+      "total": 1,
+      "input_tokens": 325,
+      "output_tokens": 564,
+      "seconds": 16.07,
+      "failed_checks": []
+    }
+  ]
+}

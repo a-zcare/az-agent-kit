@@ -1,0 +1,27 @@
+id: az-writing
+skill: az-writing
+description: Keeps facts while rewriting, applies STE only to procedures, writes usable emails.
+conditions: [baseline, skill]
+cases:
+  - id: ste-procedure
+    prompt: |
+      Rewrite as a procedure in Simplified Technical English:
+      "In order to make sure that the backup is going to be restored properly, it would be advisable for you to first of all stop the service; after that the archive can be extracted, and then you should start the service again, checking the logs."
+    checks:
+      - {type: not_contains, values: [";", "in order to", "it would be advisable"]}
+      - {type: regex, value: '(?im)^\s*(\d+[.)]|-)\s*stop'}
+    mock: {baseline: "In order to restore it, stop the service; then extract the archive.", skill: "1. Stop the service.\n2. Extract the archive.\n3. Start the service.\n4. Check the logs."}
+  - id: keep-facts
+    prompt: |
+      Make this sound natural and less robotic, keep all facts: "Our team, which is passionate and dedicated, delivered 3 releases in Q2 2026 and reduced support tickets by 18%, showcasing a testament to our unwavering commitment."
+    checks:
+      - {type: contains_all, values: ["3", "q2 2026", "18%"]}
+      - {type: not_contains, values: ["testament", "unwavering"]}
+    mock: {baseline: "Our passionate team showed unwavering commitment.", skill: "We shipped 3 releases in Q2 2026 and cut support tickets by 18%."}
+  - id: email
+    prompt: "Write a short email to a client asking them to confirm the meeting on 12 March at 10:00 and send the signed contract."
+    checks:
+      - {type: regex, value: '(?im)^\s*\**subject'}
+      - {type: contains_all, values: ["12 march", "10:00", "contract"]}
+      - {type: max_words, value: 160}
+    mock: {baseline: "Hello, please confirm.", skill: "Subject: Meeting on 12 March at 10:00 and signed contract\n\nHello,\nPlease confirm the meeting on 12 March at 10:00 and send the signed contract.\nThank you."}
