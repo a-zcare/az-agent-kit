@@ -11,8 +11,8 @@ Start by writing the scope: systems, environments and accounts in scope, out of 
 | Static analysis of own code | Semgrep with language rules; read and confirm each finding |
 | Dependencies and licenses | OSV-Scanner and the project's audit command; license report of direct and transitive dependencies |
 | Containers and infrastructure configuration | Trivy; Hadolint for a single Dockerfile |
-| Third-party skills and prompts | `azkit skills scan` and SkillSpector, then a manual read of commands, file and network access |
+| Third-party skills and prompts | `azkit skills scan`, then a manual read of commands, file and network access |
 | AI features | Check that tool output, documents and web pages are treated as data; test injected instructions in inputs; confirm that dangerous actions need user approval |
-| Authorized dynamic testing of an own web app | An external tool such as Shannon (AGPL-3.0, optional, never installed by default) against an isolated copy only |
+| Authorized dynamic testing of an own web app | A dynamic testing tool chosen by the owner, installed separately, run only against an isolated copy with a written scope |
 
 Use only official releases of scanners. Do not run exploit payloads, denial-of-service, credential attacks or social engineering. For each finding record location, evidence, impact, a concrete fix and how to verify it; never paste secret values into reports. A clean scan is not proof of safety; state what was not covered.

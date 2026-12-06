@@ -2,7 +2,7 @@
 
 Модульная библиотека навыков, профилей агентов, сценариев, памяти, управления контекстом и проверки качества для Codex, Claude, GPT, Grok, Gemini и локальных моделей. Не привязана к одному провайдеру.
 
-[English](README.md) · [Сценарии](WORKFLOWS.md) · [От идеи до релиза](PLAYBOOK.md) · [Каталог инструментов](CATALOG.md) · [Архитектура](docs/ARCHITECTURE.md) · [Установка](docs/INSTALL.md) · [Провайдеры](docs/PROVIDERS.md) · [Профили](docs/PROFILES.md) · [Изменения](CHANGELOG.md)
+[English](README.md) · [Сценарии](WORKFLOWS.md) · [От идеи до релиза](PLAYBOOK.md) · [Каталог](CATALOG.md) · [Архитектура](docs/ARCHITECTURE.md) · [Установка](docs/INSTALL.md) · [Провайдеры](docs/PROVIDERS.md) · [Профили](docs/PROFILES.md) · [Изменения](CHANGELOG.md)
 
 Один каталог навыков в открытом формате [Agent Skills](https://agentskills.io) (`SKILL.md`) и небольшой движок `azkit`. Движок выбирает навыки под задачу, укладывает их в контекстное окно модели и передаёт в нужный инструмент. Один и тот же навык работает в Codex, Claude Code, Gemini CLI, ChatGPT, Grok, Claude.ai, Ollama, LM Studio, llama.cpp, vLLM и любом OpenAI-совместимом API.
 
@@ -21,7 +21,7 @@
 | Передача задачи | Единый формат передачи задачи между агентами и провайдерами | `azkit handoff` |
 | Провайдеры и модели | 17 провайдеров; заявленные возможности и проверенные факты | `azkit providers`, `azkit models` |
 | Проверка качества | Сравнение модели с навыком и без него в пределах бюджета вызовов | `azkit skills evaluate` |
-| Безопасность | Сканер, статусы навыков, закреплённые upstream-источники, MCP без автозапуска | `azkit skills scan`, `azkit upstream` |
+| Безопасность | Сканер, статусы навыков, закреплённые внешние источники в приватном списке, MCP без автозапуска | `azkit skills scan`, `azkit upstream` |
 
 ```mermaid
 flowchart LR
@@ -133,7 +133,7 @@ python3 -m unittest discover tests
 python3 scripts/azkit.py skills validate
 ```
 
-См. [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [THIRD_PARTY.md](THIRD_PARTY.md), [решения по upstream](docs/UPSTREAM.md) и [план развития](docs/ROADMAP.md).
+См. [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) и [план развития](docs/ROADMAP.md).
 
 ## Лицензия
 

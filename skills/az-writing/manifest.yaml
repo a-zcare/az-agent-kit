@@ -68,7 +68,6 @@ source:
   url: https://github.com/a-zcare/az-agent-kit
   revision: local
   license: MIT
-  attribution: A-Z Care; natural-writing and STE modes adapted from the methods of Dodaios/ste80-humanizer
-    (MIT) and danyuchn/asd-ste100-skill (MIT), rewritten
+  attribution: A-Z Care
 tests:
 - evaluations/suites/az-writing.yaml

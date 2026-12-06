@@ -30,4 +30,4 @@ models:
 - 'text-only models: export instructions and apply changes manually'
 risk: high
 version: 1.0.0
-source: A-Z Care; role list informed by msitarzewski/agency-agents (MIT), rewritten
+source: A-Z Care

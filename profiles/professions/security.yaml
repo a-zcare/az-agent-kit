@@ -16,5 +16,4 @@ suggested_tools:
 - semgrep
 - osv-scanner
 - trivy
-- skillspector
 suggested_mcp: []

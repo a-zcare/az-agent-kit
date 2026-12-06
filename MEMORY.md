@@ -13,7 +13,7 @@ python3 scripts/memory.py --project example-project add task "Проверить
 python3 scripts/memory.py --project example-project list --query установка
 ```
 
-`azkit memory` — расширенный интерфейс. При первом запуске он обновляет схему до версии 2 и создаёт резервную копию `memory.sqlite3.bak-v1`. `scripts/memory.py` продолжает работать с обновлённой базой.
+`azkit memory` — расширенный интерфейс. При первом запуске он расширяет схему базы и создаёт резервную копию `memory.sqlite3.bak-v1`. `scripts/memory.py` продолжает работать с обновлённой базой.
 
 ```bash
 python3 scripts/azkit.py memory add --project my-app decision "Кэш храним в SQLite"

@@ -1,6 +1,7 @@
 """Upstream sources: pinned revisions, checksums, update checks, review and rollback.
 
-Every upstream is described in catalog/upstream/upstream.yaml. The manager
+Sources are listed in a private file, upstream.yaml in the personal config
+folder (~/.config/az-agent-kit), never in the public repository. The manager
 fetches only the listed paths at a pinned commit into a private cache, checks
 their checksum, scans them and never runs any of their code, hooks or installers.
 """
@@ -14,25 +15,30 @@ import subprocess
 from pathlib import Path
 
 from azkit import scanner
-from azkit.util import ROOT, KitError, cache_dir, data_dir, dump_yaml, load_yaml, read_json, sha256_tree, write_json, write_text
+from azkit.util import KitError, cache_dir, config_dir, data_dir, dump_yaml, load_yaml, read_json, sha256_tree, write_json, write_text
 
-UPSTREAM_FILE = ROOT / "catalog" / "upstream" / "upstream.yaml"
 DECISIONS = ("adopt", "adapt", "external", "reference", "covered", "reject", "deferred")
 SHA = re.compile(r"^[0-9a-f]{40}$")
 GIT_ENV = {"GIT_TERMINAL_PROMPT": "0", "GIT_ALLOW_PROTOCOL": "https:file", "GIT_CONFIG_NOSYSTEM": "1",
            "GIT_LFS_SKIP_SMUDGE": "1", "GIT_ASKPASS": "", "SSH_ASKPASS": ""}
 
 
-def load(path: Path = UPSTREAM_FILE) -> dict:
-    data = load_yaml(path) or {}
-    return data
+def upstream_file() -> Path:
+    return config_dir() / "upstream.yaml"
 
 
-def entries(path: Path = UPSTREAM_FILE) -> dict[str, dict]:
+def load(path: Path | None = None) -> dict:
+    path = path or upstream_file()
+    if not path.is_file():
+        return {}
+    return load_yaml(path) or {}
+
+
+def entries(path: Path | None = None) -> dict[str, dict]:
     return {e["id"]: e for e in load(path).get("sources", [])}
 
 
-def validate(path: Path = UPSTREAM_FILE) -> list[str]:
+def validate(path: Path | None = None) -> list[str]:
     problems = []
     seen = set()
     for entry in load(path).get("sources", []):
@@ -82,7 +88,7 @@ def _save_state(data: dict) -> None:
     write_json(_state_path(), data, mode=0o600)
 
 
-def check(ids: list[str] | None = None, path: Path = UPSTREAM_FILE) -> list[dict]:
+def check(ids: list[str] | None = None, path: Path | None = None) -> list[dict]:
     """Compare the pinned revision with the remote default branch (git ls-remote only)."""
     current = state()
     results = []
@@ -112,7 +118,7 @@ def _mirror(entry: dict) -> Path:
     return repo
 
 
-def fetch(sid: str, revision: str | None = None, path: Path = UPSTREAM_FILE) -> dict:
+def fetch(sid: str, revision: str | None = None, path: Path | None = None) -> dict:
     """Fetch the listed paths at a revision into the cache, verify and scan them."""
     entry = entries(path).get(sid)
     if not entry:
@@ -156,7 +162,7 @@ def fetch(sid: str, revision: str | None = None, path: Path = UPSTREAM_FILE) -> 
             "scan": result.as_dict()}
 
 
-def diff(sid: str, to_revision: str, path: Path = UPSTREAM_FILE) -> str:
+def diff(sid: str, to_revision: str, path: Path | None = None) -> str:
     entry = entries(path).get(sid)
     if not entry:
         raise KitError(f"unknown upstream: {sid}")
@@ -166,8 +172,9 @@ def diff(sid: str, to_revision: str, path: Path = UPSTREAM_FILE) -> str:
     return _git("diff", "--stat", entry["revision"], to_revision, "--", *(entry.get("paths") or ["."]), cwd=repo)
 
 
-def pin(sid: str, revision: str, path: Path = UPSTREAM_FILE, reviewer: str = "") -> dict:
+def pin(sid: str, revision: str, path: Path | None = None, reviewer: str = "") -> dict:
     """Move the pin after a fetch with no critical finding. Keeps the previous pin for rollback."""
+    path = path or upstream_file()
     data = load(path)
     for entry in data.get("sources", []):
         if entry["id"] != sid:
@@ -182,12 +189,13 @@ def pin(sid: str, revision: str, path: Path = UPSTREAM_FILE, reviewer: str = "")
         entry.update({"revision": revision, "checksum": fetched["checksum"], "last_checked": _today(),
                       "security_review": f"scanned ({fetched['scan']}); manual review {'by ' + reviewer if reviewer else 'pending'}",
                       "update_status": "current", "compatibility": "untested"})
-        write_text(path, _header(path) + dump_yaml(data))
+        write_text(path, _header(path) + dump_yaml(data), mode=0o600)
         return entry
     raise KitError(f"unknown upstream: {sid}")
 
 
-def rollback(sid: str, path: Path = UPSTREAM_FILE) -> dict:
+def rollback(sid: str, path: Path | None = None) -> dict:
+    path = path or upstream_file()
     data = load(path)
     for entry in data.get("sources", []):
         if entry["id"] != sid:
@@ -198,7 +206,7 @@ def rollback(sid: str, path: Path = UPSTREAM_FILE) -> dict:
         previous = history.pop()
         entry.update({"revision": previous["revision"], "checksum": previous.get("checksum"),
                       "update_status": "rolled-back", "last_checked": _today()})
-        write_text(path, _header(path) + dump_yaml(data))
+        write_text(path, _header(path) + dump_yaml(data), mode=0o600)
         return entry
     raise KitError(f"unknown upstream: {sid}")
 

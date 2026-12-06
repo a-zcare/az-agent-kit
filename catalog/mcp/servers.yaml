@@ -6,7 +6,7 @@ servers:
     name: Playwright MCP
     purpose: Explore and check web interfaces in a real browser (az-browser-qa, az-ui).
     source: https://github.com/microsoft/playwright-mcp
-    version: pinned submodule third-party/microsoft/playwright-mcp
+    version: pin a release tag when installing
     license: Apache-2.0
     permissions: [browser, network]
     credentials: []
@@ -18,7 +18,7 @@ servers:
     name: Context7
     purpose: Version-specific library documentation for az-docs and platform skills.
     source: https://github.com/upstash/context7
-    version: pinned submodule third-party/upstash/context7
+    version: pin a release tag when installing
     license: MIT
     permissions: [network]
     credentials: []

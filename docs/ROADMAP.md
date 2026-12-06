@@ -10,6 +10,5 @@ Items are ordered by value. Nothing here is promised by a date.
 | Signed releases and tags for the catalog | Easier pinning than commit SHAs | open |
 | Semantic search in memory with a local embedding model | FTS misses paraphrases | open; must stay local and optional |
 | More project-profile detectors (monorepos, mobile, data) | Better routing on unknown repositories | open |
-| Shannon integration as a documented external step for owned staging systems | Active testing stays outside the kit | open; AGPL, external only |
-| Sellbird / OpenOutreach as business integrations | Only after a separate review; no automated outreach or personal-data collection | deferred |
+| Documented external step for authorized dynamic testing of owned staging systems | Active testing stays outside the kit | open |
 | Graphical interface | Not planned in the kit; AZ AI Center or Azella would host one | not planned here |

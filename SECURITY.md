@@ -23,4 +23,4 @@ Agent instructions, the Python installer and the local task runner.
 - Roles and profiles never grant permissions; `~/.config/az-agent-kit/permissions.yaml` decides what agents may do.
 - Upstream sources are pinned to full commit SHAs with checksums. `azkit upstream fetch` reads only the listed paths, never runs code and never follows links. `latest` or a branch name is rejected.
 - MCP servers are listed, never started. Exports contain variable names (`${NAME}`), never secret values.
-- Active security testing (for example Shannon, AGPL-3.0, external only) is allowed only against systems you own or are authorised to test, with a written scope, never against production or third-party sites.
+- Active security testing with an external tool is allowed only against systems you own or are authorised to test, with a written scope, never against production or third-party sites.

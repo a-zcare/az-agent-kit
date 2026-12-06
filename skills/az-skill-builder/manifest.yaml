@@ -54,5 +54,5 @@ source:
   url: https://github.com/a-zcare/az-agent-kit
   revision: local
   license: MIT
-  attribution: A-Z Care; follows the Agent Skills specification (agentskills/agentskills, Apache-2.0)
+  attribution: A-Z Care
 tests: []
