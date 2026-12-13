@@ -1,5 +1,5 @@
 ---
-name: landing-page-design
+name: az-landing
 description: Use for planning, writing, building or reviewing a landing page, a marketing page or a page section whose job is one conversion.
 ---
 

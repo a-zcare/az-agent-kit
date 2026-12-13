@@ -64,7 +64,7 @@ A project profile is never sent with another project's context.
 
 ## Roles
 
-37 roles in [`agents/`](../agents) (engineering, product, design, business, research, operations, security). A role combines skills with a focus, inputs, outputs and limits. Its tools must be a subset of its skills' permissions, so a role never grants more access.
+40 roles in [`agents/`](../agents) (engineering, product, design, business, research, operations, security). A role combines skills with a focus, inputs, outputs and limits. Its tools must be a subset of its skills' permissions, so a role never grants more access.
 
 ```bash
 python3 scripts/azkit.py roles list

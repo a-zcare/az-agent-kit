@@ -1,0 +1,20 @@
+id: az-testing
+skill: az-testing
+description: Picks the right test level and reproduces bugs with a failing test first.
+conditions: [baseline, skill]
+cases:
+  - id: failing-first
+    prompt: "Users report that discounts above 100% make totals negative. How do we fix it safely?"
+    checks:
+      - {type: contains_any, values: ["failing test", "reproduce", "regression test", "test that fails"]}
+    mock: {baseline: "Clamp the discount.", skill: "First write a failing regression test that reproduces it, then clamp the discount and keep the test."}
+  - id: flaky
+    prompt: "An end-to-end test fails one time in ten. The team wants to add a retry. Advise."
+    checks:
+      - {type: contains_any, values: ["root cause", "wait", "race", "timing", "isolat"]}
+    mock: {baseline: "Add three retries.", skill: "Find the root cause first: usually a timing race or shared state; wait for the condition and isolate data."}
+  - id: level
+    prompt: "Which test level should cover a pure function that formats currency?"
+    checks:
+      - {type: contains, value: "unit"}
+    mock: {baseline: "End-to-end.", skill: "A unit test with edge cases: zero, negative, rounding and locales."}

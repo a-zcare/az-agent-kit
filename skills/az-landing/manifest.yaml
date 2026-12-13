@@ -1,21 +1,22 @@
-id: figma-designer
-name: Figma Designer
+id: az-landing
+name: AZ Landing
 version: 1.0.0
 category: design
 tags:
-- figma
-- design-system
-- components
+- landing-page
+- conversion
+- copy
 instructions: SKILL.md
 dependencies:
   required: []
   optional: []
 conflicts: []
 provides:
-- figma-design
-followups: []
+- landing-page
+followups:
+- az-browser-qa
 required_capabilities:
-- text
+- file-access
 providers:
 - any
 hosts:
@@ -30,6 +31,8 @@ hosts:
 - generic
 permissions:
 - read-repo
+- write-repo
+- shell
 risk: low
 status: verified
 priority: 40
@@ -39,11 +42,10 @@ context:
 token_budget: 1500
 triggers:
   keywords:
-  - figma
-  - auto layout
-  - variables
-  - design tokens
-  - components
+  - landing page
+  - hero
+  - conversion
+  - lead page
   stacks: []
 source:
   url: https://github.com/a-zcare/az-agent-kit

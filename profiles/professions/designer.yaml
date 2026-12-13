@@ -7,10 +7,11 @@ skills:
 - az-ui
 - az-accessibility
 - az-browser-qa
-- figma-designer
-- landing-page-design
+- az-figma
+- az-landing
 - az-discovery
 - az-writing
+- az-showcase
 roles:
 - ui-designer
 - ux-designer

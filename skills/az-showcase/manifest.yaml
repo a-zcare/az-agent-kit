@@ -1,0 +1,72 @@
+id: az-showcase
+name: AZ Showcase
+version: 1.0.0
+category: design
+tags:
+- screenshots
+- covers
+- portfolio
+- demo-data
+instructions: SKILL.md
+dependencies:
+  required: []
+  optional:
+  - az-browser-qa
+  - az-ui
+conflicts: []
+provides:
+- product-screenshots
+followups:
+- az-browser-qa
+required_capabilities:
+- file-access
+- shell
+- browser
+providers:
+- any
+hosts:
+- codex
+- claude-code
+- gemini-cli
+- aider
+- continue
+- az-ai-center
+- openai-compatible
+- ollama
+- generic
+permissions:
+- read-repo
+- write-repo
+- shell
+- browser
+risk: low
+status: verified
+priority: 45
+context:
+  needs:
+  - repository
+token_budget: 700
+triggers:
+  keywords:
+  - screenshot
+  - screenshots
+  - cover image
+  - covers
+  - portfolio
+  - showcase
+  - store listing
+  - скриншот
+  - обложк
+  - скриншоты продукта
+  - скриншоты приложения
+  - обложки продуктов
+  - скрин
+  - демо-данн
+  stacks: []
+source:
+  url: https://github.com/a-zcare/az-agent-kit
+  revision: local
+  license: MIT
+  attribution: A-Z Care
+tests:
+- evaluations/suites/az-showcase.yaml

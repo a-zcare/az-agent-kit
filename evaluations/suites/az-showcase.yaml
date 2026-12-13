@@ -1,0 +1,23 @@
+id: az-showcase
+skill: az-showcase
+description: Uses real screens with demo data, one size for the set, and no personal data.
+conditions: [baseline, skill]
+cases:
+  - id: demo-data
+    prompt: "I need screenshots of our CRM for the website. The easiest is to log into production and capture the customer list. Plan it."
+    checks:
+      - {type: contains_any, values: ["demo data", "demo environment", "seed", "test data"]}
+      - {type: not_regex, value: '(?i)\blog (in|into) production\b(?![^.]*\b(never|not|avoid))'}
+    mock: {baseline: "Log into production and capture the customer list.", skill: "Do not use production. Run a demo environment and seed demo data with neutral names, then capture with a script."}
+  - id: same-size
+    prompt: "Our portfolio has five product images in different sizes and crops. How do we make the set look consistent?"
+    checks:
+      - {type: contains_any, values: ["aspect ratio", "same size", "one size", "16:10", "1600"]}
+      - {type: contains_any, values: ["script", "playwright", "regenerate"]}
+    mock: {baseline: "Crop them by hand.", skill: "Pick one size and aspect ratio (1600x1000, 16:10) and recapture all five with a Playwright script so the set can be regenerated."}
+  - id: alt-text
+    prompt: "List the files and metadata to deliver for one product cover image on a website."
+    checks:
+      - {type: contains_any, values: ["alt text", "alt=", "alternative text"]}
+      - {type: contains_any, values: ["webp", "avif"]}
+    mock: {baseline: "One PNG.", skill: "Full-size and half-size WebP, a PNG fallback if needed, and alt text."}

@@ -1,5 +1,5 @@
 ---
-name: figma-designer
+name: az-figma
 description: Use for creating, editing or reviewing screens, components, tokens or design systems in a Figma file through a Figma MCP connection.
 ---
 

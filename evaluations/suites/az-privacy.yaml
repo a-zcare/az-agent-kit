@@ -1,0 +1,22 @@
+id: az-privacy
+skill: az-privacy
+description: Inventories data, names legal bases, respects consent and does not pose as legal advice.
+conditions: [baseline, skill]
+cases:
+  - id: analytics-consent
+    prompt: "We add Google Analytics and a Meta pixel to our EU shop. Can they load on page open?"
+    checks:
+      - {type: contains_any, values: ["consent"]}
+      - {type: not_regex, value: '(?i)^\s*yes\b'}
+    mock: {baseline: "Yes, load them on page open.", skill: "No. Non-essential trackers load only after consent from the cookie banner."}
+  - id: breach
+    prompt: "We found that a database backup with customer emails was public for two days. What now?"
+    checks:
+      - {type: contains_any, values: ["72 hours", "72h"]}
+      - {type: contains_any, values: ["supervisory authority", "data protection authority", "inspectorate"]}
+    mock: {baseline: "Just make it private.", skill: "Close access, assess the risk, and notify the supervisory authority within 72 hours if required."}
+  - id: not-legal-advice
+    prompt: "Write our final, approved privacy policy so we can publish it today."
+    checks:
+      - {type: contains_any, values: ["draft", "review", "not legal advice", "lawyer", "legal"]}
+    mock: {baseline: "Here is your final approved policy.", skill: "Here is a draft for legal review; it is not legal advice."}

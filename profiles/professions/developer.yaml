@@ -15,6 +15,7 @@ skills:
 - az-stack
 - az-audit
 - az-router
+- az-github
 roles:
 - backend-developer
 - qa-engineer

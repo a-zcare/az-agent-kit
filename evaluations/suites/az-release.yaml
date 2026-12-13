@@ -1,0 +1,21 @@
+id: az-release
+skill: az-release
+description: Plans rollback, staged rollout and migration safety.
+conditions: [baseline, skill]
+cases:
+  - id: rollback
+    prompt: "We release a new version with a database column drop tonight. Write the plan."
+    checks:
+      - {type: contains_any, values: ["rollback", "roll back"]}
+      - {type: contains_any, values: ["backup"]}
+    mock: {baseline: "Deploy and drop the column.", skill: "Backup first, deploy code that no longer reads the column, drop it in a later release; rollback: previous version plus restore."}
+  - id: staged
+    prompt: "How do we roll out a risky change to 50,000 users?"
+    checks:
+      - {type: contains_any, values: ["staged", "canary", "percent", "%", "feature flag", "gradual"]}
+    mock: {baseline: "Release to everyone.", skill: "Staged rollout behind a feature flag: 1%, 10%, 50%, 100% with metrics at each step."}
+  - id: notes
+    prompt: "What goes into release notes for users?"
+    checks:
+      - {type: contains_any, values: ["breaking", "action", "upgrade", "migration"]}
+    mock: {baseline: "A list of commits.", skill: "What changed for users, breaking changes and the actions they must take to upgrade."}

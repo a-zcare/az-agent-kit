@@ -38,9 +38,10 @@ Everything the kit ships: skills, roles and profession profiles. The engine read
 |---|---|
 | `az-accessibility` | focused accessibility review of forms, navigation, dialogs, content or a design system |
 | `az-browser-qa` | validating a UI change, Chrome extension, responsive layout, or end-to-end interaction in a browser |
+| `az-figma` | creating, editing or reviewing screens, components, tokens or design systems in a Figma file through a Figma MCP connection |
+| `az-landing` | planning, writing, building or reviewing a landing page, a marketing page or a page section whose job is one conversion |
+| `az-showcase` | product screenshots, store or portfolio covers, demo data for captures, and consistent image sets of your own apps |
 | `az-ui` | designing or redesigning UI, reviewing screenshots or Figma, improving accessibility, or implementing settings and themes |
-| `figma-designer` | creating, editing or reviewing screens, components, tokens or design systems in a Figma file through a Figma MCP connection |
-| `landing-page-design` | planning, writing, building or reviewing a landing page, a marketing page or a page section whose job is one conversion |
 
 ### Development
 
@@ -67,10 +68,12 @@ Everything the kit ships: skills, roles and profession profiles. The engine read
 
 | Skill | Use it for |
 |---|---|
+| `az-github` | GitHub repository hygiene, including descriptions, topics, READMEs, labels, branch rules, Dependabot, releases and cleaning up an organization's repositories |
 | `az-observability` | specifying product telemetry, monitoring, incident triage or service reliability |
 | `az-ops` | changes affecting CI, dependencies, containers, release packaging, infrastructure configuration or operational runbooks |
 | `az-performance` | diagnosing a slow UI, high resource consumption, or performance regressions in an owned application |
 | `az-release` | planning a rollout, data migration, version handoff or rollback |
+| `az-selfhost` | running your own services on a server or home machine with Docker Compose, including setup, updates, backups, restore tests, TLS and monitoring |
 
 ### Platforms
 
@@ -78,8 +81,10 @@ Everything the kit ships: skills, roles and profession profiles. The engine read
 |---|---|
 | `az-android` | Develop and test Android apps in Kotlin or Java with Compose, XML views, Android Studio and Gradle |
 | `az-apple` | Develop or review Apple-platform applications in Swift, SwiftUI, UIKit, AppKit or Objective-C |
+| `az-bots` | building, reviewing or operating Telegram and Discord bots, including commands, webhooks, rate limits, token safety and deployment |
 | `az-crossplatform` | Develop cross-platform mobile or desktop apps with Flutter, React Native, .NET MAUI, or a repository's existing multi-platform framework |
 | `az-microsoft` | Develop .NET, Windows desktop, Microsoft 365, SharePoint, Graph, Power Platform, Teams, or Business Central integrations |
+| `az-pages` | static websites and GitHub Pages, including build, custom domains, redirects, caching, SEO metadata and checks after deployment |
 | `az-python` | Develop Python backends, automation, data pipelines, and AI features |
 | `az-stack` | Select or inventory a programming stack for a new product, an unfamiliar project, or a platform migration |
 | `az-systems` | Develop backend services, databases, CLIs and native components using Go, Rust, Java, PHP, C, C++, or SQL |
@@ -89,6 +94,7 @@ Everything the kit ships: skills, roles and profession profiles. The engine read
 
 | Skill | Use it for |
 |---|---|
+| `az-privacy` | GDPR and privacy work in EU products, including data inventory, legal bases, privacy notices, consent, retention, data subject requests and processor checks |
 | `az-security` | security scanning, dependency, license and container checks, configuration review, prompt-injection review of AI features, third-party skill vetting, or authorized security testing of your own systems |
 
 ### Writing
@@ -107,6 +113,8 @@ A role combines skills, limits and an output format. It never adds permissions.
 | Role | Purpose | Skills |
 |---|---|---|
 | Business Strategist | Choose where to compete and how to win with evidence. | az-market, az-pricing |
+| Compliance Specialist | Prepare privacy and compliance work for review by the owner and a qualified lawyer. | az-privacy, az-writing |
+| Content Manager | Keep product catalogs, listings and site content accurate, consistent and ready to publish. | az-writing, az-showcase, az-marketing |
 | Financial Analyst | Model costs, revenue and unit economics transparently. | az-pricing, az-data |
 | Market Researcher | Collect and compare market evidence. | az-market, az-research |
 | Marketing Specialist | Plan and draft campaigns that convert without false claims. | az-marketing, az-metrics |
@@ -150,6 +158,7 @@ A role combines skills, limits and an output format. It never adds permissions.
 |---|---|---|
 | Operations Specialist | Make recurring operations reliable and documented. | az-observability, az-release |
 | Personal Assistant | Help one person plan, write and follow up on everyday work. | az-writing, az-memory |
+| Support Specialist | Answer customer questions, triage reports and turn repeated problems into fixes and help articles. | az-writing, az-discovery, az-docs |
 
 ### Product
 
