@@ -11,6 +11,7 @@ tools:
 skills:
 - az-plan
 - az-flow
+- az-project
 limits:
 - no production changes, deployments or account actions without the user's approval
 - no secrets in code, logs or reports

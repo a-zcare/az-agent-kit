@@ -23,14 +23,21 @@ Everything the kit ships: skills, roles and profession profiles. The engine read
 
 | Skill | Use it for |
 |---|---|
+| `az-ads` | paid advertising, including campaign structure, audiences, ad copy and creative briefs, budgets, conversion tracking and reading results on search and social platforms |
+| `az-contracts` | reviewing and drafting contracts and NDAs, including clause checklists, risk flags, plain-language summaries, redlines and terms of service for review by a lawyer |
 | `az-discovery` | customer interviews, surveys, usability feedback, or turning customer evidence into product opportunities |
+| `az-email` | email sequences and newsletters, including onboarding, nurture and win-back flows, subject lines, deliverability, consent and measurement |
 | `az-experiment` | evaluating a growth hypothesis, planning an A/B test, or deciding whether to expand a product change |
+| `az-finance` | financial analysis and modelling, including P&L, cash flow, runway, budgets, scenarios, break-even and unit economics for a small company or product |
 | `az-growth` | connect market evidence, acquisition, product work, measurement and iteration into an end-to-end growth cycle |
 | `az-market` | market research, competitor analysis, customer segments, or positioning before committing to a product or feature |
 | `az-marketing` | go-to-market planning, landing pages, SEO, content, partner channels, or email campaign drafts |
 | `az-metrics` | product analytics, event tracking plans, conversion funnels, activation, retention, and dashboards |
 | `az-pricing` | exploring product packaging, pricing hypotheses, business model trade-offs, or rough unit economics |
 | `az-product` | turning a product idea into an MVP, sizing a feature, or deciding what to build first |
+| `az-sales` | sales and customer success, including ideal customer profile, outreach, discovery calls, demos, proposals, onboarding, churn prevention and CRM pipeline hygiene |
+| `az-seo` | search engine optimization, including technical SEO audits, structured data, keyword and content plans, internal links and programmatic pages |
+| `az-strategy` | executive decisions and strategy, including decision memos, OKRs, build-or-buy, investor and board updates, and CEO, CTO, CFO or CMO viewpoints on one question |
 
 ### Design
 
@@ -50,9 +57,11 @@ Everything the kit ships: skills, roles and profession profiles. The engine read
 | `az-api` | designing or changing an API, event contract, webhook or shared schema |
 | `az-architecture` | system design, component boundaries, architectural decisions or major technical trade-offs |
 | `az-audit` | Assess an unfamiliar repository or project and produce a prioritized list of verified issues, launch steps, and test gaps |
+| `az-database` | database design and operations, including schemas, indexes, slow queries, safe migrations, constraints, backups and choosing between relational and other stores |
 | `az-delivery` | preparing a specification, implementing features, debugging failures, or refactoring existing code |
 | `az-flow` | Carry a product change from idea or issue through delivery, acceptance and release readiness. Use when asked to take a feature end to end, coordinate existing AZ Agent Kit workflows, or resume a task across code, design and testing |
 | `az-plan` | Turn ideas, feedback, and audit findings into a prioritized backlog and actionable tasks with dependencies and acceptance criteria |
+| `az-project` | running projects, including Scrum or Kanban setup, sprint planning, timelines, risk and dependency logs, status reports and syncing Jira, Linear, Confluence, Notion or GitHub Projects |
 | `az-research` | comparing tooling or architecture, verifying technical claims, and evaluating libraries, products or costs |
 | `az-review` | read-only code review, regression analysis, or reviewing defensive controls in a proposed change |
 | `az-router` | a mixed or ambiguous task spanning engineering, design, data, documentation or AI evaluation |
@@ -94,6 +103,7 @@ Everything the kit ships: skills, roles and profession profiles. The engine read
 
 | Skill | Use it for |
 |---|---|
+| `az-compliance` | regulatory compliance and risk management, including risk registers, ISO 27001, ISO 9001 and SOC 2 readiness, EU AI Act and NIS2 scoping, policies, controls and audit evidence |
 | `az-privacy` | GDPR and privacy work in EU products, including data inventory, legal bases, privacy notices, consent, retention, data subject requests and processor checks |
 | `az-security` | security scanning, dependency, license and container checks, configuration review, prompt-injection review of AI features, third-party skill vetting, or authorized security testing of your own systems |
 
@@ -113,14 +123,18 @@ A role combines skills, limits and an output format. It never adds permissions.
 | Role | Purpose | Skills |
 |---|---|---|
 | Business Strategist | Choose where to compete and how to win with evidence. | az-market, az-pricing |
-| Compliance Specialist | Prepare privacy and compliance work for review by the owner and a qualified lawyer. | az-privacy, az-writing |
+| CEO Advisor | Help the founder decide where to focus, what to stop and how to explain it. | az-strategy, az-product, az-writing |
+| CFO Advisor | Keep the company solvent and decisions grounded in cash, margin and runway. | az-finance, az-pricing, az-strategy |
+| CMO Advisor | Choose the audience, message and channels that bring customers at a sustainable cost. | az-strategy, az-marketing, az-growth, az-seo |
+| Compliance Specialist | Prepare privacy and compliance work for review by the owner and a qualified lawyer. | az-privacy, az-writing, az-compliance, az-contracts |
 | Content Manager | Keep product catalogs, listings and site content accurate, consistent and ready to publish. | az-writing, az-showcase, az-marketing |
-| Financial Analyst | Model costs, revenue and unit economics transparently. | az-pricing, az-data |
+| Customer Success Manager | Get customers to value quickly and keep them. | az-sales, az-writing, az-metrics |
+| Financial Analyst | Model costs, revenue and unit economics transparently. | az-pricing, az-data, az-finance |
 | Market Researcher | Collect and compare market evidence. | az-market, az-research |
-| Marketing Specialist | Plan and draft campaigns that convert without false claims. | az-marketing, az-metrics |
-| Project Manager | Keep delivery on track and visible. | az-plan, az-flow |
-| Sales Assistant | Prepare sales materials and CRM workflows. | az-marketing, az-writing |
-| SEO Specialist | Improve organic search visibility of owned sites. | az-marketing, az-performance, az-research |
+| Marketing Specialist | Plan and draft campaigns that convert without false claims. | az-marketing, az-metrics, az-email, az-ads |
+| Project Manager | Keep delivery on track and visible. | az-plan, az-flow, az-project |
+| Sales Assistant | Prepare sales materials and CRM workflows. | az-marketing, az-writing, az-sales |
+| SEO Specialist | Improve organic search visibility of owned sites. | az-marketing, az-performance, az-research, az-seo |
 
 ### Design
 
@@ -136,14 +150,15 @@ A role combines skills, limits and an output format. It never adds permissions.
 
 | Role | Purpose | Skills |
 |---|---|---|
+| .NET Developer | Build and maintain .NET and Microsoft 365 solutions. | az-microsoft, az-delivery |
 | AI Engineer | Build reliable AI features with measured quality and cost. | az-ai, az-eval |
 | Android Developer | Develop and test Android apps. | az-android, az-testing |
 | Backend Developer | Build and fix server-side features with tests. | az-delivery, az-api, az-testing |
 | Cloud Engineer | Plan and review cloud infrastructure and costs. | az-ops, az-architecture |
+| CTO Advisor | Judge technical options by feasibility, cost of ownership, security and speed. | az-strategy, az-architecture, az-security |
 | Data Engineer | Build data pipelines and keep data correct. | az-data, az-python |
-| Database Engineer | Design schemas, queries and migrations that keep data safe. | az-systems, az-data, az-release |
+| Database Engineer | Design schemas, queries and migrations that keep data safe. | az-systems, az-data, az-release, az-database |
 | DevOps Engineer | Keep CI, builds, containers and dependencies reliable and safe. | az-ops, az-release |
-| .NET Developer | Build and maintain .NET and Microsoft 365 solutions. | az-microsoft, az-delivery |
 | Frontend Developer | Build accessible, responsive user interfaces that follow the project's design system. | az-web, az-ui, az-browser-qa |
 | Full Stack Developer | Deliver features across UI, API and data with end-to-end checks. | az-flow, az-web, az-api |
 | iOS Developer | Develop and test apps for Apple platforms. | az-apple, az-testing |
@@ -189,6 +204,8 @@ Profiles can be combined (`--profile developer,designer`).
 
 | Profile | Description |
 |---|---|
+
+MCP servers that skills can use are listed in [`catalog/mcp/servers.yaml`](catalog/mcp/servers.yaml); none starts automatically and exports never contain secret values.
 | `ai-engineer` | AI features, evaluation, data and machine learning. |
 | `architect` | System design, research and technical decisions. |
 | `backend` | Services, APIs, databases and operations. |
@@ -199,6 +216,7 @@ Profiles can be combined (`--profile developer,designer`).
 | `designer` | UI and UX design, design systems, accessibility, landing pages. |
 | `developer` | Everyday software work: plan, build, test, review, document. |
 | `devops` | CI, containers, dependencies, releases and monitoring. |
+| `founder` | Strategy, finance, sales, marketing, contracts and compliance for a founder running a small company. |
 | `frontend` | Web interfaces, design systems, accessibility and browser checks. |
 | `full` | Every reviewed skill in the catalog. External tools, MCP servers and services are still not installed or started. |
 | `fullstack` | Web front end, APIs and data. |
@@ -210,5 +228,3 @@ Profiles can be combined (`--profile developer,designer`).
 | `research` | Evidence gathering, comparison, data analysis and writing. |
 | `security` | Security review, scanning, supply chain and authorized testing. |
 | `technical-writer` | Documentation, release notes, guides and controlled English. |
-
-MCP servers that skills can use are listed in [`catalog/mcp/servers.yaml`](catalog/mcp/servers.yaml); none starts automatically and exports never contain secret values.

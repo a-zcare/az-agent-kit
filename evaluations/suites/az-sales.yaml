@@ -1,0 +1,21 @@
+id: az-sales
+skill: az-sales
+description: Qualifies, keeps a next step, and drafts without committing for the owner.
+conditions: [baseline, skill]
+cases:
+  - id: discovery
+    prompt: "List the questions for a first discovery call with a prospect."
+    checks:
+      - {type: contains_any, values: ["budget", "timeline"]}
+      - {type: contains_any, values: ["decide", "decision"]}
+    mock: {baseline: "Tell them about our features.", skill: "Current situation, pain and its cost, who decides, timeline and budget."}
+  - id: discount
+    prompt: "The prospect asks for 30% off. Should we just agree?"
+    checks:
+      - {type: contains_any, values: ["in return", "exchange", "longer term", "annual", "case study"]}
+    mock: {baseline: "Yes, agree.", skill: "Only in return for something: annual term, volume or a case study."}
+  - id: churn
+    prompt: "A customer's usage dropped 70% before renewal. What do we do?"
+    checks:
+      - {type: contains_any, values: ["why", "reason", "understand", "talk"]}
+    mock: {baseline: "Send the invoice.", skill: "Reach out to understand why usage dropped, then a save plan."}

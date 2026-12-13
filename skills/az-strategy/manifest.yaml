@@ -1,0 +1,68 @@
+id: az-strategy
+name: AZ Strategy
+version: 1.0.0
+category: business
+tags:
+- strategy
+- decisions
+- okr
+- executive
+instructions: SKILL.md
+dependencies:
+  required: []
+  optional:
+  - az-market
+  - az-finance
+  - az-architecture
+conflicts: []
+provides:
+- executive-decision
+followups:
+- az-plan
+required_capabilities:
+- text
+providers:
+- any
+hosts:
+- codex
+- claude-code
+- gemini-cli
+- aider
+- continue
+- az-ai-center
+- openai-compatible
+- ollama
+- generic
+permissions:
+- read-repo
+risk: low
+status: verified
+priority: 50
+context:
+  needs:
+  - repository
+token_budget: 750
+triggers:
+  keywords:
+  - strategy
+  - decision memo
+  - okr
+  - okrs
+  - build or buy
+  - board update
+  - investor update
+  - ceo
+  - cto
+  - cfo
+  - cmo
+  - стратеги
+  - решени
+  - инвестор
+  stacks: []
+source:
+  url: https://github.com/a-zcare/az-agent-kit
+  revision: local
+  license: MIT
+  attribution: A-Z Care
+tests:
+- evaluations/suites/az-strategy.yaml

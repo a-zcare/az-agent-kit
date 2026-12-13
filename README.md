@@ -10,13 +10,13 @@ One catalog of skills in the open [Agent Skills](https://agentskills.io) format 
 
 | Part | What it does | Where |
 |---|---|---|
-| Skills | 50 workflow skills in 10 categories, each a `SKILL.md` and a `manifest.yaml` | [`skills/`](skills) (mirrored in [`.agents/skills/`](.agents/skills)) |
+| Skills | 60 workflow skills in 10 categories, each a `SKILL.md` and a `manifest.yaml` | [`skills/`](skills) (mirrored in [`.agents/skills/`](.agents/skills)) |
 | Router | Picks one primary skill per request and adds a follow-up only when needed; explains every choice | `azkit route` |
 | Context manager | Assembles rules, task, skills, preferences and memory under a token budget at four levels | `azkit context` |
 | Host adapters | Writes the right files for each host (skills folder, `GEMINI.md`, Modelfile, paste file, request JSON) | `azkit export` |
 | Installer | Installs by profile or name with a lock file, dry run, update, rollback and uninstall | `azkit skills install` |
-| Profiles | 21 profession profiles (combine several), project profiles, private personal settings | [`profiles/`](profiles), `~/.config/az-agent-kit` |
-| Roles | 40 specialised agent roles; a role never grants extra permissions | [`agents/`](agents) |
+| Profiles | 22 profession profiles (combine several), project profiles, private personal settings | [`profiles/`](profiles), `~/.config/az-agent-kit` |
+| Roles | 45 specialised agent roles; a role never grants extra permissions | [`agents/`](agents) |
 | Memory | Local SQLite notes with scopes, lessons, export/import and a short brief for new sessions | `azkit memory` |
 | Handoff | One portable format to pass a task between agents and providers | `azkit handoff` |
 | Providers and models | 17 providers; claimed capabilities plus probes that record verified facts | `azkit providers`, `azkit models` |

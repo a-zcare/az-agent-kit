@@ -12,6 +12,7 @@ skills:
 - az-performance
 - az-bots
 - az-selfhost
+- az-database
 roles:
 - backend-developer
 - database-engineer

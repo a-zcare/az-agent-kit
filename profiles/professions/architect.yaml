@@ -10,9 +10,12 @@ skills:
 - az-stack
 - az-review
 - az-plan
+- az-database
+- az-strategy
 roles:
 - software-architect
 - technical-reviewer
+- cto-advisor
 suggested_tools:
 - mermaid
 suggested_mcp:

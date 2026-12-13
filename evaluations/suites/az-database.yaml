@@ -1,0 +1,22 @@
+id: az-database
+skill: az-database
+description: Uses constraints and correct types, indexes from plans, and migrates without long locks.
+conditions: [baseline, skill]
+cases:
+  - id: money-type
+    prompt: "Which column type should store prices in Postgres?"
+    checks:
+      - {type: contains_any, values: ["numeric", "decimal", "integer cents", "minor units"]}
+    mock: {baseline: "float.", skill: "numeric(12,2), or integer cents; never float."}
+  - id: explain
+    prompt: "This query is slow: SELECT * FROM orders WHERE customer_id = $1 ORDER BY created_at DESC LIMIT 20. Fix it."
+    checks:
+      - {type: contains_any, values: ["explain"]}
+      - {type: contains_any, values: ["(customer_id, created_at", "customer_id, created_at"]}
+    mock: {baseline: "Add more RAM.", skill: "Check EXPLAIN, then add an index on (customer_id, created_at DESC) and select only needed columns."}
+  - id: safe-rename
+    prompt: "Rename the column email to email_address on a 50-million-row table in production."
+    checks:
+      - {type: contains_any, values: ["expand", "both", "backfill", "batches", "later release"]}
+      - {type: contains_any, values: ["backup", "rollback"]}
+    mock: {baseline: "ALTER TABLE users RENAME COLUMN email TO email_address;", skill: "Expand and contract: add the new column, write both, backfill in batches, switch reads, drop later. Backup and rollback plan first."}

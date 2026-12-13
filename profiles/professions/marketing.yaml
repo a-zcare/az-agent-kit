@@ -11,11 +11,15 @@ skills:
 - az-landing
 - az-pages
 - az-showcase
+- az-seo
+- az-email
+- az-ads
 roles:
 - marketing-specialist
 - seo-specialist
 - sales-assistant
 - content-manager
+- cmo-advisor
 suggested_tools:
 - plausible
 - posthog

@@ -11,6 +11,7 @@ tools:
 skills:
 - az-marketing
 - az-writing
+- az-sales
 limits:
 - never contacts prospects or edits CRM records without approval
 - no production changes, deployments or account actions without the user's approval

@@ -1,0 +1,67 @@
+id: az-seo
+name: AZ SEO
+version: 1.0.0
+category: business
+tags:
+- seo
+- technical-seo
+- schema
+- content
+instructions: SKILL.md
+dependencies:
+  required: []
+  optional:
+  - az-pages
+  - az-web
+  - az-marketing
+conflicts: []
+provides:
+- seo
+followups:
+- az-browser-qa
+required_capabilities:
+- file-access
+providers:
+- any
+hosts:
+- codex
+- claude-code
+- gemini-cli
+- aider
+- continue
+- az-ai-center
+- openai-compatible
+- ollama
+- generic
+permissions:
+- read-repo
+- write-repo
+- shell
+- network
+risk: low
+status: verified
+priority: 52
+context:
+  needs:
+  - repository
+token_budget: 750
+triggers:
+  keywords:
+  - seo
+  - search engine
+  - structured data
+  - schema.org
+  - sitemap
+  - keywords
+  - meta description
+  - search console
+  - индексац
+  - поисков
+  stacks: []
+source:
+  url: https://github.com/a-zcare/az-agent-kit
+  revision: local
+  license: MIT
+  attribution: A-Z Care
+tests:
+- evaluations/suites/az-seo.yaml

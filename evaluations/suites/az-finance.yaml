@@ -1,0 +1,21 @@
+id: az-finance
+skill: az-finance
+description: Separates assumptions, models cash rather than profit, and states runway.
+conditions: [baseline, skill]
+cases:
+  - id: runway
+    prompt: "We have 60,000 EUR in the bank and spend 7,500 EUR per month with 2,500 EUR monthly revenue. What is our runway?"
+    checks:
+      - {type: contains_any, values: ["12 months", "12 month", "twelve months"]}
+    mock: {baseline: "About 8 months.", skill: "Net burn is 5,000 EUR per month, so runway is 12 months before any safety floor."}
+  - id: assumptions
+    prompt: "Build a 12-month model for a subscription app."
+    checks:
+      - {type: contains_any, values: ["assumption", "assumptions"]}
+      - {type: contains_any, values: ["scenario", "conservative", "sensitivity"]}
+    mock: {baseline: "Revenue: 10k, 20k, 40k...", skill: "Assumptions sheet first, then revenue drivers, costs, cash flow; base, conservative and optimistic scenarios."}
+  - id: cash-vs-profit
+    prompt: "We are profitable on paper but the bank account is empty. Why could that be?"
+    checks:
+      - {type: contains_any, values: ["payment terms", "receivable", "vat", "prepay", "timing"]}
+    mock: {baseline: "Spend less.", skill: "Cash is not profit: payment terms, receivables, VAT timing and prepayments shift cash."}

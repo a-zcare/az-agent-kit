@@ -14,6 +14,7 @@ skills:
 - az-systems
 - az-data
 - az-release
+- az-database
 limits:
 - no destructive migration without a tested backup and approval
 - no production changes, deployments or account actions without the user's approval

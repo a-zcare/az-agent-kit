@@ -1,0 +1,69 @@
+id: az-sales
+name: AZ Sales
+version: 1.0.0
+category: business
+tags:
+- sales
+- customer-success
+- revops
+- crm
+instructions: SKILL.md
+dependencies:
+  required: []
+  optional:
+  - az-writing
+  - az-discovery
+  - az-pricing
+conflicts: []
+provides:
+- sales-process
+followups:
+- az-metrics
+required_capabilities:
+- text
+providers:
+- any
+hosts:
+- codex
+- claude-code
+- gemini-cli
+- aider
+- continue
+- az-ai-center
+- openai-compatible
+- ollama
+- generic
+permissions:
+- read-repo
+risk: low
+status: verified
+priority: 50
+context:
+  needs:
+  - repository
+token_budget: 750
+triggers:
+  keywords:
+  - sales
+  - outreach
+  - cold email
+  - prospect
+  - demo
+  - proposal
+  - crm
+  - pipeline
+  - customer success
+  - churn
+  - onboarding customers
+  - renewal
+  - продаж
+  - клиент
+  - предложени
+  stacks: []
+source:
+  url: https://github.com/a-zcare/az-agent-kit
+  revision: local
+  license: MIT
+  attribution: A-Z Care
+tests:
+- evaluations/suites/az-sales.yaml
