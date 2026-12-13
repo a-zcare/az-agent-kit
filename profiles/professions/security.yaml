@@ -8,9 +8,11 @@ skills:
 - az-review
 - az-ops
 - az-testing
+- az-privacy
 roles:
 - security-engineer
 - technical-reviewer
+- compliance-specialist
 suggested_tools:
 - gitleaks
 - semgrep

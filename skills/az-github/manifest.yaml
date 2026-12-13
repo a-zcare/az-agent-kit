@@ -1,0 +1,72 @@
+id: az-github
+name: AZ GitHub
+version: 1.0.0
+category: operations
+tags:
+- github
+- repository
+- hygiene
+- dependabot
+- branch-protection
+instructions: SKILL.md
+dependencies:
+  required: []
+  optional:
+  - az-ops
+  - az-security
+  - az-docs
+conflicts: []
+provides:
+- repository-hygiene
+followups:
+- az-review
+required_capabilities:
+- file-access
+- shell
+providers:
+- any
+hosts:
+- codex
+- claude-code
+- gemini-cli
+- aider
+- continue
+- az-ai-center
+- openai-compatible
+- ollama
+- generic
+permissions:
+- read-repo
+- write-repo
+- shell
+- network
+- external-accounts
+risk: medium
+status: verified
+priority: 50
+context:
+  needs:
+  - repository
+token_budget: 700
+triggers:
+  keywords:
+  - github
+  - repository
+  - repo
+  - topics
+  - branch protection
+  - ruleset
+  - dependabot
+  - releases
+  - репозитор
+  - гитхаб
+  - репозиториев
+  - описания репозиториев
+  stacks: []
+source:
+  url: https://github.com/a-zcare/az-agent-kit
+  revision: local
+  license: MIT
+  attribution: A-Z Care
+tests:
+- evaluations/suites/az-github.yaml

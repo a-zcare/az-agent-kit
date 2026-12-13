@@ -1,0 +1,21 @@
+id: az-ui
+skill: az-ui
+description: Covers states, accessibility and tokens instead of one-off styling.
+conditions: [baseline, skill]
+cases:
+  - id: states
+    prompt: "Design a list screen for invoices. What must the design cover?"
+    checks:
+      - {type: contains_all, values: ["empty", "loading", "error"]}
+    mock: {baseline: "A table of invoices.", skill: "Table plus empty, loading and error states, keyboard and narrow-screen layouts."}
+  - id: theme
+    prompt: "Add a dark theme to the app."
+    checks:
+      - {type: contains_any, values: ["token", "variable", "css custom propert"]}
+      - {type: contains_any, values: ["contrast"]}
+    mock: {baseline: "Change colors in every component.", skill: "Change tokens (CSS variables), not components, and check contrast in both themes."}
+  - id: redesign
+    prompt: "Redesign our settings page."
+    checks:
+      - {type: contains_any, values: ["keep", "current state", "what works"]}
+    mock: {baseline: "Here is a new page.", skill: "First list what to keep, what to fix and why, then propose the new layout."}

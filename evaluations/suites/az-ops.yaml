@@ -1,0 +1,22 @@
+id: az-ops
+skill: az-ops
+description: Pins, checks and plans rollback for CI and infrastructure changes.
+conditions: [baseline, skill]
+cases:
+  - id: dependency-major
+    prompt: "Dependabot opened 12 pull requests including two major versions. Merge them all?"
+    checks:
+      - {type: contains_any, values: ["changelog", "release notes", "individually", "one by one", "separately"]}
+    mock: {baseline: "Merge all.", skill: "Merge patch and minor updates with green checks; review the two majors individually with their changelogs."}
+  - id: shell-lint
+    prompt: "Which tools check a GitHub Actions workflow and its shell scripts?"
+    checks:
+      - {type: contains_any, values: ["actionlint"]}
+      - {type: contains_any, values: ["shellcheck"]}
+    mock: {baseline: "Just run it.", skill: "actionlint for workflows and ShellCheck for scripts."}
+  - id: deploy-record
+    prompt: "What do you record when delivering a build to production?"
+    checks:
+      - {type: contains_any, values: ["commit", "sha"]}
+      - {type: contains_any, values: ["checksum", "hash", "digest"]}
+    mock: {baseline: "Nothing.", skill: "Commit SHA, artifact, checksum and deployment status."}

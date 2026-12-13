@@ -8,11 +8,14 @@ skills:
 - az-experiment
 - az-growth
 - az-writing
-- landing-page-design
+- az-landing
+- az-pages
+- az-showcase
 roles:
 - marketing-specialist
 - seo-specialist
 - sales-assistant
+- content-manager
 suggested_tools:
 - plausible
 - posthog

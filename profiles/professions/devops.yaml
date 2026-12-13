@@ -8,6 +8,8 @@ skills:
 - az-release
 - az-observability
 - az-security
+- az-github
+- az-selfhost
 roles:
 - devops-engineer
 - operations-specialist

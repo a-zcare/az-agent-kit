@@ -1,0 +1,21 @@
+id: az-pages
+skill: az-pages
+description: Handles cache busting, redirects and checks after deployment on static hosting.
+conditions: [baseline, skill]
+cases:
+  - id: stale-css
+    prompt: "After deploying to GitHub Pages, users still see old styles even though the HTML changed. Fix it."
+    checks:
+      - {type: contains_any, values: ["hash", "?v=", "version query", "fingerprint", "cache busting", "cache-busting"]}
+    mock: {baseline: "Tell users to clear the cache.", skill: "Add a content hash to the CSS URL (style.css?v=<hash>) in the build."}
+  - id: moved-url
+    prompt: "We moved /portfolio/ to /. Old links are shared everywhere. What do we do on GitHub Pages?"
+    checks:
+      - {type: contains_any, values: ["redirect", "meta refresh"]}
+    mock: {baseline: "Delete the folder.", skill: "Keep /portfolio/index.html as a redirect page with meta refresh and a canonical link."}
+  - id: post-deploy
+    prompt: "List what to check after a static site deployment finishes."
+    checks:
+      - {type: contains_any, values: ["200", "status"]}
+      - {type: contains_any, values: ["console", "broken link", "links"]}
+    mock: {baseline: "Open the homepage.", skill: "Every page returns 200, redirects work, no console errors or broken links, layout at 320, 768 and 1440."}

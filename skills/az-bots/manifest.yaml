@@ -1,0 +1,68 @@
+id: az-bots
+name: AZ Bots
+version: 1.0.0
+category: platforms
+tags:
+- telegram
+- discord
+- bots
+- webhooks
+instructions: SKILL.md
+dependencies:
+  required: []
+  optional:
+  - az-security
+  - az-api
+  - az-selfhost
+conflicts: []
+provides:
+- chat-bots
+followups:
+- az-testing
+required_capabilities:
+- file-access
+- shell
+providers:
+- any
+hosts:
+- codex
+- claude-code
+- gemini-cli
+- aider
+- continue
+- az-ai-center
+- openai-compatible
+- ollama
+- generic
+permissions:
+- read-repo
+- write-repo
+- shell
+risk: medium
+status: verified
+priority: 50
+context:
+  needs:
+  - repository
+token_budget: 700
+triggers:
+  keywords:
+  - telegram
+  - discord
+  - bot
+  - webhook
+  - slash command
+  - бот
+  - телеграм
+  - дискорд
+  - бота
+  - боты
+  - ботом
+  stacks: []
+source:
+  url: https://github.com/a-zcare/az-agent-kit
+  revision: local
+  license: MIT
+  attribution: A-Z Care
+tests:
+- evaluations/suites/az-bots.yaml

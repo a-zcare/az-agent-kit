@@ -11,10 +11,12 @@ skills:
 - az-metrics
 - az-experiment
 - az-writing
+- az-privacy
 roles:
 - product-manager
 - business-analyst
 - project-manager
+- support-specialist
 suggested_tools: []
 suggested_mcp:
 - github

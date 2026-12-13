@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-13
+
+### Added
+- Skills: `az-showcase` (product screenshots and covers on demo data), `az-github` (repository hygiene), `az-bots` (Telegram and Discord bots), `az-privacy` (GDPR and privacy for EU products), `az-pages` (static sites and GitHub Pages), `az-selfhost` (self-hosting with Docker Compose, backups and restore tests).
+- Roles: Compliance Specialist, Support Specialist, Content Manager.
+- Evaluation suites for the six new skills and for `az-api`, `az-ops`, `az-release`, `az-testing` and `az-ui` (16 suites in total).
+- New skills and roles added to the matching profession profiles.
+
+### Changed
+- `figma-designer` is now `az-figma` and `landing-page-design` is now `az-landing`, so every skill in the kit has the `az-` prefix. Reinstall projects that used the old names (`azkit skills install ...`); the old folders can be removed after the update.
+
 ## 2026-12-06
 
 ### Added

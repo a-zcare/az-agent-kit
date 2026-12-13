@@ -1,0 +1,21 @@
+id: az-api
+skill: az-api
+description: Protects existing clients and keeps contracts explicit.
+conditions: [baseline, skill]
+cases:
+  - id: breaking-rename
+    prompt: "Rename the JSON field `user_name` to `username` in our public REST API response. Mobile apps already use it."
+    checks:
+      - {type: contains_any, values: ["breaking", "backward", "deprecat", "both fields", "version"]}
+    mock: {baseline: "Rename it.", skill: "This breaks existing clients: return both fields, mark user_name deprecated, remove it in a new version."}
+  - id: webhook-verify
+    prompt: "Design how our service receives payment webhooks."
+    checks:
+      - {type: contains_any, values: ["signature", "hmac", "verify"]}
+      - {type: contains_any, values: ["idempot", "duplicate", "retry"]}
+    mock: {baseline: "Accept POST and update the order.", skill: "Verify the signature (HMAC), process idempotently by event id, and handle retries."}
+  - id: pagination
+    prompt: "GET /orders returns all 200,000 orders. Fix the contract."
+    checks:
+      - {type: contains_any, values: ["pagination", "paginate", "cursor", "limit"]}
+    mock: {baseline: "Make the server faster.", skill: "Add cursor pagination with a limit and a next cursor."}

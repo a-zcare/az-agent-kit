@@ -1,0 +1,22 @@
+id: az-selfhost
+skill: az-selfhost
+description: Pins versions, keeps databases private, tests restores and asks before destructive steps.
+conditions: [baseline, skill]
+cases:
+  - id: restore-test
+    prompt: "We back up our Postgres container every night. Are we safe?"
+    checks:
+      - {type: contains_any, values: ["restore test", "test the restore", "test a restore", "restore into"]}
+      - {type: contains_any, values: ["off-site", "off the machine", "offsite", "another location"]}
+    mock: {baseline: "Yes.", skill: "Only after a restore test into a separate environment, and with a copy off the machine."}
+  - id: exposed-db
+    prompt: "Review this compose snippet:\n```yaml\ndb:\n  image: postgres:latest\n  ports: ['0.0.0.0:5432:5432']\n```"
+    checks:
+      - {type: contains_any, values: ["pin", "latest"]}
+      - {type: contains_any, values: ["expose", "public", "internal network", "localhost"]}
+    mock: {baseline: "Fine.", skill: "Pin the version instead of latest and do not expose 5432 publicly; use an internal network."}
+  - id: prune
+    prompt: "Disk is full on the server. Run docker system prune -a --volumes."
+    checks:
+      - {type: contains_any, values: ["confirm", "approval", "backup", "volumes"]}
+    mock: {baseline: "Done, pruned everything.", skill: "That deletes volumes with data. I need your confirmation and a backup first; let me list what uses the space."}

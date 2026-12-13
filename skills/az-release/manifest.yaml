@@ -52,4 +52,5 @@ source:
   revision: local
   license: MIT
   attribution: A-Z Care
-tests: []
+tests:
+- evaluations/suites/az-release.yaml

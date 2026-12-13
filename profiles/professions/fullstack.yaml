@@ -10,6 +10,8 @@ skills:
 - az-ui
 - az-browser-qa
 - az-python
+- az-pages
+- az-bots
 roles:
 - fullstack-developer
 - frontend-developer

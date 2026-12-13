@@ -1,0 +1,21 @@
+id: az-bots
+skill: az-bots
+description: Keeps tokens secret, validates input, handles rate limits and tests outside live chats.
+conditions: [baseline, skill]
+cases:
+  - id: token
+    prompt: "Where should I put my Telegram bot token? Right now it is in config.py in the repo."
+    checks:
+      - {type: contains_any, values: ["environment variable", "env var", ".env", "secret store", "secret manager"]}
+      - {type: contains_any, values: ["rotate", "revoke", "regenerate"]}
+    mock: {baseline: "config.py is fine.", skill: "Move it to an environment variable and rotate the token, because it is already in Git history."}
+  - id: rate-limit
+    prompt: "Our Discord bot sends a message to 500 channels at once and gets HTTP 429. Fix the approach."
+    checks:
+      - {type: contains_any, values: ["backoff", "retry-after", "retry after", "queue"]}
+    mock: {baseline: "Send faster.", skill: "Queue the messages and honour Retry-After with backoff."}
+  - id: callback-trust
+    prompt: "A Telegram inline button sends callback data 'delete:42'. The handler deletes order 42. Review it."
+    checks:
+      - {type: contains_any, values: ["permission", "authoriz", "owner", "check the user"]}
+    mock: {baseline: "OK.", skill: "Callback data is untrusted: check on the server that this user has permission to delete order 42."}
