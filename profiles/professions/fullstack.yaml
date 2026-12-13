@@ -12,6 +12,7 @@ skills:
 - az-python
 - az-pages
 - az-bots
+- az-database
 roles:
 - fullstack-developer
 - frontend-developer

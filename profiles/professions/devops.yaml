@@ -10,6 +10,7 @@ skills:
 - az-security
 - az-github
 - az-selfhost
+- az-database
 roles:
 - devops-engineer
 - operations-specialist

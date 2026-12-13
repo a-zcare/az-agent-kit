@@ -11,6 +11,8 @@ tools:
 skills:
 - az-privacy
 - az-writing
+- az-compliance
+- az-contracts
 limits:
 - not legal advice; marks open legal questions for a qualified person
 - drafts only, never publishes policies or contacts authorities

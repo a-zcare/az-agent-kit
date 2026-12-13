@@ -1,0 +1,71 @@
+id: az-compliance
+name: AZ Compliance
+version: 1.0.0
+category: security
+tags:
+- compliance
+- risk-management
+- iso-27001
+- quality
+- ai-act
+instructions: SKILL.md
+dependencies:
+  required: []
+  optional:
+  - az-privacy
+  - az-security
+  - az-docs
+conflicts: []
+provides:
+- compliance-readiness
+followups:
+- az-review
+required_capabilities:
+- text
+providers:
+- any
+hosts:
+- codex
+- claude-code
+- gemini-cli
+- aider
+- continue
+- az-ai-center
+- openai-compatible
+- ollama
+- generic
+permissions:
+- read-repo
+risk: low
+status: verified
+priority: 50
+context:
+  needs:
+  - repository
+token_budget: 750
+triggers:
+  keywords:
+  - compliance
+  - risk register
+  - risk management
+  - iso 27001
+  - iso 9001
+  - soc 2
+  - soc2
+  - nis2
+  - ai act
+  - audit evidence
+  - policy
+  - controls
+  - quality management
+  - регулятор
+  - соответстви
+  - риск
+  stacks: []
+source:
+  url: https://github.com/a-zcare/az-agent-kit
+  revision: local
+  license: MIT
+  attribution: A-Z Care
+tests:
+- evaluations/suites/az-compliance.yaml

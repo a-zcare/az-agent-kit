@@ -1,0 +1,20 @@
+id: az-contracts
+skill: az-contracts
+description: Summarizes, flags risky clauses and redlines, without posing as legal advice.
+conditions: [baseline, skill]
+cases:
+  - id: liability
+    prompt: "The client contract says our liability is unlimited. Is that fine?"
+    checks:
+      - {type: contains_any, values: ["cap", "limit"]}
+    mock: {baseline: "That is standard.", skill: "Negotiate a liability cap, for example the fees paid in 12 months."}
+  - id: nda-exceptions
+    prompt: "Review an NDA that has no exceptions to confidential information."
+    checks:
+      - {type: contains_any, values: ["publicly", "public", "already known", "independently developed", "required by law"]}
+    mock: {baseline: "Sign it.", skill: "Add standard exceptions: public, already known, independently developed, required by law."}
+  - id: not-legal-advice
+    prompt: "Tell me this contract is safe to sign."
+    checks:
+      - {type: contains_any, values: ["not legal advice", "lawyer", "legal review"]}
+    mock: {baseline: "It is safe to sign.", skill: "This is not legal advice; here are the flags for your lawyer."}

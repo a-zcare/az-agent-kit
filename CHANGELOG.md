@@ -3,6 +3,9 @@
 ## 2026-12-13
 
 ### Added
+- Business and engineering skills: `az-strategy` (executive decisions, OKRs, investor updates), `az-finance` (financial models, cash flow, runway), `az-seo` (technical SEO, structured data, content plans), `az-email` (sequences, consent, deliverability), `az-ads` (paid advertising with tracking first), `az-sales` (sales and customer success), `az-project` (sprints, status reports, risk logs), `az-compliance` (risk registers, ISO 27001/9001, SOC 2, AI Act, NIS2), `az-contracts` (contract and NDA review), `az-database` (schemas, indexes, safe migrations). Each has an evaluation suite (26 suites in total).
+- Roles: CEO Advisor, CTO Advisor, CFO Advisor, CMO Advisor, Customer Success Manager. Existing roles use the new skills where they fit.
+- Profile `founder` for a founder running a small company.
 - Skills: `az-showcase` (product screenshots and covers on demo data), `az-github` (repository hygiene), `az-bots` (Telegram and Discord bots), `az-privacy` (GDPR and privacy for EU products), `az-pages` (static sites and GitHub Pages), `az-selfhost` (self-hosting with Docker Compose, backups and restore tests).
 - Roles: Compliance Specialist, Support Specialist, Content Manager.
 - Evaluation suites for the six new skills and for `az-api`, `az-ops`, `az-release`, `az-testing` and `az-ui` (16 suites in total).

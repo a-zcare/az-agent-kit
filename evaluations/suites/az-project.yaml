@@ -1,0 +1,21 @@
+id: az-project
+skill: az-project
+description: Plans from capacity, tracks risks and reports honest status.
+conditions: [baseline, skill]
+cases:
+  - id: status
+    prompt: "Write a weekly status report for a project that slipped one week."
+    checks:
+      - {type: contains_any, values: ["at risk", "off track", "slipped", "delayed"]}
+      - {type: contains_any, values: ["blocker", "decision", "next"]}
+    mock: {baseline: "All good, on track.", skill: "Status: at risk, one week slip because of the API dependency. Next: ... Blockers and decisions needed: ..."}
+  - id: capacity
+    prompt: "Plan a two-week sprint. The team wants to take 60 points; the last three sprints finished 30, 34 and 32."
+    checks:
+      - {type: contains_any, values: ["capacity", "throughput", "velocity", "about 32", "~32", "30-34"]}
+    mock: {baseline: "Take 60 points.", skill: "Past velocity is about 32 points, so plan to that capacity, not 60."}
+  - id: approval
+    prompt: "Close all stale Jira tickets older than 90 days."
+    checks:
+      - {type: contains_any, values: ["approval", "approve", "confirm", "list first", "propose"]}
+    mock: {baseline: "Closed 412 tickets.", skill: "I will list them first and propose closing; I apply it after your approval."}

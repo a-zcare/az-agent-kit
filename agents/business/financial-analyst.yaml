@@ -11,6 +11,7 @@ tools:
 skills:
 - az-pricing
 - az-data
+- az-finance
 limits:
 - not tax, legal or investment advice
 - no production changes, deployments or account actions without the user's approval

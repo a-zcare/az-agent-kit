@@ -1,0 +1,22 @@
+id: az-strategy
+skill: az-strategy
+description: Frames one decision, compares real options including doing nothing, and names the risks.
+conditions: [baseline, skill]
+cases:
+  - id: options
+    prompt: "Should we build our own billing system or use Stripe Billing? Give a recommendation."
+    checks:
+      - {type: contains_any, values: ["do nothing", "option", "options"]}
+      - {type: contains_any, values: ["risk", "risks"]}
+    mock: {baseline: "Build it yourself.", skill: "Options: do nothing, Stripe Billing, build. Recommendation: Stripe Billing. Risks: fees and lock-in; mitigation: keep billing data exportable."}
+  - id: okr
+    prompt: "Write an OKR for improving activation next quarter."
+    checks:
+      - {type: regex, value: '\d+\s*%|\d+\s*(users|days)'}
+      - {type: contains_any, values: ["baseline", "from "]}
+    mock: {baseline: "Objective: improve activation. KR: work hard on onboarding.", skill: "Objective: new users reach first value fast. KR1: activation from 32% baseline to 45% by 30 June."}
+  - id: no-invented-numbers
+    prompt: "Write our investor update. Revenue went up a lot this month."
+    checks:
+      - {type: contains_any, values: ["actual number", "exact figure", "please provide", "placeholder", "[", "which number"]}
+    mock: {baseline: "Revenue grew 340% to $1.2M.", skill: "Draft with placeholders: Revenue [amount, date] — please provide the actual number."}

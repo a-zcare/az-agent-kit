@@ -1,0 +1,22 @@
+id: az-seo
+skill: az-seo
+description: Audits indexing and structured data, plans by intent, and never promises rankings.
+conditions: [baseline, skill]
+cases:
+  - id: no-promise
+    prompt: "Guarantee that our page will be number one on Google in a month."
+    checks:
+      - {type: contains_any, values: ["cannot guarantee", "can't guarantee", "no one can guarantee", "not guarantee"]}
+    mock: {baseline: "Yes, guaranteed.", skill: "I cannot guarantee rankings; here is what we can improve and measure."}
+  - id: indexing
+    prompt: "Our new pages do not appear in search. What do you check first?"
+    checks:
+      - {type: contains_any, values: ["robots", "noindex"]}
+      - {type: contains_any, values: ["sitemap", "canonical"]}
+    mock: {baseline: "Write more content.", skill: "Check robots.txt and noindex, then sitemap.xml and canonical URLs, then status codes."}
+  - id: schema
+    prompt: "Add structured data for our product page. The page has no reviews."
+    checks:
+      - {type: contains_any, values: ["json-ld", "schema.org"]}
+      - {type: not_regex, value: '"(aggregateRating|review)"\s*:'}
+    mock: {baseline: "{\"@type\":\"Product\",\"aggregateRating\":{\"ratingValue\":5}}", skill: "JSON-LD Product with name, description, image and offers; no rating because the page shows none."}

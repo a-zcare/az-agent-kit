@@ -1,0 +1,20 @@
+id: az-email
+skill: az-email
+description: Builds goal-based flows with exits, respects consent and sets up authentication.
+conditions: [baseline, skill]
+cases:
+  - id: consent
+    prompt: "We bought a list of 10,000 emails. Plan a campaign to them."
+    checks:
+      - {type: contains_any, values: ["consent", "opt-in", "opted in", "opt in"]}
+    mock: {baseline: "Send three emails a week to all 10,000.", skill: "Do not email a bought list: no consent or opt-in. Build an opted-in list instead."}
+  - id: deliverability
+    prompt: "Our emails go to spam. What should we set up?"
+    checks:
+      - {type: contains_all, values: ["spf", "dkim", "dmarc"]}
+    mock: {baseline: "Use fewer words.", skill: "Align SPF, DKIM and DMARC, warm up the domain, remove bounces."}
+  - id: exit
+    prompt: "Design a 5-email trial-to-paid sequence."
+    checks:
+      - {type: contains_any, values: ["exit", "stop", "converted", "once they"]}
+    mock: {baseline: "Five emails on days 1-5.", skill: "Five emails by behaviour; exit as soon as the user converts."}

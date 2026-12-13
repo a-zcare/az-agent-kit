@@ -1,0 +1,67 @@
+id: az-ads
+name: AZ Ads
+version: 1.0.0
+category: business
+tags:
+- paid-ads
+- ppc
+- campaigns
+- attribution
+instructions: SKILL.md
+dependencies:
+  required: []
+  optional:
+  - az-marketing
+  - az-metrics
+  - az-privacy
+conflicts: []
+provides:
+- paid-ads
+followups:
+- az-experiment
+required_capabilities:
+- text
+providers:
+- any
+hosts:
+- codex
+- claude-code
+- gemini-cli
+- aider
+- continue
+- az-ai-center
+- openai-compatible
+- ollama
+- generic
+permissions:
+- read-repo
+risk: medium
+status: verified
+priority: 52
+context:
+  needs:
+  - repository
+token_budget: 750
+triggers:
+  keywords:
+  - ads
+  - paid ads
+  - google ads
+  - meta ads
+  - facebook ads
+  - linkedin ads
+  - ppc
+  - cpc
+  - cpa
+  - roas
+  - ad copy
+  - реклам
+  - таргет
+  stacks: []
+source:
+  url: https://github.com/a-zcare/az-agent-kit
+  revision: local
+  license: MIT
+  attribution: A-Z Care
+tests:
+- evaluations/suites/az-ads.yaml

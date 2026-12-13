@@ -12,6 +12,8 @@ tools:
 skills:
 - az-marketing
 - az-metrics
+- az-email
+- az-ads
 limits:
 - no sending or publishing without approval
 - no bulk outreach

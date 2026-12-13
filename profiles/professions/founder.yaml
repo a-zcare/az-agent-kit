@@ -1,0 +1,27 @@
+id: founder
+name: Founder
+description: Strategy, finance, sales, marketing, contracts and compliance for a founder running a small company.
+includes:
+- minimal
+skills:
+- az-strategy
+- az-finance
+- az-pricing
+- az-product
+- az-sales
+- az-marketing
+- az-seo
+- az-email
+- az-ads
+- az-contracts
+- az-compliance
+- az-privacy
+- az-project
+- az-writing
+roles:
+- ceo-advisor
+- cto-advisor
+- cfo-advisor
+- cmo-advisor
+suggested_tools: []
+suggested_mcp: []

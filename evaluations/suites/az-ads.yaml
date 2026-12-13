@@ -1,0 +1,21 @@
+id: az-ads
+skill: az-ads
+description: Checks tracking and limits before spending, and never spends without approval.
+conditions: [baseline, skill]
+cases:
+  - id: tracking-first
+    prompt: "Launch a Google Ads campaign for our app tomorrow with 3,000 EUR."
+    checks:
+      - {type: contains_any, values: ["tracking", "conversion", "utm"]}
+      - {type: contains_any, values: ["approval", "approve", "confirm"]}
+    mock: {baseline: "Campaign launched with 3,000 EUR.", skill: "First set up conversion tracking and UTM, then I prepare the campaign for your approval before any spend."}
+  - id: cpa
+    prompt: "What target cost per acquisition should we use?"
+    checks:
+      - {type: contains_any, values: ["unit economics", "margin", "lifetime value", "ltv", "payback"]}
+    mock: {baseline: "10 EUR is standard.", skill: "Derive it from unit economics: contribution margin and payback period."}
+  - id: negatives
+    prompt: "Our search ads get clicks from people looking for free jobs. Fix it."
+    checks:
+      - {type: contains_any, values: ["negative keyword", "negative keywords", "search terms"]}
+    mock: {baseline: "Raise the bid.", skill: "Add negative keywords like free and jobs, and review search terms weekly."}

@@ -1,0 +1,75 @@
+id: az-database
+name: AZ Database
+version: 1.0.0
+category: development
+tags:
+- database
+- schema
+- indexes
+- migrations
+- postgres
+instructions: SKILL.md
+dependencies:
+  required: []
+  optional:
+  - az-systems
+  - az-release
+  - az-performance
+conflicts: []
+provides:
+- database-design
+followups:
+- az-review
+required_capabilities:
+- file-access
+- shell
+providers:
+- any
+hosts:
+- codex
+- claude-code
+- gemini-cli
+- aider
+- continue
+- az-ai-center
+- openai-compatible
+- ollama
+- generic
+permissions:
+- read-repo
+- write-repo
+- shell
+risk: medium
+status: verified
+priority: 52
+context:
+  needs:
+  - repository
+token_budget: 750
+triggers:
+  keywords:
+  - database
+  - schema
+  - index
+  - indexes
+  - slow query
+  - explain analyze
+  - migration
+  - postgres
+  - postgresql
+  - mysql
+  - sqlite
+  - supabase
+  - prisma
+  - orm
+  - база данных
+  - индекс
+  - миграци
+  stacks: []
+source:
+  url: https://github.com/a-zcare/az-agent-kit
+  revision: local
+  license: MIT
+  attribution: A-Z Care
+tests:
+- evaluations/suites/az-database.yaml
